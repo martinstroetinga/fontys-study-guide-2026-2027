@@ -1810,47 +1810,6 @@
     }
     .prog-upload-btn:hover { filter: brightness(1.12); }
 
-    /* Advancement Real vs Planned Projection */
-    .sim-plan-toggle {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 13px;
-      border-radius: 11px;
-      border: 2px solid var(--border);
-      background: var(--surface-alt);
-      font-size: 12.5px;
-      cursor: pointer;
-      user-select: none;
-      margin-bottom: 10px;
-      transition: all 0.16s ease;
-    }
-    .sim-plan-toggle.active {
-      border-color: rgba(229, 0, 125, 0.55);
-      background: rgba(229, 0, 125, 0.09);
-    }
-    .sim-dual-bar {
-      position: relative;
-      height: 10px;
-      border-radius: 999px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      margin-bottom: 5px;
-    }
-    .adv-row-proj {
-      border: 1px solid rgba(229, 0, 125, 0.45) !important;
-      border-left: 4px solid var(--fontys-magenta) !important;
-      background: linear-gradient(90deg, rgba(102, 51, 102, 0.08), rgba(229, 0, 125, 0.11)) !important;
-    }
-    .pill-proj {
-      background: linear-gradient(135deg, #663366, #e5007d);
-      color: #fff;
-      border: none;
-      box-shadow: 0 2px 8px rgba(229, 0, 125, 0.28);
-    }
-
     @media print {
       @page { size: A4; margin: 12mm; }
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -2175,45 +2134,33 @@
             <h3 class="card-title" data-i18n="simTitle"></h3>
             <button class="btn btn-outline btn-sm" onclick="syncSimFromTracked()" data-i18n="simSyncBtn"></button>
           </div>
-                    <label id="simPlanTogglePill" class="sim-plan-toggle active">
-            <span style="display:inline-flex; align-items:center; gap:8px; font-weight:700;">
-              <input type="checkbox" id="simIncludePlan" checked onchange="renderAdvancementCheck()" style="width:16px; height:16px; accent-color:var(--fontys-magenta); cursor:pointer;" />
-              <span id="simIncludePlanLbl"></span>
-            </span>
-            <span id="simPlanDeltaBadge" class="badge pill-proj"></span>
-          </label>
-          <div id="simBarLegend" style="display:flex; flex-wrap:wrap; gap:14px; font-size:11.5px; font-weight:600; color:var(--text-muted); margin-bottom:10px;"></div>
-          <div style="display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; flex-direction:column; gap:14px; margin-top:8px;">
             <div>
               <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:5px;" data-i18n="simCohortLbl"></div>
               <select id="simCohortRule" class="select" style="width:100%;" onchange="renderAdvancementCheck()"></select>
             </div>
             <div>
-              <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:4px;"><span data-i18n="simPLbl"></span><span id="simPVal">0 / 60 EC</span></div>
-              <div id="simPBar" class="sim-dual-bar"></div>
-              <input type="range" id="simP" min="0" max="60" value="0" style="width:100%; accent-color:#16a34a;" oninput="simManuallyEdited=true; renderAdvancementCheck()" />
+              <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:4px;"><span data-i18n="simPLbl"></span><span id="simPVal" style="color:var(--fontys-magenta);">0 / 60 EC</span></div>
+              <input type="range" id="simP" min="0" max="60" value="0" style="width:100%; accent-color:var(--fontys-magenta);" oninput="renderAdvancementCheck()" />
             </div>
             <div id="simMWrap">
-              <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:4px;"><span data-i18n="simMLbl"></span><span id="simMVal">0 / 60 EC</span></div>
-              <div id="simMBar" class="sim-dual-bar"></div>
-              <input type="range" id="simM" min="0" max="60" value="0" style="width:100%; accent-color:#16a34a;" oninput="simManuallyEdited=true; renderAdvancementCheck()" />
+              <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:4px;"><span data-i18n="simMLbl"></span><span id="simMVal" style="color:var(--fontys-magenta);">0 / 60 EC</span></div>
+              <input type="range" id="simM" min="0" max="60" value="0" style="width:100%; accent-color:var(--fontys-magenta);" oninput="renderAdvancementCheck()" />
             </div>
-            <div id="simS3S4Wrap" style="display:none; flex-direction:column; gap:12px;">
+            <div id="simS3S4Wrap" style="display:none; flex-direction:column; gap:10px;">
               <div>
-                <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:4px;"><span>Semester 3 (S3)</span><span id="simS3Val">0 / 30 EC</span></div>
-                <div id="simS3Bar" class="sim-dual-bar"></div>
-                <input type="range" id="simS3" min="0" max="30" value="0" style="width:100%; accent-color:#16a34a;" oninput="simManuallyEdited=true; renderAdvancementCheck()" />
+                <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:4px;"><span>Semester 3 (S3)</span><span id="simS3Val" style="color:var(--fontys-magenta);">0 / 30 EC</span></div>
+                <input type="range" id="simS3" min="0" max="30" value="0" style="width:100%; accent-color:var(--fontys-magenta);" oninput="renderAdvancementCheck()" />
               </div>
               <div>
-                <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:4px;"><span>Semester 4 (S4)</span><span id="simS4Val">0 / 30 EC</span></div>
-                <div id="simS4Bar" class="sim-dual-bar"></div>
-                <input type="range" id="simS4" min="0" max="30" value="0" style="width:100%; accent-color:#16a34a;" oninput="simManuallyEdited=true; renderAdvancementCheck()" />
+                <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:4px;"><span>Semester 4 (S4)</span><span id="simS4Val" style="color:var(--fontys-magenta);">0 / 30 EC</span></div>
+                <input type="range" id="simS4" min="0" max="30" value="0" style="width:100%; accent-color:var(--fontys-magenta);" oninput="renderAdvancementCheck()" />
               </div>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:14px; padding-top:4px;">
-              <label style="display:flex; align-items:center; gap:7px; font-size:13px; font-weight:600; cursor:pointer;"><input type="checkbox" id="simS5Pass" onchange="simManuallyEdited=true; renderAdvancementCheck()" style="accent-color:#16a34a;" /> <span data-i18n="simS5PassLbl"></span></label>
-              <label style="display:flex; align-items:center; gap:7px; font-size:13px; font-weight:600; cursor:pointer;"><input type="checkbox" id="simS5Repair" onchange="simManuallyEdited=true; renderAdvancementCheck()" style="accent-color:#d97706;" /> <span data-i18n="simS5RepLbl"></span></label>
-              <label style="display:flex; align-items:center; gap:7px; font-size:13px; font-weight:600; cursor:pointer;"><input type="checkbox" id="simS7Pass" onchange="simManuallyEdited=true; renderAdvancementCheck()" style="accent-color:#16a34a;" /> <span data-i18n="simS7PassLbl"></span></label>
+              <label style="display:flex; align-items:center; gap:7px; font-size:13px; font-weight:600; cursor:pointer;"><input type="checkbox" id="simS5Pass" onchange="renderAdvancementCheck()" style="accent-color:#16a34a;" /> <span data-i18n="simS5PassLbl"></span></label>
+              <label style="display:flex; align-items:center; gap:7px; font-size:13px; font-weight:600; cursor:pointer;"><input type="checkbox" id="simS5Repair" onchange="renderAdvancementCheck()" style="accent-color:#d97706;" /> <span data-i18n="simS5RepLbl"></span></label>
+              <label style="display:flex; align-items:center; gap:7px; font-size:13px; font-weight:600; cursor:pointer;"><input type="checkbox" id="simS7Pass" onchange="renderAdvancementCheck()" style="accent-color:#16a34a;" /> <span data-i18n="simS7PassLbl"></span></label>
             </div>
           </div>
         </div>
@@ -3210,7 +3157,7 @@ function loadStateFor(p) {
 function isResitLabel(t) { return /^(herkansing|resit)/i.test(String(t || "")) || t === "*"; }
 function isRegularLabel(t) { return /^(regulier|regular)$/i.test(String(t || "")); }
 function isRegYes(r) { return /^(ja|yes)$/i.test(String(r || "")); }
-function isWrittenExam(st) { return /(schriftelijk|written)/i.test(st.form || "") && isRegYes(st.reg); }
+function isWrittenExam(st) { return /(schriftelijk|written)/i.test(st.form || ""); }
 
 function populateLocalizedSelects() {
   const isNL = currentProg === "nl";
@@ -3352,7 +3299,6 @@ function setProgram(prog, isInit) {
   HOLIDAYS = T.holidays;
   REG_STEPS = T.regSteps;
   state = loadStateFor(currentProg);
-  simManuallyEdited = false;
 
   document.documentElement.lang = T.lang;
   document.title = T.pageTitle;
@@ -3663,93 +3609,32 @@ function decodeTestCode() {
   document.getElementById("codeDecoderOutput").innerHTML = `<span class="badge ${cls}">${msg}</span>`;
 }
 
-let simManuallyEdited = false;
-function syncSimFromTracked(skipRender) {
-  simManuallyEdited = false;
-  const s = getProgressStats();
-  document.getElementById("simP").value = s.pEc;
-  document.getElementById("simM").value = s.mEc;
-  if (document.getElementById("simS3")) document.getElementById("simS3").value = s.s3Ec;
-  if (document.getElementById("simS4")) document.getElementById("simS4").value = s.s4Ec;
-  document.getElementById("simS5Pass").checked = s.s5 >= 30;
-  document.getElementById("simS7Pass").checked = s.s7 >= 30;
-  if (!skipRender) renderAdvancementCheck();
-}
-function renderDualBar(elId, realVal, projVal, maxVal, includePlan) {
-  const el = document.getElementById(elId);
-  if (!el) return;
-  const realPct = Math.min(100, Math.round((realVal / maxVal) * 100));
-  const projPct = Math.min(100, Math.round((projVal / maxVal) * 100));
-  el.innerHTML = (includePlan && projPct > realPct
-      ? `<div style="position:absolute; inset:0 auto 0 0; width:${projPct}%; background: repeating-linear-gradient(135deg, rgba(229,0,125,0.42), rgba(229,0,125,0.42) 6px, rgba(102,51,102,0.48) 6px, rgba(102,51,102,0.48) 12px); transition: width 0.25s;"></div>`
-      : "") +
-    `<div style="position:absolute; inset:0 auto 0 0; width:${realPct}%; background: linear-gradient(90deg, #16a34a, #22c55e); transition: width 0.25s;"></div>`;
-}
+function syncSimFromTracked() { const s = getProgressStats(); document.getElementById("simP").value = s.pEc; document.getElementById("simM").value = s.mEc; if (document.getElementById("simS3")) document.getElementById("simS3").value = s.s3Ec; if (document.getElementById("simS4")) document.getElementById("simS4").value = s.s4Ec; document.getElementById("simS5Pass").checked = s.s5 >= 30; document.getElementById("simS7Pass").checked = s.s7 >= 30; renderAdvancementCheck(); }
 function renderAdvancementCheck() {
-  const isNL = currentProg === "nl";
-  if (!simManuallyEdited) syncSimFromTracked(true);
-  const isPre = (document.getElementById("simCohortRule")?.value || "2025_PLUS") === "PRE_2025";
+  const isNL = currentProg === "nl", isPre = (document.getElementById("simCohortRule")?.value || "2025_PLUS") === "PRE_2025";
   const mw = document.getElementById("simMWrap"), sw = document.getElementById("simS3S4Wrap");
   if (mw) mw.style.display = isPre ? "none" : "block"; if (sw) sw.style.display = isPre ? "flex" : "none";
-
-  const proj = computePlanProjections();
-  const includePlan = !!document.getElementById("simIncludePlan")?.checked;
   const p = parseInt(document.getElementById("simP").value,10)||0, s3 = parseInt(document.getElementById("simS3")?.value,10)||0, s4 = parseInt(document.getElementById("simS4")?.value,10)||0;
   const m = isPre ? (s3 + s4) : (parseInt(document.getElementById("simM").value,10)||0);
   const s5 = document.getElementById("simS5Pass").checked, s5r = document.getElementById("simS5Repair").checked, s7 = document.getElementById("simS7Pass").checked;
-
-  const addP = includePlan ? proj.plannedP : 0, addS3 = includePlan ? proj.plannedS3 : 0, addS4 = includePlan ? proj.plannedS4 : 0, addM = includePlan ? proj.plannedM : 0;
-  const pProj = Math.min(60, p + addP), s3Proj = Math.min(30, s3 + addS3), s4Proj = Math.min(30, s4 + addS4), mProj = Math.min(60, isPre ? (s3Proj + s4Proj) : (m + addM));
-
-  const pillLbl = document.getElementById("simIncludePlanLbl"), deltaBadge = document.getElementById("simPlanDeltaBadge"), pillWrap = document.getElementById("simPlanTogglePill"), legendEl = document.getElementById("simBarLegend");
-  if (pillLbl) pillLbl.textContent = isNL ? "Toon prognose uit mijn Studieplan" : "Show Study Plan projection";
-  if (deltaBadge) deltaBadge.textContent = proj.plannedTotal > 0 ? `+${proj.plannedTotal} EC` : (isNL ? "0 gepland" : "0 planned");
-  if (pillWrap) pillWrap.classList.toggle("active", includePlan);
-  if (legendEl) {
-    legendEl.innerHTML = `<span style="display:inline-flex; align-items:center; gap:5px;"><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#16a34a;"></span>${isNL?'Behaald (nu)':'Earned (now)'}</span>` +
-      (includePlan ? `<span style="display:inline-flex; align-items:center; gap:5px;"><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:repeating-linear-gradient(135deg,#e5007d,#e5007d 3px,#663366 3px,#663366 6px);"></span>${isNL?'Verwacht met Studieplan':'Projected with Study Plan'}</span>` : "");
-  }
-
-  const fmtVal = (r, pr, mx, add) => (includePlan && add > 0)
-    ? `<span style="color:#16a34a;">${r}</span> <span style="color:var(--fontys-magenta); font-weight:800;">&rarr; ${pr}</span> / ${mx} EC`
-    : `<span style="color:var(--fontys-magenta);">${r} / ${mx} EC</span>`;
-  document.getElementById("simPVal").innerHTML = fmtVal(p, pProj, 60, addP);
-  document.getElementById("simMVal").innerHTML = fmtVal(m, mProj, 60, addM);
-  if (document.getElementById("simS3Val")) document.getElementById("simS3Val").innerHTML = fmtVal(s3, s3Proj, 30, addS3);
-  if (document.getElementById("simS4Val")) document.getElementById("simS4Val").innerHTML = fmtVal(s4, s4Proj, 30, addS4);
-
-  renderDualBar("simPBar", p, pProj, 60, includePlan);
-  renderDualBar("simMBar", m, mProj, 60, includePlan);
-  renderDualBar("simS3Bar", s3, s3Proj, 30, includePlan);
-  renderDualBar("simS4Bar", s4, s4Proj, 30, includePlan);
-
-  const comb = p + m, combProj = pProj + mProj;
-  const s5Now = isPre ? (comb >= 80 && (s3 >= 25 || s4 >= 25)) : (p === 60 && m >= 40);
-  const s5Proj = isPre ? (combProj >= 80 && (s3Proj >= 25 || s4Proj >= 25)) : (pProj === 60 && mProj >= 40);
-
+  document.getElementById("simPVal").textContent = `${p} / 60 EC`; document.getElementById("simMVal").textContent = `${m} / 60 EC`;
+  if (document.getElementById("simS3Val")) document.getElementById("simS3Val").textContent = `${s3} / 30 EC`;
+  if (document.getElementById("simS4Val")) document.getElementById("simS4Val").textContent = `${s4} / 30 EC`;
+  const comb = p + m, s5Ok = isPre ? (comb >= 80 && (s3 >= 25 || s4 >= 25)) : (p === 60 && m >= 40);
   const checks = isNL ? [
-    [ "Naar S3/S4 (Hoofdfase)", p >= 45, pProj >= 45, p >= 45 ? `Voldaan (${p} EC)` : `Eis: ≥ 45 EC in P-fase (nu ${p} EC)`, `Nu ${p} EC → met studieplan ${pProj} EC` ],
-    [ isPre?"Naar S5 (Stage · Cohort vóór 2025)":"Naar S5 (Stage · Cohort 2025+)", s5Now, s5Proj, isPre?(s5Now?`Voldaan (${comb} EC J1+J2 · S3:${s3}/S4:${s4})`:`Eis: ≥80 EC J1+J2 & ≥25 S3 OF S4`):(s5Now?`Voldaan (60P + ${m} J2)`:`Eis: = 60 EC Propedeuse & ≥ 40 EC Jaar 2`), isPre?`Nu ${comb} EC (S3:${s3}/S4:${s4}) → met studieplan ${combProj} EC (S3:${s3Proj}/S4:${s4Proj})`:`Nu ${p}P + ${m} J2 → met studieplan ${pProj}P + ${mProj} J2` ],
-    [ "Naar S6 (Minor · OER W6)", p >= T.s6ReqP, pProj >= T.s6ReqP, p >= T.s6ReqP ? "Voldaan (60 EC P-fase)" : `Eis OER W6: = 60 EC uit jaar 1 behaald`, `Nu ${p} / 60 EC → met studieplan ${pProj} / 60 EC` ],
-    [ "Naar S7 (Differentiatie)", comb >= 111 && (s5||s5r), combProj >= 111 && (s5||s5r), "Eis: 111 EC (S1–S4) & Stage behaald of reparatie", `Nu ${comb} / 111 EC → met studieplan ${combProj} / 111 EC` ],
-    [ "Naar S8 (Afstuderen)", comb === 120 && s5 && s7, combProj === 120 && s5 && s7, "Eis: 120 EC (S1–S4), Stage 30 EC & PRS7 behaald", `Nu ${comb} / 120 EC → met studieplan ${combProj} / 120 EC` ]
+    [ "Naar S3/S4 (Hoofdfase)", p >= 45, p >= 45 ? `Voldaan (${p} EC)` : `Nog ${45-p} EC in P-fase nodig` ],
+    [ isPre?"Naar S5 (Stage · Cohort vóór 2025)":"Naar S5 (Stage · Cohort 2025+)", s5Ok, isPre?(s5Ok?`Voldaan (${comb} EC J1+J2 · S3:${s3}/S4:${s4})`:`Eis: ≥80 EC J1+J2 (nu ${comb}) & ≥25 S3 (${s3}) OF S4 (${s4})`):(s5Ok?`Voldaan (60P + ${m} J2)`:`Eis: 60P (nu ${p}) & ≥40 J2 (nu ${m})`) ],
+    [ "Naar S6 (Minor · OER W6)", p >= T.s6ReqP, p >= T.s6ReqP ? "Voldaan (60 EC P-fase)" : `Nog ${60-p} EC in P-fase nodig` ],
+    [ "Naar S7 (Differentiatie)", comb >= 111 && (s5||s5r), "Eis: 111 EC (S1–S4) & Stage behaald of reparatie" ],
+    [ "Naar S8 (Afstuderen)", comb === 120 && s5 && s7, "Eis: 120 EC (S1–S4), Stage 30 EC & PRS7 behaald" ]
   ] : [
-    [ "To S3/S4 (Main Phase)", p >= 45, pProj >= 45, p >= 45 ? `Met (${p} EC)` : `Requires ≥ 45 EC in P-phase (now ${p} EC)`, `Now ${p} EC → with plan ${pProj} EC` ],
-    [ isPre?"To S5 (Internship · Pre-2025)":"To S5 (Internship · Cohort 2025+)", s5Now, s5Proj, isPre?(s5Now?`Met (${comb} EC Y1+Y2 · S3:${s3}/S4:${s4})`:`Requires ≥80 Y1+Y2 & ≥25 S3 OR S4`):(s5Now?`Met (60P + ${m}M)`:`Requires = 60 EC P-phase & ≥ 40 EC Main Phase`), isPre?`Now ${comb} EC (S3:${s3}/S4:${s4}) → with plan ${combProj} EC (S3:${s3Proj}/S4:${s4Proj})`:`Now ${p}P + ${m}M → with plan ${pProj}P + ${mProj}M` ],
-    [ "To S6 (Minor)", p >= T.s6ReqP, pProj >= T.s6ReqP, p >= T.s6ReqP ? `Met (${p} EC)` : `Requires ≥ 45 EC in P-phase`, `Now ${p} / 45 EC → with plan ${pProj} / 45 EC` ],
-    [ "To S7 (Differentiation)", comb >= 111 && (s5||s5r), combProj >= 111 && (s5||s5r), "Requires 111 EC (S1–S4) & S5 = 30 EC or repair", `Now ${comb} / 111 EC → with plan ${combProj} / 111 EC` ],
-    [ "To S8 (Graduation)", comb === 120 && s5 && s7, combProj === 120 && s5 && s7, "Requires 120 EC (S1–S4), S5 = 30 EC & MEP7A executed", `Now ${comb} / 120 EC → with plan ${combProj} / 120 EC` ]
+    [ "To S3/S4 (Main Phase)", p >= 45, p >= 45 ? `Met (${p} EC)` : `Need ${45-p} more EC in P-phase` ],
+    [ isPre?"To S5 (Internship · Pre-2025)":"To S5 (Internship · Cohort 2025+)", s5Ok, isPre?(s5Ok?`Met (${comb} EC Y1+Y2 · S3:${s3}/S4:${s4})`:`Need ≥80 Y1+Y2 (now ${comb}) & ≥25 S3 (${s3}) OR S4 (${s4})`):(s5Ok?`Met (60P + ${m}M)`:`Need 60P (now ${p}) & ≥40M (now ${m})`) ],
+    [ "To S6 (Minor)", p >= T.s6ReqP, p >= T.s6ReqP ? `Met (${p} EC)` : `Need ${45-p} more EC in P-phase` ],
+    [ "To S7 (Differentiation)", comb >= 111 && (s5||s5r), "Requires 111 EC (S1–S4) & S5 = 30 EC or repair" ],
+    [ "To S8 (Graduation)", comb === 120 && s5 && s7, "Requires 120 EC (S1–S4), S5 = 30 EC & MEP7A executed" ]
   ];
-
-  const hasPlanDiff = includePlan && proj.plannedTotal > 0;
-  document.getElementById("advancementResults").innerHTML = checks.map(([t, okNow, okProj, det, projNote]) => {
-    const isProjected = !okNow && hasPlanDiff && okProj;
-    const cls = isProjected ? 'class="adv-row-proj"' : '';
-    const bgStyle = okNow ? 'border:1px solid var(--ok-border); background:var(--ok-bg);' : 'border:1px solid var(--border); background:var(--surface-alt);';
-    const badgeCls = okNow ? 'pill-ok' : isProjected ? 'pill-proj' : 'pill-neutral';
-    const badgeTxt = okNow ? (isNL?'&#10003; Toelaatbaar':'&#10003; Eligible') : isProjected ? (isNL?'&#10022; Haalbaar met plan':'&#10022; Projected with Plan') : (isNL?'Nog niet':'Not yet');
-    return `<div ${cls} style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border-radius:10px; ${bgStyle}"><div><div style="font-weight:700; font-size:13.5px; color:${okNow?'var(--ok-text)':'var(--text)'};">${t}</div><div style="font-size:12px; color:${okNow?'var(--ok-text)':'var(--text-muted)'};">${det}</div>${hasPlanDiff && !okNow ? `<div style="font-size:11.5px; font-weight:700; margin-top:2px; color:${isProjected?'var(--fontys-magenta)':'var(--text-muted)'};">${projNote}</div>` : ''}</div><span class="badge ${badgeCls}">${badgeTxt}</span></div>`;
-  }).join("");
+  document.getElementById("advancementResults").innerHTML = checks.map(([t,ok,det])=>`<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px; border-radius:10px; border:1px solid ${ok?'var(--ok-border)':'var(--border)'}; background:${ok?'var(--ok-bg)':'var(--surface-alt)'};"><div><div style="font-weight:700; font-size:13.5px; color:${ok?'var(--ok-text)':'var(--text)'};">${t}</div><div style="font-size:12px; color:${ok?'var(--ok-text)':'var(--text-muted)'};">${det}</div></div><span class="badge ${ok?'pill-ok':'pill-neutral'}">${ok?(isNL?'Toelaatbaar':'Eligible'):(isNL?'Nog niet':'Not yet')}</span></div>`).join("");
 }
 
 function renderCalendar() {
@@ -3804,10 +3689,9 @@ function applyPlanPreset(preset) {
 }
 function clearStudyPlan() { if (Object.keys(state.studyPlan).length && !confirm(currentProg==='nl'?"Alle toetsen uit je studieplan wissen?":"Clear all tests from your Study Plan?")) return; state.studyPlan = {}; saveState(); renderStudyPlan(); }
 function computePlanProjections() {
-  const earned = getProgressStats(); let plannedP = 0, plannedS3 = 0, plannedS4 = 0;
-  COURSES.filter(c => c.year <= 2).forEach(c => { if (evaluateCourseCompensation(c).coursePassed || state.passedCourses[c.id]) return; const unp = c.subtests.filter(st => !isSubtestPassed(c.id, st.code)); if (!unp.length) return; if (unp.every(st => !!state.studyPlan[st.code])) { if (c.semester==="S1"||c.semester==="S2") plannedP += c.ec; else if (c.semester==="S3") plannedS3 += c.ec; else if (c.semester==="S4") plannedS4 += c.ec; } });
-  const plannedM = plannedS3 + plannedS4;
-  return { earned, plannedP, plannedS3, plannedS4, plannedM, plannedTotal: plannedP + plannedM, projP: earned.pEc + plannedP, projS3: earned.s3Ec + plannedS3, projS4: earned.s4Ec + plannedS4, projM: earned.mEc + plannedM, projTotal: earned.total + plannedP + plannedM };
+  const earned = getProgressStats(); let plannedP = 0, plannedM = 0;
+  COURSES.filter(c => c.year <= 2).forEach(c => { if (evaluateCourseCompensation(c).coursePassed || state.passedCourses[c.id]) return; const unp = c.subtests.filter(st => !isSubtestPassed(c.id, st.code)); if (!unp.length) return; if (unp.every(st => !!state.studyPlan[st.code])) { if (c.semester==="S1"||c.semester==="S2") plannedP += c.ec; else plannedM += c.ec; } });
+  return { earned, plannedP, plannedM, plannedTotal: plannedP + plannedM, projP: earned.pEc + plannedP, projM: earned.mEc + plannedM, projTotal: earned.total + plannedP + plannedM };
 }
 function getNotPassedOverview() { const rows = []; COURSES.filter(c => c.year <= 2).forEach(c => { const comp = evaluateCourseCompensation(c); c.subtests.forEach(st => { if (getSubStatus(c.id, st.code) === "failed") rows.push({ course:c, subtest:st, grade:state.subtestGrades[st.code]||"", comp, plannedQ:state.studyPlan[st.code]||null }); }); }); return rows; }
 function getUnderwaterProgress() { const items = []; COURSES.filter(c => c.year <= 2).forEach(c => { if (evaluateCourseCompensation(c).coursePassed || state.passedCourses[c.id]) return; const passedSubs = c.subtests.filter(st => getSubStatus(c.id, st.code) === "passed"); if (passedSubs.length > 0 && passedSubs.length < c.subtests.length) items.push({ course:c, passedSubs, totalSubs:c.subtests.length }); }); return items; }
@@ -3851,14 +3735,10 @@ function renderStudyPlan() {
   const regs = entries.filter(e => isRegYes(e.subtest.reg));
 
   const renderColCard = (p) => {
-    const items = visEntries.filter(e => e.periodId === p.id), qHint = (state.cohort==="sep"?p.sepQ:p.febQ).join(" / ");
-    const wExams = items.filter(e => isWrittenExam(e.subtest)).length, otherCnt = items.length - wExams, loadScore = wExams + otherCnt * 0.2;
-    const isHeavy = wExams >= 5 || loadScore >= 6.6, isBusy = !isHeavy && loadScore >= 5.2;
-    const loadClass = isHeavy?"pill-err":isBusy?"pill-warn":items.length>0?"pill-ok":"pill-neutral";
-    const loadText = isNL?(isHeavy?"Zwaar":isBusy?"Druk":items.length>0?"In balans":"Leeg"):(isHeavy?"Heavy":isBusy?"Busy":items.length>0?"Balanced":"Empty");
-    const loadTip = isNL?`Gewogen druk: ${wExams} schriftelijk${wExams===1?' tentamen':'e tentamens'} (intekenplicht, weegt zwaar) + ${otherCnt} overig (project/practicum/casus, weegt licht)`:`Weighted load: ${wExams} registered written exam${wExams===1?'':'s'} (heavy weight) + ${otherCnt} other (projects/labs/cases, light weight)`;
-    const breakdown = items.length?(isNL?`<strong>${wExams}</strong> schrift. tentamen${wExams===1?'':'s'} &middot; ${otherCnt} overig`:`<strong>${wExams}</strong> written exam${wExams===1?'':'s'} &middot; ${otherCnt} other`):(isNL?'0 schrift. tentamens':'0 written exams');
-    return `<div class="plan-col"><div class="plan-col-head"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><strong style="font-size:14.5px;">${p.title}</strong><span class="badge ${loadClass}" title="${loadTip}">${items.length} &middot; ${loadText}</span></div><div style="font-size:12px; font-weight:700; color:var(--fontys-magenta); margin-top:2px;">${p.dates}</div><div style="font-size:11.5px; color:var(--text-muted); margin-top:3px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;"><span>${isNL?'Kwartielen':'Quarters'}: <strong>${qHint}</strong></span><span style="${wExams>=5?'color:#dc2626; font-weight:800;':''}">${breakdown}</span></div></div>
+    const items = visEntries.filter(e => e.periodId === p.id), qHint = (state.cohort==="sep"?p.sepQ:p.febQ).join(" / "), pRegs = items.filter(e => isRegYes(e.subtest.reg)).length;
+    const loadClass = items.length>=8?"pill-err":items.length>=5?"pill-warn":items.length>0?"pill-ok":"pill-neutral";
+    const loadText = isNL?(items.length>=8?"Zwaar":items.length>=5?"Druk":items.length>0?"In balans":"Leeg"):(items.length>=8?"Heavy":items.length>=5?"Busy":items.length>0?"Balanced":"Empty");
+    return `<div class="plan-col"><div class="plan-col-head"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><strong style="font-size:14.5px;">${p.title}</strong><span class="badge ${loadClass}">${items.length} &middot; ${loadText}</span></div><div style="font-size:12px; font-weight:700; color:var(--fontys-magenta); margin-top:2px;">${p.dates}</div><div style="font-size:11.5px; color:var(--text-muted); margin-top:2px; display:flex; justify-content:space-between;"><span>${isNL?'Kwartielen':'Quarters'}: <strong>${qHint}</strong></span>${pRegs?`<span style="color:var(--warn-text); font-weight:700;">${pRegs} ${isNL?'intek.':'reg.'}</span>`:''}</div></div>
       <div class="plan-col-body">${items.length ? items.map(e => {
         const validQs = Object.entries(e.subtest.schedule||{}), prevG = state.subtestGrades[e.subtest.code], typeLbl = isPersonalResitEntry(e)?(isNL?'Herkansing':'Resit'):(isNL?'Regulier':'Regular'), stStatus = getSubStatus(e.course.id, e.subtest.code), isFail = stStatus === "failed";
         return `<div class="plan-item domain-${e.course.domain}"><div class="plan-item-head"><div style="cursor:pointer;" onclick="openCourseModal('${e.course.id}')"><div style="font-size:11px; font-weight:800; opacity:0.88;">${e.subtest.code} &middot; ${e.quarter} (${typeLbl})${prevG?(isNL?' · Eerder: ':' · Prev: ')+prevG:''}</div><div style="font-weight:700; color:var(--text); line-height:1.25;">${e.subtest.name}</div><div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${e.course.shortCode} · ${e.subtest.form}</div></div><button class="plan-remove no-print" title="${isNL?'Verwijder uit studieplan':'Remove from Study Plan'}" onclick="removePlannedSubtest('${e.subtest.code}')">&times;</button></div>
