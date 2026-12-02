@@ -3157,7 +3157,7 @@ function loadStateFor(p) {
 function isResitLabel(t) { return /^(herkansing|resit)/i.test(String(t || "")) || t === "*"; }
 function isRegularLabel(t) { return /^(regulier|regular)$/i.test(String(t || "")); }
 function isRegYes(r) { return /^(ja|yes)$/i.test(String(r || "")); }
-function isWrittenExam(st) { return /(schriftelijk|written)/i.test(st.form || ""); }
+function isWrittenExam(st) { return /(schriftelijk|written)/i.test(st.form || "") && isRegYes(st.reg); }
 
 function populateLocalizedSelects() {
   const isNL = currentProg === "nl";
@@ -3735,10 +3735,14 @@ function renderStudyPlan() {
   const regs = entries.filter(e => isRegYes(e.subtest.reg));
 
   const renderColCard = (p) => {
-    const items = visEntries.filter(e => e.periodId === p.id), qHint = (state.cohort==="sep"?p.sepQ:p.febQ).join(" / "), pRegs = items.filter(e => isRegYes(e.subtest.reg)).length;
-    const loadClass = items.length>=8?"pill-err":items.length>=5?"pill-warn":items.length>0?"pill-ok":"pill-neutral";
-    const loadText = isNL?(items.length>=8?"Zwaar":items.length>=5?"Druk":items.length>0?"In balans":"Leeg"):(items.length>=8?"Heavy":items.length>=5?"Busy":items.length>0?"Balanced":"Empty");
-    return `<div class="plan-col"><div class="plan-col-head"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><strong style="font-size:14.5px;">${p.title}</strong><span class="badge ${loadClass}">${items.length} &middot; ${loadText}</span></div><div style="font-size:12px; font-weight:700; color:var(--fontys-magenta); margin-top:2px;">${p.dates}</div><div style="font-size:11.5px; color:var(--text-muted); margin-top:2px; display:flex; justify-content:space-between;"><span>${isNL?'Kwartielen':'Quarters'}: <strong>${qHint}</strong></span>${pRegs?`<span style="color:var(--warn-text); font-weight:700;">${pRegs} ${isNL?'intek.':'reg.'}</span>`:''}</div></div>
+    const items = visEntries.filter(e => e.periodId === p.id), qHint = (state.cohort==="sep"?p.sepQ:p.febQ).join(" / ");
+    const wExams = items.filter(e => isWrittenExam(e.subtest)).length, otherCnt = items.length - wExams, loadScore = wExams + otherCnt * 0.2;
+    const isHeavy = wExams >= 5 || loadScore >= 6.6, isBusy = !isHeavy && loadScore >= 5.2;
+    const loadClass = isHeavy?"pill-err":isBusy?"pill-warn":items.length>0?"pill-ok":"pill-neutral";
+    const loadText = isNL?(isHeavy?"Zwaar":isBusy?"Druk":items.length>0?"In balans":"Leeg"):(isHeavy?"Heavy":isBusy?"Busy":items.length>0?"Balanced":"Empty");
+    const loadTip = isNL?`Gewogen druk: ${wExams} schriftelijk${wExams===1?' tentamen':'e tentamens'} (intekenplicht, weegt zwaar) + ${otherCnt} overig (project/practicum/casus, weegt licht)`:`Weighted load: ${wExams} registered written exam${wExams===1?'':'s'} (heavy weight) + ${otherCnt} other (projects/labs/cases, light weight)`;
+    const breakdown = items.length?(isNL?`<strong>${wExams}</strong> schrift. tentamen${wExams===1?'':'s'} &middot; ${otherCnt} overig`:`<strong>${wExams}</strong> written exam${wExams===1?'':'s'} &middot; ${otherCnt} other`):(isNL?'0 schrift. tentamens':'0 written exams');
+    return `<div class="plan-col"><div class="plan-col-head"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><strong style="font-size:14.5px;">${p.title}</strong><span class="badge ${loadClass}" title="${loadTip}">${items.length} &middot; ${loadText}</span></div><div style="font-size:12px; font-weight:700; color:var(--fontys-magenta); margin-top:2px;">${p.dates}</div><div style="font-size:11.5px; color:var(--text-muted); margin-top:3px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;"><span>${isNL?'Kwartielen':'Quarters'}: <strong>${qHint}</strong></span><span style="${wExams>=5?'color:#dc2626; font-weight:800;':''}">${breakdown}</span></div></div>
       <div class="plan-col-body">${items.length ? items.map(e => {
         const validQs = Object.entries(e.subtest.schedule||{}), prevG = state.subtestGrades[e.subtest.code], typeLbl = isPersonalResitEntry(e)?(isNL?'Herkansing':'Resit'):(isNL?'Regulier':'Regular'), stStatus = getSubStatus(e.course.id, e.subtest.code), isFail = stStatus === "failed";
         return `<div class="plan-item domain-${e.course.domain}"><div class="plan-item-head"><div style="cursor:pointer;" onclick="openCourseModal('${e.course.id}')"><div style="font-size:11px; font-weight:800; opacity:0.88;">${e.subtest.code} &middot; ${e.quarter} (${typeLbl})${prevG?(isNL?' · Eerder: ':' · Prev: ')+prevG:''}</div><div style="font-weight:700; color:var(--text); line-height:1.25;">${e.subtest.name}</div><div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${e.course.shortCode} · ${e.subtest.form}</div></div><button class="plan-remove no-print" title="${isNL?'Verwijder uit studieplan':'Remove from Study Plan'}" onclick="removePlannedSubtest('${e.subtest.code}')">&times;</button></div>
