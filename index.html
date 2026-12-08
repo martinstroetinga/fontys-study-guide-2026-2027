@@ -1886,6 +1886,314 @@
       body { background: #fff !important; color: #000 !important; }
       .card, .plan-col { box-shadow: none !important; break-inside: avoid; }
     }
+
+    /* ===== NEW: P-FASE BADGE, MANUAL ADD BTN, DRAG-AND-DROP & SEMESTER PLANNER ===== */
+    .plan-item-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .p-phase-tag {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.25px;
+      text-transform: uppercase;
+      background: #e0e7ff;
+      color: #3730a3;
+      border: 1px solid #a5b4fc;
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+    [data-theme="dark"] .p-phase-tag {
+      background: rgba(99, 102, 241, 0.25);
+      color: #c7d2fe;
+      border-color: rgba(129, 140, 248, 0.55);
+    }
+    .plan-retry-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+      margin-top: 4px;
+    }
+    [data-theme="dark"] .plan-retry-badge {
+      background: rgba(22, 163, 74, 0.22);
+      color: #86efac;
+      border-color: rgba(74, 222, 128, 0.45);
+    }
+    .plan-add-btn {
+      margin-top: auto;
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1.5px dashed var(--border-strong);
+      background: var(--surface);
+      color: var(--fontys-purple);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+    .plan-add-btn:hover {
+      border-color: var(--fontys-magenta);
+      color: var(--fontys-magenta);
+      background: rgba(229, 0, 125, 0.05);
+      transform: translateY(-1px);
+    }
+    [data-theme="dark"] .plan-add-btn { color: #e9d5ff; }
+    .plan-add-btn .plus-ic {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--fontys-purple);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .plan-add-btn:hover .plus-ic { background: var(--fontys-magenta); }
+
+    /* Drag & Drop on Study Plan */
+    .plan-item[draggable="true"] { cursor: grab; transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease; }
+    .plan-item[draggable="true"]:active { cursor: grabbing; }
+    .plan-item.is-dragging { opacity: 0.42; transform: scale(0.97); }
+    .drag-grip {
+      display: inline-block;
+      color: var(--text-muted);
+      opacity: 0.55;
+      font-size: 11px;
+      margin-right: 4px;
+      letter-spacing: -1px;
+      user-select: none;
+    }
+    .plan-col { position: relative; transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease; }
+    .plan-col.drag-target-ok { border-color: rgba(22, 163, 74, 0.55) !important; box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.15); }
+    .plan-col.drop-valid-hover {
+      border: 2px dashed #16a34a !important;
+      background: rgba(22, 163, 74, 0.08) !important;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22);
+    }
+    .plan-col.drop-invalid-hover, .sem-slot.drop-invalid-hover {
+      border: 2px dashed #dc2626 !important;
+      background: rgba(220, 38, 38, 0.13) !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.25) !important;
+    }
+    .drop-banner {
+      display: none;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 6px;
+      pointer-events: none;
+    }
+    .plan-col.drop-valid-hover .drop-banner.ok { display: block; background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .plan-col.drop-invalid-hover .drop-banner.err { display: block; background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+    [data-theme="dark"] .plan-col.drop-valid-hover .drop-banner.ok { background: rgba(22,163,74,0.28); color: #86efac; }
+    [data-theme="dark"] .plan-col.drop-invalid-hover .drop-banner.err { background: rgba(220,38,38,0.28); color: #fca5a5; }
+    @keyframes dropShake {
+      0%,100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .drop-shake { animation: dropShake 0.36s ease; border-color: #dc2626 !important; background: rgba(220, 38, 38, 0.12) !important; }
+
+    /* Manual Add Modal list */
+    .manual-add-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .manual-add-row:last-child { border-bottom: none; }
+    .manual-add-row:hover { background: var(--surface-alt); }
+    .manual-period-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+
+    /* Toast feedback */
+    .planner-toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+      max-width: 92vw;
+      text-align: center;
+    }
+    .planner-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .planner-toast.ok { background: #15803d; color: #fff; }
+    .planner-toast.err { background: #dc2626; color: #fff; }
+    .planner-toast.info { background: var(--fontys-purple); color: #fff; }
+
+    /* ===== SEMESTER PLANNER ===== */
+    .sem-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 54px;
+      padding: 12px;
+      border-radius: 11px;
+      border: 1.5px dashed var(--border-strong);
+      background: var(--surface-alt);
+      transition: all 0.15s ease;
+    }
+    .sem-bank.drop-valid-hover {
+      border-color: var(--fontys-magenta);
+      background: rgba(229, 0, 125, 0.07);
+    }
+    .sem-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sem-year-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+    @media (max-width: 780px) {
+      .sem-year-row { grid-template-columns: 1fr; }
+    }
+    .sem-year-lbl {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-weight: 800;
+      color: var(--fontys-purple);
+    }
+    [data-theme="dark"] .sem-year-lbl { color: #e9d5ff; }
+    .sem-slot {
+      min-height: 92px;
+      padding: 10px;
+      border-radius: 11px;
+      border: 1.5px dashed var(--border-strong);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.15s ease;
+      position: relative;
+    }
+    .sem-slot.has-card { border-style: solid; border-color: var(--border); background: var(--surface-alt); }
+    .sem-slot.drag-target-ok { border-color: rgba(22, 163, 74, 0.55); box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.14); }
+    .sem-slot.drop-valid-hover { border: 2px dashed #16a34a !important; background: rgba(22, 163, 74, 0.08) !important; }
+    .sem-slot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: var(--text-muted);
+    }
+    .sem-slot-term-fall { color: #9a3412; }
+    .sem-slot-term-spring { color: #0369a1; }
+    [data-theme="dark"] .sem-slot-term-fall { color: #fdba74; }
+    [data-theme="dark"] .sem-slot-term-spring { color: #7dd3fc; }
+    .sem-slot-msg {
+      display: none;
+      padding: 6px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      pointer-events: none;
+    }
+    .sem-slot.drop-invalid-hover .sem-slot-msg.err { display: block; background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .sem-slot.drop-valid-hover .sem-slot-msg.ok { display: block; background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .sem-card {
+      border-radius: 9px;
+      padding: 10px 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--fontys-purple);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      cursor: grab;
+      transition: transform 0.13s ease, opacity 0.13s ease;
+    }
+    .sem-card:active { cursor: grabbing; }
+    .sem-card.is-dragging { opacity: 0.4; transform: scale(0.97); }
+    .sem-card.phase-p { border-left-color: #4f46e5; }
+    .sem-card.phase-m { border-left-color: #0284c7; }
+    .sem-card.phase-y3 { border-left-color: #d97706; }
+    .sem-card.phase-y4 { border-left-color: #e5007d; }
+    .sem-card.phase-extra { border-left-color: #64748b; }
+    .sem-card.st-done { background: rgba(22, 163, 74, 0.08); }
+    .sem-card.st-active { background: rgba(229, 0, 125, 0.06); }
+    .sem-offer-pill {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .offer-fall { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+    .offer-spring { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+    .offer-both { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
+    [data-theme="dark"] .offer-fall { background: rgba(234,88,12,0.22); color: #fdba74; border-color: rgba(251,146,60,0.45); }
+    [data-theme="dark"] .offer-spring { background: rgba(2,132,199,0.24); color: #7dd3fc; border-color: rgba(56,189,248,0.45); }
+    .sem-mini-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sem-mini-btn:hover { border-color: var(--fontys-magenta); color: var(--fontys-magenta); }
+    .sem-status-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sem-status-btn.st-done { background: #dcfce7; color: #15803d; border-color: #86efac; }
+    .sem-status-btn.st-active { background: #fce7f3; color: #be185d; border-color: #f9a8d4; }
+    .sem-status-btn.st-planned { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
   </style>
 </head>
 <body>
@@ -1924,6 +2232,7 @@
         <button class="nav-tab" data-view="curriculum" onclick="switchView('curriculum')" data-i18n="navCurriculum"></button>
         <button class="nav-tab" data-view="courses" onclick="switchView('courses')" data-i18n="navCourses"></button>
         <button class="nav-tab" data-view="studyplan" onclick="switchView('studyplan')"><span data-i18n="navStudyPlan"></span> <span id="planTabBadge" class="badge pill-neutral" style="margin-left:4px;">0</span></button>
+        <button class="nav-tab" data-view="semplanner" onclick="switchView('semplanner')" data-i18n="navSemPlanner"></button>
         <button class="nav-tab" data-view="exams" onclick="switchView('exams')" data-i18n="navExams"></button>
         <button class="nav-tab" data-view="advancement" onclick="switchView('advancement')" data-i18n="navAdvancement"></button>
         <button class="nav-tab" data-view="calendar" onclick="switchView('calendar')" data-i18n="navCalendar"></button>
@@ -2170,7 +2479,7 @@
 
         <div id="oppBulkBar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <label id="oppHidePassedPill" class="hide-passed-pill"><input type="checkbox" id="oppHidePassedToggle" onchange="onHidePassedToggleChange()" /><span id="oppHidePassedLbl"></span></label>
+            <label id="oppHidePassedPill" class="hide-passed-pill active"><input type="checkbox" id="oppHidePassedToggle" checked onchange="onHidePassedToggleChange()" /><span id="oppHidePassedLbl"></span></label>
             <button id="markShownPassedBtn" class="btn btn-outline btn-sm" onclick="markFilteredPassed()" style="border-color:#16a34a; color:#15803d; font-weight:700; padding:7px 12px;"></button>
             <button id="resetShownBtn" class="btn btn-outline btn-sm" onclick="resetFilteredStatuses()" style="font-size:12px;"></button>
           </div>
@@ -2181,6 +2490,59 @@
       </div>
     </section>
 
+
+    <!-- VIEW: SEMESTER PLANNER -->
+    <section id="view-semplanner" class="view">
+      <div class="card" style="margin-bottom:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+          <div>
+            <h2 class="section-title" style="margin:0 0 4px;" data-i18n="semPlanTitle"></h2>
+            <p class="section-sub" style="margin:0;" data-i18n="semPlanSub"></p>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <label style="font-size:12px; font-weight:700; color:var(--text-muted);" data-i18n="semStartYearLbl"></label>
+            <select id="semStartYearSelect" class="select" onchange="setSemPlanStartYear(this.value)">
+              <option value="2023">2023–2024</option>
+              <option value="2024">2024–2025</option>
+              <option value="2025">2025–2026</option>
+              <option value="2026" selected>2026–2027</option>
+              <option value="2027">2027–2028</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+            <button class="btn btn-sm" style="background:var(--fontys-purple); color:#fff; border:none;" onclick="applySemPlanPreset('sep')" data-i18n="semPresetSep"></button>
+            <button class="btn btn-outline btn-sm" onclick="applySemPlanPreset('feb')" data-i18n="semPresetFeb"></button>
+            <button class="btn btn-outline btn-sm" onclick="addSemPlanYear()" data-i18n="semAddYear"></button>
+            <button class="btn btn-outline btn-sm" onclick="addExtraResitSemester()" data-i18n="semAddExtra"></button>
+            <button class="btn btn-outline btn-sm" style="color:#dc2626; border-color:#fca5a5;" onclick="clearSemPlan()" data-i18n="semClear"></button>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; font-size:11.5px;">
+            <span class="sem-offer-pill offer-fall" data-i18n="semLegendFall"></span>
+            <span class="sem-offer-pill offer-spring" data-i18n="semLegendSpring"></span>
+            <span class="sem-offer-pill offer-both" data-i18n="semLegendBoth"></span>
+          </div>
+        </div>
+
+        <div id="semPlanSummary" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px;"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px; padding:14px 16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+          <strong style="font-size:13.5px;" data-i18n="semBankTitle"></strong>
+          <span style="font-size:11.5px; color:var(--text-muted);" data-i18n="semDragHint"></span>
+        </div>
+        <div id="semBank" class="sem-bank" ondragover="onSemBankDragOver(event)" ondragleave="onSemBankDragLeave(event)" ondrop="onSemBankDrop(event)"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div id="semTimeline" class="sem-timeline"></div>
+      </div>
+
+      <div id="semValidationBox"></div>
+    </section>
     <!-- VIEW 5: ADVANCEMENT -->
     <section id="view-advancement" class="view">
       <div class="grid-2" style="margin-bottom:20px;">
@@ -2357,6 +2719,31 @@
     </div>
   </div>
 
+
+  <!-- MANUAL ADD COURSE/SUBTEST MODAL -->
+  <div id="manualAddBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeManualAddModal()">
+    <div class="modal" style="max-width:780px;">
+      <div class="modal-head">
+        <div>
+          <h3 id="manualAddTitle" style="margin:0; font-size:17px;"></h3>
+          <div id="manualAddSub" style="font-size:12px; color:var(--text-muted); margin-top:2px;"></div>
+        </div>
+        <button class="icon-btn" onclick="closeManualAddModal()" style="color:var(--text); border-color:var(--border);">&times;</button>
+      </div>
+      <div class="modal-body" style="padding:16px 20px;">
+        <div id="manualPeriodTabs" class="manual-period-tabs"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <input id="manualAddSearch" class="input" style="flex:1; min-width:200px;" oninput="renderManualAddList()" />
+          <select id="manualAddYearFilter" class="select" onchange="renderManualAddList()"></select>
+          <select id="manualAddStatusFilter" class="select" onchange="renderManualAddList()"></select>
+        </div>
+        <div id="manualAddList" style="border:1px solid var(--border); border-radius:10px; max-height:52vh; overflow-y:auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="plannerToast" class="planner-toast"></div>
 <script>
 // ===== VERIFIED BILINGUAL CURRICULUM DATASETS (W NL + ME EN 2026-2027) =====
 const COURSES_NL = [
@@ -3060,7 +3447,12 @@ const I18N = {
     btnExportPdf:"&#128196; Export Studentcoach PDF", btnCopyText:"Kopieer tekst", copied:"Gekopieerd!",
     stagePrompt:"Waar zit je nu?", quickPlanLbl:"Snel plannen:",
     presetUpcomingResits:"Plan Komend + Herkansingen", presetFailed:"Alleen Herkansingen (Niet behaald)", presetUpcoming:"Alleen Komend Regulier", presetClear:"Plan Wissen",
-    ovStudentTitle:"Studentgegevens", ovStudentSyncHint:"Wordt automatisch overgenomen in je Studieplan", ovNamePh:"Naam student...",
+    navSemPlanner:"Semesterplanner",
+    semPlanTitle:"Interactieve Semesterplanner (J1–J4+)",
+    semPlanSub:"Sleep semesters naar het gewenste Najaar- of Voorjaar-slot om je meerjarenplanning te maken. Semesters met vast aanbod (zoals S3, S4 en S7) worden automatisch beveiligd.",
+    semStartYearLbl:"Startjaar:", semPresetSep:"Standaard September-route", semPresetFeb:"Standaard Februari-route", semAddYear:"+ Extra jaar", semAddExtra:"+ Uitloop / herkansing", semClear:"Leegmaken",
+    semLegendFall:"Alleen Najaar: S3 · S7", semLegendSpring:"Alleen Voorjaar: S4", semLegendBoth:"Najaar & Voorjaar: S1 · S2 · S5 · S6 · S8",
+    semBankTitle:"Beschikbare / ongeplande semesters", semDragHint:"Sleep naar de tijdlijn hieronder (of sleep terug om te verwijderen)",    ovStudentTitle:"Studentgegevens", ovStudentSyncHint:"Wordt automatisch overgenomen in je Studieplan", ovNamePh:"Naam student...",
     metaNamePh:"Naam student (voor PDF-rapport)...", metaIdPh:"Studentnummer / PCN...", metaNotesPh:"Notities / vragen voor je studentcoach...",
     boardTitle:"2026–2027 Periode-overzicht", boardShowLbl:"Toon:", bfAll:"Alles", bfReg:"Alleen Regulier", bfResit:"Alleen Herkansingen", bfWritten:"Alleen Schriftelijk",
     regSummaryTitle:"Verplichte ProgressPortaal Intekeningen in jouw plan",
@@ -3140,7 +3532,12 @@ const I18N = {
     btnExportPdf:"&#128196; Export Study Coach PDF", btnCopyText:"Copy text", copied:"Copied!",
     stagePrompt:"Where are you now?", quickPlanLbl:"Quick Plan:",
     presetUpcomingResits:"Plan Upcoming + Resits", presetFailed:"Resits Only (Not Passed)", presetUpcoming:"Upcoming Regular Only", presetClear:"Clear Plan",
-    ovStudentTitle:"Student Details", ovStudentSyncHint:"Automatically synced to your Study Plan", ovNamePh:"Student name...",
+    navSemPlanner:"Semester Planner",
+    semPlanTitle:"Interactive Semester Planner (Y1–Y4+)",
+    semPlanSub:"Drag semesters into your preferred Fall or Spring slots to map out your multi-year study route. Fixed Fall/Spring offerings (S3, S4, and S7) are automatically enforced.",
+    semStartYearLbl:"Start year:", semPresetSep:"Standard September Track", semPresetFeb:"Standard February Track", semAddYear:"+ Add Year", semAddExtra:"+ Extra / Resit Sem", semClear:"Clear",
+    semLegendFall:"Fall Only: S3 · S7", semLegendSpring:"Spring Only: S4", semLegendBoth:"Fall & Spring: S1 · S2 · S5 · S6 · S8",
+    semBankTitle:"Unplaced / Available Semesters", semDragHint:"Drag into the timeline below (or drag back here to unschedule)",    ovStudentTitle:"Student Details", ovStudentSyncHint:"Automatically synced to your Study Plan", ovNamePh:"Student name...",
     metaNamePh:"Student name (for PDF report)...", metaIdPh:"Student number / PCN...", metaNotesPh:"Notes / questions for your study coach...",
     boardTitle:"2026–2027 Period-by-Period Exam Board", boardShowLbl:"Show:", bfAll:"All", bfReg:"Regular Only", bfResit:"Resits Only", bfWritten:"Written Exams Only",
     regSummaryTitle:"Mandatory ProgressPortaal Registrations in your plan",
@@ -3203,7 +3600,7 @@ let REG_STEPS = I18N.nl.regSteps;
 let T = I18N.nl;
 
 function defaultState() {
-  return { cohort:"sep", currentSem:"S1", trackMode:false, passedCourses:{}, passedSubtests:{}, subtestStatus:{}, subtestGrades:{}, regChecked:{}, examPart:"Y1", studyPlan:{}, planMeta:{name:"",id:"",notes:""} };
+  return { cohort:"sep", currentSem:"S1", trackMode:false, passedCourses:{}, passedSubtests:{}, subtestStatus:{}, subtestGrades:{}, regChecked:{}, examPart:"Y1", studyPlan:{}, planMeta:{name:"",id:"",notes:""}, semesterPlan:null };
 }
 let state = defaultState();
 
@@ -3262,8 +3659,8 @@ function populateLocalizedSelects() {
     : `<option value="ALL">Any Period</option><option value="P1">Period 1 (Aug–Nov)</option><option value="P2">Period 2 (Nov–Feb)</option><option value="P3">Period 3 (Feb–Apr)</option><option value="P4">Period 4 (May–Jul)</option><option value="P5">Q9 (Last wk Aug · S4)</option>`);
 
   keepVal("oppStatusFilter", isNL
-    ? `<option value="ALL">Alle statussen</option><option value="UNPASSED">Verberg behaald</option><option value="FAILED">Alleen niet behaald</option>`
-    : `<option value="ALL">All Statuses</option><option value="UNPASSED">Hide Passed</option><option value="FAILED">Not Passed Only</option>`);
+    ? `<option value="ALL">Alle statussen</option><option value="UNPASSED" selected>Verberg behaald</option><option value="FAILED">Alleen niet behaald</option>`
+    : `<option value="ALL">All Statuses</option><option value="UNPASSED" selected>Hide Passed</option><option value="FAILED">Not Passed Only</option>`);
 
   keepVal("oppTypeFilter", isNL
     ? `<option value="ALL">Regulier &amp; Herkansingen</option><option value="REGULAR">Alleen Regulier</option><option value="RESIT">Alleen Herkansingen</option>`
@@ -3399,6 +3796,7 @@ function setProgram(prog, isInit) {
   decodeTestCode();
   renderCalendar();
   renderCoordinators();
+  renderSemesterPlanner();
   updateAllProgressUI();
 }
 
@@ -3408,6 +3806,7 @@ function switchView(v) {
   document.querySelectorAll(".nav-tab").forEach(t => t.classList.toggle("active", t.dataset.view === v));
   if (v === "advancement") renderAdvancementCheck();
   if (v === "studyplan") renderStudyPlan();
+  if (v === "semplanner") renderSemesterPlanner();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -3904,13 +4303,15 @@ function renderStudyPlan() {
     const loadText = isNL?(isHeavy?"Zwaar":isBusy?"Druk":items.length>0?"In balans":"Leeg"):(isHeavy?"Heavy":isBusy?"Busy":items.length>0?"Balanced":"Empty");
     const loadTip = isNL?`Gewogen druk: ${wExams} schriftelijk${wExams===1?' tentamen':'e tentamens'} (intekenplicht, weegt zwaar) + ${otherCnt} overig (project/practicum/casus, weegt licht)`:`Weighted load: ${wExams} registered written exam${wExams===1?'':'s'} (heavy weight) + ${otherCnt} other (projects/labs/cases, light weight)`;
     const breakdown = items.length?(isNL?`<strong>${wExams}</strong> schrift. tentamen${wExams===1?'':'s'} &middot; ${otherCnt} overig`:`<strong>${wExams}</strong> written exam${wExams===1?'':'s'} &middot; ${otherCnt} other`):(isNL?'0 schrift. tentamens':'0 written exams');
-    return `<div class="plan-col"><div class="plan-col-head"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><strong style="font-size:14.5px;">${p.title}</strong><span class="badge ${loadClass}" title="${loadTip}">${items.length} &middot; ${loadText}</span></div><div style="font-size:12px; font-weight:700; color:var(--fontys-magenta); margin-top:2px;">${p.dates}</div><div style="font-size:11.5px; color:var(--text-muted); margin-top:3px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;"><span>${isNL?'Kwartielen':'Quarters'}: <strong>${qHint}</strong></span><span style="${wExams>=5?'color:#dc2626; font-weight:800;':''}">${breakdown}</span></div></div>
-      <div class="plan-col-body">${items.length ? items.map(e => {
-        const validQs = Object.entries(e.subtest.schedule||{}), prevG = state.subtestGrades[e.subtest.code], typeLbl = isPersonalResitEntry(e)?(isNL?'Herkansing':'Resit'):(isNL?'Regulier':'Regular'), stStatus = getSubStatus(e.course.id, e.subtest.code), isFail = stStatus === "failed";
-        return `<div class="plan-item domain-${e.course.domain}"><div class="plan-item-head"><div style="cursor:pointer;" onclick="openCourseModal('${e.course.id}')"><div style="font-size:11px; font-weight:800; opacity:0.88;">${e.subtest.code} &middot; ${e.quarter} (${typeLbl})${prevG?(isNL?' · Eerder: ':' · Prev: ')+prevG:''}</div><div style="font-weight:700; color:var(--text); line-height:1.25;">${e.subtest.name}</div><div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${e.course.shortCode} · ${e.subtest.form}</div></div><button class="plan-remove no-print" title="${isNL?'Verwijder uit studieplan':'Remove from Study Plan'}" onclick="removePlannedSubtest('${e.subtest.code}')">&times;</button></div>
-          <div class="plan-check-row no-print"><label class="plan-check-lbl" title="${isNL?'Vink aan als je deze toets hebt behaald (werkt alle tabbladen bij)':'Check when passed (syncs all tabs)'}"><input type="checkbox" style="accent-color:#16a34a;" onchange="if(this.checked) setSubtestStatus('${e.course.id}','${e.subtest.code}','passed')" /><span>${isNL?'Behaald':'Passed'}</span></label><label class="plan-check-lbl ${isFail?'is-fail':''}" title="${isNL?'Vink aan als niet behaald (plant vroegste herkansing)':'Check if not passed (schedules earliest resit)'}"><input type="checkbox" style="accent-color:#dc2626;" ${isFail?'checked':''} onchange="setSubtestStatus('${e.course.id}','${e.subtest.code}', this.checked ? 'failed' : 'open')" /><span>${isNL?'Niet behaald':'Not passed'}</span></label></div>
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin-top:7px;">${isRegYes(e.subtest.reg)?`<span class="badge pill-warn" style="font-size:10.5px;">${isNL?'Intekenen verplicht':'Reg. Required'}</span>`:`<span class="badge pill-neutral" style="font-size:10.5px;">${isNL?'Geen intek.':'No exam reg.'}</span>`}<select class="select no-print" style="padding:2px 6px; font-size:11px;" onchange="movePlannedSubtest('${e.subtest.code}', this.value)">${validQs.map(([vq,vt])=>`<option value="${vq}" ${vq===e.quarter?'selected':''}>${vq} (${vt} · ${quarterPeriodShort(vq)})</option>`).join("")}</select></div></div>`;
-      }).join("") : `<div style="text-align:center; padding:26px 10px; font-size:12px; color:var(--text-muted);">${isNL?'Geen toetsen in deze periode.':'No tests in this period.'}</div>`}</div></div>`;
+    return `<div class="plan-col" data-period="${p.id}" ondragover="onPlanColDragOver(event,'${p.id}')" ondragleave="onPlanColDragLeave(event,'${p.id}')" ondrop="onPlanColDrop(event,'${p.id}')"><div class="plan-col-head"><div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><strong style="font-size:14.5px;">${p.title}</strong><span class="badge ${loadClass}" title="${loadTip}">${items.length} &middot; ${loadText}</span></div><div style="font-size:12px; font-weight:700; color:var(--fontys-magenta); margin-top:2px;">${p.dates}</div><div style="font-size:11.5px; color:var(--text-muted); margin-top:3px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;"><span>${isNL?'Kwartielen':'Quarters'}: <strong>${qHint}</strong></span><span style="${wExams>=5?'color:#dc2626; font-weight:800;':''}">${breakdown}</span></div></div>
+      <div class="plan-col-body"><div class="drop-banner ok" id="dropOk-${p.id}"></div><div class="drop-banner err" id="dropErr-${p.id}"></div>${items.length ? items.map(e => {
+        const validQs = Object.entries(e.subtest.schedule||{}), prevG = state.subtestGrades[e.subtest.code], typeLbl = isPersonalResitEntry(e)?(isNL?'Herkansing':'Resit'):(isNL?'Regulier':'Regular'), stStatus = getSubStatus(e.course.id, e.subtest.code), isFail = stStatus === "failed", isPass = stStatus === "passed";
+        const pFaseHtml = e.course.year === 1 ? `<span class="p-phase-tag" title="${isNL?'Propedeusevak (Jaar 1)':'Propedeutic course (Year 1)'}">${isNL?'P-fase':'P-phase'}</span>` : "";
+        const retryHtml = isPass ? `<div class="plan-retry-badge">&#9733; ${isNL?'Verbeterkans (al behaald)':'Grade retry (passed)'}</div>` : "";
+        return `<div class="plan-item domain-${e.course.domain}" draggable="true" data-subcode="${e.subtest.code}" ondragstart="onPlanDragStart(event,'${e.subtest.code}')" ondragend="onPlanDragEnd(event)"><div class="plan-item-head"><div style="cursor:pointer; min-width:0;" onclick="openCourseModal('${e.course.id}')"><div style="font-size:11px; font-weight:800; opacity:0.88;"><span class="drag-grip no-print" title="${isNL?'Sleep naar een andere periode':'Drag to another period'}">&#8942;&#8942;</span>${e.subtest.code} &middot; ${e.quarter} (${typeLbl})${prevG?(isNL?' · Eerder: ':' · Prev: ')+prevG:''}</div><div style="font-weight:700; color:var(--text); line-height:1.25;">${e.subtest.name}</div><div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${e.course.shortCode} · ${e.subtest.form}</div>${retryHtml}</div><div class="plan-item-right"><button class="plan-remove no-print" title="${isNL?'Verwijder uit studieplan':'Remove from Study Plan'}" onclick="removePlannedSubtest('${e.subtest.code}')">&times;</button>${pFaseHtml}</div></div>
+          <div class="plan-check-row no-print"><label class="plan-check-lbl" title="${isNL?'Vink aan als je deze toets hebt behaald (werkt alle tabbladen bij)':'Check when passed (syncs all tabs)'}"><input type="checkbox" style="accent-color:#16a34a;" ${isPass?'checked':''} onchange="setSubtestStatus('${e.course.id}','${e.subtest.code}', this.checked ? 'passed' : 'open')" /><span>${isNL?'Behaald':'Passed'}</span></label><label class="plan-check-lbl ${isFail?'is-fail':''}" title="${isNL?'Vink aan als niet behaald (plant vroegste herkansing)':'Check if not passed (schedules earliest resit)'}"><input type="checkbox" style="accent-color:#dc2626;" ${isFail?'checked':''} onchange="setSubtestStatus('${e.course.id}','${e.subtest.code}', this.checked ? 'failed' : 'open')" /><span>${isNL?'Niet behaald':'Not passed'}</span></label></div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin-top:7px;">${isRegYes(e.subtest.reg)?`<span class="badge pill-warn" style="font-size:10.5px;">${isNL?'Intekenen verplicht':'Reg. Required'}</span>`:`<span class="badge pill-neutral" style="font-size:10.5px;">${isNL?'Geen intek.':'No exam reg.'}</span>`}<select class="select no-print" style="padding:2px 6px; font-size:11px;" onmousedown="event.stopPropagation()" onchange="movePlannedSubtest('${e.subtest.code}', this.value)">${validQs.map(([vq,vt])=>`<option value="${vq}" ${vq===e.quarter?'selected':''}>${vq} (${vt} · ${quarterPeriodShort(vq)})</option>`).join("")}</select></div></div>`;
+      }).join("") : `<div style="text-align:center; padding:22px 10px; font-size:12px; color:var(--text-muted);">${isNL?'Geen toetsen in deze periode.':'No tests in this period.'}</div>`}<button class="plan-add-btn no-print" onclick="openManualAddModal('${p.id}')"><span class="plus-ic">+</span> ${isNL?'Handmatig vak toevoegen':'Add course manually'}</button></div></div>`;
   };
   document.getElementById("planBoard").innerHTML = PLAN_PERIODS.slice(0,4).map(renderColCard).join("");
   const q9Items = visEntries.filter(e => e.periodId === "P5");
@@ -4655,6 +5056,647 @@ function applyProgressImport() {
   closeProgressImport();
 }
 
+
+// ===== TOAST HELPER =====
+let _toastTimer = null;
+function showPlannerToast(msg, kind = "info") {
+  const el = document.getElementById("plannerToast");
+  if (!el) return;
+  el.textContent = msg;
+  el.className = "planner-toast show " + kind;
+  if (_toastTimer) clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(() => { el.classList.remove("show"); }, 3400);
+}
+
+// ===== FEATURE 1: MANUAL ADD MODAL (INCL. ALREADY-PASSED GRADE RETRIES) =====
+let manualAddPeriodId = "P1";
+function getSubtestSlotInPeriod(st, pId) {
+  const ent = Object.entries(st.schedule || {});
+  const matches = ent.filter(([q]) => quarterToPeriodId(q) === pId);
+  if (!matches.length) return null;
+  return { q: matches[0][0], type: matches[0][1] };
+}
+function openManualAddModal(pId) {
+  manualAddPeriodId = pId || "P1";
+  const isNL = currentProg === "nl";
+  const srch = document.getElementById("manualAddSearch");
+  if (srch) { srch.value = ""; srch.placeholder = isNL ? "Zoek op vakcode, naam of toetscode (bijv. CM2T2, Statica)..." : "Search course code, name or subtest (e.g. CM2T2, Statics)..."; }
+  const ySel = document.getElementById("manualAddYearFilter");
+  if (ySel) ySel.innerHTML = isNL
+    ? `<option value="ALL">Alle jaren (J1 &amp; J2)</option><option value="1">Jaar 1 (P-fase)</option><option value="2">Jaar 2 (Hoofdfase)</option>`
+    : `<option value="ALL">All Years (Y1 &amp; Y2)</option><option value="1">Year 1 (P-phase)</option><option value="2">Year 2 (Main Phase)</option>`;
+  const sSel = document.getElementById("manualAddStatusFilter");
+  if (sSel) sSel.innerHTML = isNL
+    ? `<option value="ALL">Alle statussen (incl. al behaald)</option><option value="PASSED">Alleen al behaald (hoger cijfer)</option><option value="UNPASSED">Alleen open / niet behaald</option>`
+    : `<option value="ALL">All statuses (incl. passed)</option><option value="PASSED">Already passed (grade retry)</option><option value="UNPASSED">Open / Not passed only</option>`;
+  renderManualAddList();
+  document.getElementById("manualAddBackdrop").classList.add("open");
+  setTimeout(() => { if (srch) srch.focus(); }, 60);
+}
+function closeManualAddModal() {
+  document.getElementById("manualAddBackdrop").classList.remove("open");
+}
+function addManualSubtestToPeriod(subCode, q, pTitle) {
+  const isNL = currentProg === "nl";
+  state.studyPlan[subCode] = q;
+  saveState();
+  renderStudyPlan();
+  renderManualAddList();
+  showPlannerToast(isNL ? `✓ ${subCode} toegevoegd aan ${pTitle} (${q})` : `✓ Added ${subCode} to ${pTitle} (${q})`, "ok");
+}
+function removeManualSubtestFromModal(subCode) {
+  const isNL = currentProg === "nl";
+  delete state.studyPlan[subCode];
+  saveState();
+  renderStudyPlan();
+  renderManualAddList();
+  showPlannerToast(isNL ? `${subCode} verwijderd uit studieplan` : `Removed ${subCode} from Study Plan`, "info");
+}
+function renderManualAddList() {
+  const isNL = currentProg === "nl";
+  const p = PLAN_PERIODS.find(x => x.id === manualAddPeriodId) || PLAN_PERIODS[0];
+  const qHint = (state.cohort === "sep" ? p.sepQ : p.febQ).join(" / ");
+  const titleEl = document.getElementById("manualAddTitle");
+  const subEl = document.getElementById("manualAddSub");
+  if (titleEl) titleEl.textContent = isNL ? `Handmatig vak toevoegen — ${p.title}` : `Add course manually — ${p.title}`;
+  if (subEl) subEl.textContent = isNL
+    ? `${p.dates} · Kwartielen: ${qHint}. Alleen toetsen die in deze periode worden aangeboden zijn zichtbaar (ook al behaalde toetsen voor een hoger cijfer).`
+    : `${p.dates} · Quarters: ${qHint}. Only tests offered in this period are shown (including already passed tests if you want to retry for a higher grade).`;
+
+  const tabsEl = document.getElementById("manualPeriodTabs");
+  if (tabsEl) {
+    tabsEl.innerHTML = PLAN_PERIODS.map(pp => {
+      const act = pp.id === manualAddPeriodId;
+      return `<button class="chip ${act ? 'active' : ''}" onclick="manualAddPeriodId='${pp.id}'; renderManualAddList();">${pp.title}</button>`;
+    }).join("");
+  }
+
+  const qSearch = (document.getElementById("manualAddSearch")?.value || "").trim().toLowerCase();
+  const yFilter = document.getElementById("manualAddYearFilter")?.value || "ALL";
+  const stFilter = document.getElementById("manualAddStatusFilter")?.value || "ALL";
+
+  const rows = [];
+  COURSES.filter(c => c.year <= 2).forEach(c => {
+    if (yFilter !== "ALL" && String(c.year) !== yFilter) return;
+    c.subtests.forEach(st => {
+      const slot = getSubtestSlotInPeriod(st, manualAddPeriodId);
+      if (!slot) return;
+      const stStatus = getSubStatus(c.id, st.code);
+      if (stFilter === "PASSED" && stStatus !== "passed") return;
+      if (stFilter === "UNPASSED" && stStatus === "passed") return;
+      if (qSearch && !`${c.code} ${c.shortCode} ${c.name} ${st.code} ${st.short} ${st.name} ${st.form} ${c.semester}`.toLowerCase().includes(qSearch)) return;
+      rows.push({ course: c, subtest: st, slot, stStatus });
+    });
+  });
+
+  const listEl = document.getElementById("manualAddList");
+  if (!listEl) return;
+  if (!rows.length) {
+    listEl.innerHTML = `<div style="padding:24px; text-align:center; font-size:13px; color:var(--text-muted);">${isNL ? 'Geen toetsen gevonden voor deze periode en filters.' : 'No tests available for this period and filter.'}</div>`;
+    return;
+  }
+
+  listEl.innerHTML = rows.map(({ course, subtest, slot, stStatus }) => {
+    const curQ = state.studyPlan[subtest.code];
+    const curPid = curQ ? quarterToPeriodId(curQ) : null;
+    const isHere = curPid === manualAddPeriodId;
+    const isElsewhere = curPid && !isHere;
+    const pTag = course.year === 1 ? `<span class="p-phase-tag" style="margin-left:5px;">${isNL?'P-fase':'P-phase'}</span>` : "";
+    const statusBadge = stStatus === "passed"
+      ? `<span class="badge pill-ok" style="font-size:10.5px;">&#10003; ${isNL?'Behaald (hoger cijfer mogelijk)':'Passed (grade retry possible)'}</span>`
+      : stStatus === "failed"
+        ? `<span class="badge pill-err" style="font-size:10.5px;">${isNL?'Niet behaald':'Not passed'}</span>`
+        : `<span class="badge pill-neutral" style="font-size:10.5px;">${isNL?'Open':'Open'}</span>`;
+    const typeBadge = isResitLabel(slot.type)
+      ? `<span class="badge pill-warn" style="font-size:10.5px;">${slot.q} · ${isNL?'Herkansing':'Resit'}</span>`
+      : `<span class="badge pill-PP" style="font-size:10.5px;">${slot.q} · ${isNL?'Regulier':'Regular'}</span>`;
+    const prevGrade = state.subtestGrades[subtest.code];
+    const actionBtn = isHere
+      ? `<button class="btn btn-outline btn-sm" style="border-color:#16a34a; color:#15803d; white-space:nowrap;" onclick="removeManualSubtestFromModal('${subtest.code}')">&#10003; ${isNL?'Ingepland (verwijder)':'Planned (remove)'}</button>`
+      : isElsewhere
+        ? `<button class="btn btn-outline btn-sm" style="border-color:var(--fontys-magenta); color:var(--fontys-magenta); white-space:nowrap;" onclick="addManualSubtestToPeriod('${subtest.code}','${slot.q}','${p.title}')">${isNL?'Verplaats van ':'Move from '}${curPid}</button>`
+        : `<button class="btn btn-primary btn-sm" style="white-space:nowrap;" onclick="addManualSubtestToPeriod('${subtest.code}','${slot.q}','${p.title}')">+ ${isNL?'Toevoegen':'Add'}</button>`;
+    return `<div class="manual-add-row"><div style="min-width:0;"><div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px;"><strong style="font-size:13px;">${subtest.code}</strong><span style="font-size:12.5px; color:var(--text);">${subtest.name}</span>${pTag}</div><div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-top:4px;">${typeBadge}${statusBadge}<span style="font-size:11.5px; color:var(--text-muted);">${course.shortCode} (${course.semester}) · ${subtest.form}${prevGrade ? ' · ' + (isNL?'Cijfer: ':'Grade: ') + prevGrade : ''}</span></div></div><div>${actionBtn}</div></div>`;
+  }).join("");
+}
+
+// ===== FEATURE 4: DRAG-AND-DROP ON STUDY PLAN WITH RED INVALID-PERIOD GUARD =====
+let draggedSubCode = null;
+function onPlanDragStart(ev, subCode) {
+  draggedSubCode = subCode;
+  ev.dataTransfer.effectAllowed = "move";
+  try { ev.dataTransfer.setData("text/plain", subCode); } catch (e) {}
+  if (ev.currentTarget) ev.currentTarget.classList.add("is-dragging");
+  const found = findCourseAndSubtest(subCode);
+  if (!found) return;
+  const curPid = state.studyPlan[subCode] ? quarterToPeriodId(state.studyPlan[subCode]) : null;
+  const isNL = currentProg === "nl";
+  // If subtest has a Q9 slot and Q9 column isn't visible yet, reveal it as a temporary drop column!
+  const q9Wrap = document.getElementById("planQ9Wrap");
+  if (q9Wrap && !q9Wrap.innerHTML.trim() && getSubtestSlotInPeriod(found.subtest, "P5")) {
+    const p5 = PLAN_PERIODS[4];
+    q9Wrap.dataset.tempDrop = "1";
+    q9Wrap.innerHTML = `<div class="plan-col drag-target-ok" data-period="P5" ondragover="onPlanColDragOver(event,'P5')" ondragleave="onPlanColDragLeave(event,'P5')" ondrop="onPlanColDrop(event,'P5')"><div class="plan-col-head"><strong>${p5.title}</strong><div style="font-size:11.5px; color:var(--fontys-magenta); font-weight:700;">${p5.dates}</div></div><div class="plan-col-body"><div class="drop-banner ok" id="dropOk-P5"></div><div class="drop-banner err" id="dropErr-P5"></div><div style="text-align:center; padding:14px; font-size:12px; color:var(--text-muted);">${isNL?'Sleep hierheen voor Q9-herkansing (S4)':'Drop here for Q9 resit (S4)'}</div></div></div>`;
+  }
+  document.querySelectorAll(".plan-col[data-period]").forEach(col => {
+    const pid = col.dataset.period;
+    if (pid === curPid) return;
+    if (getSubtestSlotInPeriod(found.subtest, pid)) col.classList.add("drag-target-ok");
+  });
+}
+function onPlanDragEnd(ev) {
+  if (ev && ev.currentTarget) ev.currentTarget.classList.remove("is-dragging");
+  draggedSubCode = null;
+  document.querySelectorAll(".plan-col[data-period]").forEach(col => {
+    col.classList.remove("drag-target-ok", "drop-valid-hover", "drop-invalid-hover");
+  });
+  const q9Wrap = document.getElementById("planQ9Wrap");
+  if (q9Wrap && q9Wrap.dataset.tempDrop === "1") {
+    delete q9Wrap.dataset.tempDrop;
+    renderStudyPlan();
+  }
+}
+function onPlanColDragOver(ev, pId) {
+  if (!draggedSubCode) return;
+  ev.preventDefault();
+  const col = ev.currentTarget;
+  const found = findCourseAndSubtest(draggedSubCode);
+  if (!found) return;
+  const curPid = state.studyPlan[draggedSubCode] ? quarterToPeriodId(state.studyPlan[draggedSubCode]) : null;
+  if (pId === curPid) {
+    ev.dataTransfer.dropEffect = "none";
+    col.classList.remove("drop-valid-hover", "drop-invalid-hover");
+    return;
+  }
+  const slot = getSubtestSlotInPeriod(found.subtest, pId);
+  const isNL = currentProg === "nl";
+  const pObj = PLAN_PERIODS.find(x => x.id === pId);
+  if (slot) {
+    ev.dataTransfer.dropEffect = "move";
+    col.classList.add("drop-valid-hover");
+    col.classList.remove("drop-invalid-hover");
+    const okEl = document.getElementById("dropOk-" + pId);
+    if (okEl) okEl.textContent = isNL
+      ? `↓ Loslaten om te verplaatsen naar ${pObj ? pObj.title : pId} (${slot.q} · ${slot.type})`
+      : `↓ Drop to move to ${pObj ? pObj.title : pId} (${slot.q} · ${slot.type})`;
+  } else {
+    ev.dataTransfer.dropEffect = "none";
+    col.classList.add("drop-invalid-hover");
+    col.classList.remove("drop-valid-hover");
+    const errEl = document.getElementById("dropErr-" + pId);
+    if (errEl) errEl.textContent = isNL
+      ? `⛔ Niet mogelijk in ${pObj ? pObj.title : pId} — geen toetskans voor ${draggedSubCode}`
+      : `⛔ Not allowed in ${pObj ? pObj.title : pId} — ${draggedSubCode} is not offered here`;
+  }
+}
+function onPlanColDragLeave(ev, pId) {
+  const col = ev.currentTarget;
+  if (ev.relatedTarget && col.contains(ev.relatedTarget)) return;
+  col.classList.remove("drop-valid-hover", "drop-invalid-hover");
+}
+function onPlanColDrop(ev, pId) {
+  ev.preventDefault();
+  const subCode = draggedSubCode || (ev.dataTransfer && ev.dataTransfer.getData("text/plain"));
+  const col = ev.currentTarget;
+  col.classList.remove("drop-valid-hover", "drop-invalid-hover");
+  if (!subCode) return;
+  const found = findCourseAndSubtest(subCode);
+  if (!found) return;
+  const curPid = state.studyPlan[subCode] ? quarterToPeriodId(state.studyPlan[subCode]) : null;
+  if (pId === curPid) return;
+  const isNL = currentProg === "nl";
+  const pObj = PLAN_PERIODS.find(x => x.id === pId);
+  const slot = getSubtestSlotInPeriod(found.subtest, pId);
+  if (!slot) {
+    col.classList.add("drop-shake");
+    setTimeout(() => col.classList.remove("drop-shake"), 420);
+    const avail = [...new Set(Object.keys(found.subtest.schedule || {}).map(q => `${quarterToPeriodId(q)} (${q})`))].join(", ");
+    showPlannerToast(isNL
+      ? `⛔ ${subCode} kan niet naar ${pObj ? pObj.title : pId}. Wel mogelijk in: ${avail}`
+      : `⛔ ${subCode} cannot be moved to ${pObj ? pObj.title : pId}. Available in: ${avail}`, "err");
+    return;
+  }
+  const q9Wrap = document.getElementById("planQ9Wrap");
+  if (q9Wrap) delete q9Wrap.dataset.tempDrop;
+  draggedSubCode = null;
+  state.studyPlan[subCode] = slot.q;
+  saveState();
+  renderStudyPlan();
+  showPlannerToast(isNL
+    ? `✓ ${subCode} verplaatst naar ${pObj ? pObj.title : pId} (${slot.q} · ${slot.type})`
+    : `✓ Moved ${subCode} to ${pObj ? pObj.title : pId} (${slot.q} · ${slot.type})`, "ok");
+}
+
+// ===== FEATURE 5: INTERACTIVE SEMESTER PLANNER (FIXED FALL/SPRING ENFORCEMENT) =====
+// Official offering rules from Study Guide semester sequence table:
+// S1, S2, S5, S6, S8: offered in BOTH Fall & Spring
+// S3 (Hoofdfase S3) & S7 (Differentiation): offered in FALL ONLY
+// S4 (Hoofdfase S4): offered in SPRING ONLY
+const SEM_CATALOG = [
+  { id:"S1", code:"S1", ec:30, allowed:["fall","spring"], phase:"p", nlName:"Propedeuse S1", enName:"Propedeutic S1" },
+  { id:"S2", code:"S2", ec:30, allowed:["fall","spring"], phase:"p", nlName:"Propedeuse S2", enName:"Propedeutic S2" },
+  { id:"S3", code:"S3", ec:30, allowed:["fall"],          phase:"m", nlName:"Hoofdfase S3", enName:"Main Phase S3" },
+  { id:"S4", code:"S4", ec:30, allowed:["spring"],        phase:"m", nlName:"Hoofdfase S4", enName:"Main Phase S4" },
+  { id:"S5", code:"S5", ec:30, allowed:["fall","spring"], phase:"y3", nlName:"Stage (WASTAGE / MEAINTERN)", enName:"Internship (S5)" },
+  { id:"S6", code:"S6", ec:30, allowed:["fall","spring"], phase:"y3", nlName:"Minor (30 EC)", enName:"Minor (30 EC)" },
+  { id:"S7", code:"S7", ec:30, allowed:["fall"],          phase:"y4", nlName:"Differentiatie S7", enName:"Differentiation S7" },
+  { id:"S8", code:"S8", ec:30, allowed:["fall","spring"], phase:"y4", nlName:"Afstuderen (S8)", enName:"Graduation (S8)" }
+];
+
+function getSemDef(semId) {
+  const base = SEM_CATALOG.find(x => x.id === semId);
+  if (base) return base;
+  if (String(semId).startsWith("EXTRA")) {
+    const n = String(semId).replace("EXTRA","") || "1";
+    return { id:semId, code:`+${n}`, ec:0, allowed:["fall","spring"], phase:"extra", nlName:"Uitloop / Herkansingssemester", enName:"Extra / Resit Semester" };
+  }
+  return null;
+}
+
+function buildDefaultSemPlan(cohortType, startYear) {
+  const sy = parseInt(startYear, 10) || 2026;
+  if (cohortType === "feb") {
+    return {
+      startYear: sy,
+      numYears: 5,
+      slots: { "0-spring":"S1", "1-fall":"S2", "1-spring":"S4", "2-fall":"S3", "2-spring":"S5", "3-fall":"S7", "3-spring":"S6", "4-fall":"S8" },
+      statuses: {},
+      extras: []
+    };
+  }
+  return {
+    startYear: sy,
+    numYears: 5,
+    slots: { "0-fall":"S1", "0-spring":"S2", "1-fall":"S3", "1-spring":"S4", "2-fall":"S5", "2-spring":"S6", "3-fall":"S7", "3-spring":"S8" },
+    statuses: {},
+    extras: []
+  };
+}
+
+function ensureSemesterPlan() {
+  if (!state.semesterPlan || !state.semesterPlan.slots) {
+    state.semesterPlan = buildDefaultSemPlan(state.cohort || "sep", 2026);
+  }
+  if (!state.semesterPlan.statuses) state.semesterPlan.statuses = {};
+  if (!state.semesterPlan.extras) state.semesterPlan.extras = [];
+  if (!state.semesterPlan.numYears) state.semesterPlan.numYears = 5;
+  if (!state.semesterPlan.startYear) state.semesterPlan.startYear = 2026;
+  return state.semesterPlan;
+}
+
+function applySemPlanPreset(type) {
+  const sp = ensureSemesterPlan();
+  state.semesterPlan = buildDefaultSemPlan(type, sp.startYear);
+  saveState();
+  renderSemesterPlanner();
+  const isNL = currentProg === "nl";
+  showPlannerToast(isNL
+    ? (type === "sep" ? "Standaard September-route ingeladen" : "Standaard Februari-route ingeladen (S4 vóór S3, S7 vóór S6)")
+    : (type === "sep" ? "Loaded Standard September Track" : "Loaded Standard February Track (S4 before S3, S7 before S6)"), "info");
+}
+function setSemPlanStartYear(val) {
+  const sp = ensureSemesterPlan();
+  sp.startYear = parseInt(val, 10) || 2026;
+  saveState();
+  renderSemesterPlanner();
+}
+function addSemPlanYear() {
+  const sp = ensureSemesterPlan();
+  if (sp.numYears >= 8) return;
+  sp.numYears += 1;
+  saveState();
+  renderSemesterPlanner();
+}
+function addExtraResitSemester() {
+  const sp = ensureSemesterPlan();
+  const nextNum = (sp.extras.length ? Math.max(...sp.extras.map(x => parseInt(x.replace("EXTRA",""),10)||0)) : 0) + 1;
+  const id = "EXTRA" + nextNum;
+  sp.extras.push(id);
+  saveState();
+  renderSemesterPlanner();
+  const isNL = currentProg === "nl";
+  showPlannerToast(isNL ? "Uitloop-/herkansingssemester toegevoegd aan de bank — sleep naar gewenst slot!" : "Added extra/resit semester to bank — drag into any slot!", "info");
+}
+function clearSemPlan() {
+  const isNL = currentProg === "nl";
+  if (!confirm(isNL ? "Alle semesters terugzetten naar de bank?" : "Move all semesters back to the unplaced bank?")) return;
+  const sp = ensureSemesterPlan();
+  sp.slots = {};
+  saveState();
+  renderSemesterPlanner();
+}
+function removeSemFromSlot(slotKey) {
+  const sp = ensureSemesterPlan();
+  delete sp.slots[slotKey];
+  saveState();
+  renderSemesterPlanner();
+}
+function cycleSemStatus(semId) {
+  const sp = ensureSemesterPlan();
+  const order = ["planned", "active", "done"];
+  const cur = sp.statuses[semId] || "planned";
+  sp.statuses[semId] = order[(order.indexOf(cur) + 1) % order.length];
+  saveState();
+  renderSemesterPlanner();
+}
+function shiftSemesterStep(slotKey, dir) {
+  const sp = ensureSemesterPlan();
+  const semId = sp.slots[slotKey];
+  if (!semId) return;
+  const def = getSemDef(semId);
+  if (!def) return;
+  const allKeys = [];
+  for (let y = 0; y < sp.numYears; y++) { allKeys.push(`${y}-fall`); allKeys.push(`${y}-spring`); }
+  const curIdx = allKeys.indexOf(slotKey);
+  if (curIdx < 0) return;
+  for (let i = curIdx + dir; i >= 0 && i < allKeys.length; i += dir) {
+    const k = allKeys[i], term = k.endsWith("-fall") ? "fall" : "spring";
+    if (!def.allowed.includes(term)) continue;
+    const occ = sp.slots[k];
+    if (occ) {
+      const occDef = getSemDef(occ);
+      const curTerm = slotKey.endsWith("-fall") ? "fall" : "spring";
+      if (!occDef || !occDef.allowed.includes(curTerm)) continue;
+      sp.slots[k] = semId;
+      sp.slots[slotKey] = occ;
+    } else {
+      sp.slots[k] = semId;
+      delete sp.slots[slotKey];
+    }
+    saveState();
+    renderSemesterPlanner();
+    return;
+  }
+  const isNL = currentProg === "nl";
+  showPlannerToast(isNL ? "Geen verder geldig slot in deze richting (voeg eventueel een extra jaar toe)." : "No further valid slot in this direction (try adding an extra year).", "info");
+}
+
+let draggedSemId = null, draggedFromSlot = null;
+function onSemDragStart(ev, semId, fromSlot) {
+  draggedSemId = semId;
+  draggedFromSlot = fromSlot || null;
+  ev.dataTransfer.effectAllowed = "move";
+  try { ev.dataTransfer.setData("text/plain", semId); } catch (e) {}
+  if (ev.currentTarget) ev.currentTarget.classList.add("is-dragging");
+  const def = getSemDef(semId);
+  if (!def) return;
+  document.querySelectorAll(".sem-slot[data-slot]").forEach(el => {
+    const sk = el.dataset.slot;
+    if (sk === draggedFromSlot) return;
+    const term = sk.endsWith("-fall") ? "fall" : "spring";
+    if (def.allowed.includes(term)) el.classList.add("drag-target-ok");
+  });
+}
+function onSemDragEnd(ev) {
+  if (ev && ev.currentTarget) ev.currentTarget.classList.remove("is-dragging");
+  draggedSemId = null;
+  draggedFromSlot = null;
+  document.querySelectorAll(".sem-slot[data-slot]").forEach(el => {
+    el.classList.remove("drag-target-ok", "drop-valid-hover", "drop-invalid-hover");
+  });
+  const b = document.getElementById("semBank");
+  if (b) b.classList.remove("drop-valid-hover");
+}
+function canDropSemInSlot(semId, targetSlot, fromSlot) {
+  const isNL = currentProg === "nl";
+  const sp = ensureSemesterPlan();
+  const def = getSemDef(semId);
+  if (!def) return { ok:false, reason:"" };
+  const targetTerm = targetSlot.endsWith("-fall") ? "fall" : "spring";
+  if (!def.allowed.includes(targetTerm)) {
+    const onlyLbl = def.allowed[0] === "fall" ? (isNL ? "het Najaar" : "Fall") : (isNL ? "het Voorjaar" : "Spring");
+    return { ok:false, reason: isNL ? `⛔ ${def.code} wordt alleen in ${onlyLbl} gegeven!` : `⛔ ${def.code} is only offered in ${onlyLbl}!` };
+  }
+  const existing = sp.slots[targetSlot];
+  if (existing && existing !== semId) {
+    if (!fromSlot) {
+      return { ok:true, swap:false, displace:existing };
+    }
+    const exDef = getSemDef(existing);
+    const fromTerm = fromSlot.endsWith("-fall") ? "fall" : "spring";
+    if (exDef && !exDef.allowed.includes(fromTerm)) {
+      const exOnly = exDef.allowed[0] === "fall" ? (isNL ? "het Najaar" : "Fall") : (isNL ? "het Voorjaar" : "Spring");
+      return { ok:false, reason: isNL ? `⛔ Kan niet wisselen: ${exDef.code} mag alleen in ${exOnly}!` : `⛔ Cannot swap: ${exDef.code} is only offered in ${exOnly}!` };
+    }
+    return { ok:true, swap:true, other:existing };
+  }
+  return { ok:true, swap:false };
+}
+function onSemSlotDragOver(ev, slotKey) {
+  if (!draggedSemId) return;
+  ev.preventDefault();
+  const el = ev.currentTarget;
+  if (slotKey === draggedFromSlot) {
+    ev.dataTransfer.dropEffect = "none";
+    el.classList.remove("drop-valid-hover", "drop-invalid-hover");
+    return;
+  }
+  const chk = canDropSemInSlot(draggedSemId, slotKey, draggedFromSlot);
+  const isNL = currentProg === "nl";
+  if (chk.ok) {
+    ev.dataTransfer.dropEffect = "move";
+    el.classList.add("drop-valid-hover");
+    el.classList.remove("drop-invalid-hover");
+    const okMsg = document.getElementById("semSlotOk-" + slotKey);
+    if (okMsg) okMsg.textContent = chk.swap
+      ? (isNL ? `⇄ Wissel met ${chk.other}` : `⇄ Swap with ${chk.other}`)
+      : (isNL ? `↓ Plaats ${draggedSemId} hier` : `↓ Place ${draggedSemId} here`);
+  } else {
+    ev.dataTransfer.dropEffect = "none";
+    el.classList.add("drop-invalid-hover");
+    el.classList.remove("drop-valid-hover");
+    const errMsg = document.getElementById("semSlotErr-" + slotKey);
+    if (errMsg) errMsg.textContent = chk.reason;
+  }
+}
+function onSemSlotDragLeave(ev, slotKey) {
+  const el = ev.currentTarget;
+  if (ev.relatedTarget && el.contains(ev.relatedTarget)) return;
+  el.classList.remove("drop-valid-hover", "drop-invalid-hover");
+}
+function onSemSlotDrop(ev, slotKey) {
+  ev.preventDefault();
+  const el = ev.currentTarget;
+  el.classList.remove("drop-valid-hover", "drop-invalid-hover");
+  const semId = draggedSemId || (ev.dataTransfer && ev.dataTransfer.getData("text/plain"));
+  if (!semId || slotKey === draggedFromSlot) return;
+  const chk = canDropSemInSlot(semId, slotKey, draggedFromSlot);
+  if (!chk.ok) {
+    el.classList.add("drop-shake");
+    setTimeout(() => el.classList.remove("drop-shake"), 420);
+    showPlannerToast(chk.reason, "err");
+    return;
+  }
+  const sp = ensureSemesterPlan();
+  const prevAtTarget = sp.slots[slotKey];
+  if (draggedFromSlot) delete sp.slots[draggedFromSlot];
+  sp.slots[slotKey] = semId;
+  if (prevAtTarget && prevAtTarget !== semId && draggedFromSlot) {
+    sp.slots[draggedFromSlot] = prevAtTarget;
+  }
+  draggedSemId = null;
+  draggedFromSlot = null;
+  saveState();
+  renderSemesterPlanner();
+}
+function onSemBankDragOver(ev) {
+  if (!draggedSemId || !draggedFromSlot) return;
+  ev.preventDefault();
+  ev.dataTransfer.dropEffect = "move";
+  ev.currentTarget.classList.add("drop-valid-hover");
+}
+function onSemBankDragLeave(ev) {
+  if (ev.relatedTarget && ev.currentTarget.contains(ev.relatedTarget)) return;
+  ev.currentTarget.classList.remove("drop-valid-hover");
+}
+function onSemBankDrop(ev) {
+  ev.preventDefault();
+  ev.currentTarget.classList.remove("drop-valid-hover");
+  if (draggedFromSlot) {
+    const sp = ensureSemesterPlan();
+    delete sp.slots[draggedFromSlot];
+    draggedSemId = null;
+    draggedFromSlot = null;
+    saveState();
+    renderSemesterPlanner();
+  }
+}
+
+function renderSemesterPlanner() {
+  const wrap = document.getElementById("semTimeline");
+  if (!wrap) return;
+  const isNL = currentProg === "nl";
+  const sp = ensureSemesterPlan();
+  const sySel = document.getElementById("semStartYearSelect");
+  if (sySel) sySel.value = String(sp.startYear);
+
+  const placedMap = {}; // semId -> slotKey
+  Object.entries(sp.slots).forEach(([k, v]) => { if (v) placedMap[v] = k; });
+  const allIds = [...SEM_CATALOG.map(x => x.id), ...sp.extras];
+  const unplaced = allIds.filter(id => !placedMap[id]);
+
+  const offerPill = (def) => {
+    if (def.allowed.length === 1 && def.allowed[0] === "fall") return `<span class="sem-offer-pill offer-fall">${isNL?'Alleen Najaar':'Fall only'}</span>`;
+    if (def.allowed.length === 1 && def.allowed[0] === "spring") return `<span class="sem-offer-pill offer-spring">${isNL?'Alleen Voorjaar':'Spring only'}</span>`;
+    return `<span class="sem-offer-pill offer-both">${isNL?'Najaar &amp; Voorjaar':'Fall &amp; Spring'}</span>`;
+  };
+  const statusInfo = (semId) => {
+    const st = sp.statuses[semId] || "planned";
+    if (st === "done") return { cls:"st-done", lbl: isNL ? "✓ Afgerond" : "✓ Done" };
+    if (st === "active") return { cls:"st-active", lbl: isNL ? "● Bezig" : "● Active" };
+    return { cls:"st-planned", lbl: isNL ? "Gepland" : "Planned" };
+  };
+
+  const renderCard = (semId, slotKey) => {
+    const def = getSemDef(semId);
+    if (!def) return "";
+    const si = statusInfo(semId);
+    const title = isNL ? def.nlName : def.enName;
+    const controls = slotKey
+      ? `<div style="display:flex; align-items:center; gap:4px; margin-top:7px; flex-wrap:wrap; justify-content:space-between;">
+           <button class="sem-status-btn ${si.cls}" onclick="cycleSemStatus('${semId}')" title="${isNL?'Klik om status te wisselen (Gepland / Bezig / Afgerond)':'Click to toggle status (Planned / Active / Done)'}">${si.lbl}</button>
+           <div style="display:flex; gap:4px;">
+             <button class="sem-mini-btn" onclick="shiftSemesterStep('${slotKey}',-1)" title="${isNL?'Schuif eerder':'Move earlier'}">&#8592;</button>
+             <button class="sem-mini-btn" onclick="shiftSemesterStep('${slotKey}',1)" title="${isNL?'Schuif later':'Move later'}">&#8594;</button>
+             <button class="sem-mini-btn" onclick="removeSemFromSlot('${slotKey}')" title="${isNL?'Terug naar bank':'Move to bank'}">&times;</button>
+           </div>
+         </div>`
+      : "";
+    return `<div class="sem-card phase-${def.phase} ${slotKey ? si.cls : ''}" draggable="true" ondragstart="onSemDragStart(event,'${semId}','${slotKey||''}')" ondragend="onSemDragEnd(event)">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+        <div style="font-weight:800; font-size:13.5px;"><span class="drag-grip">&#8942;&#8942;</span>${def.code} <span style="font-weight:600; font-size:12px; color:var(--text-muted);">· ${title}</span></div>
+        ${offerPill(def)}
+      </div>
+      ${def.ec ? `<div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${def.ec} EC</div>` : `<div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${isNL?'Extra tijd / herkansingen':'Extra time / resits'}</div>`}
+      ${controls}
+    </div>`;
+  };
+
+  // Bank
+  const bankEl = document.getElementById("semBank");
+  if (bankEl) {
+    bankEl.innerHTML = unplaced.length
+      ? unplaced.map(id => renderCard(id, null)).join("")
+      : `<div style="font-size:12.5px; color:var(--text-muted); padding:6px 4px;">${isNL ? '✓ Alle 8 reguliere semesters zijn ingepland! (Sleep een kaart hierheen om terug te leggen, of klik op "+ Uitloop / herkansing".)' : '✓ All 8 regular semesters are scheduled! (Drag any card back here to unschedule, or click "+ Extra / Resit Sem".)'}</div>`;
+  }
+
+  // Timeline rows
+  let tlHtml = "";
+  for (let y = 0; y < sp.numYears; y++) {
+    const yr1 = sp.startYear + y, yr2 = yr1 + 1;
+    const fk = `${y}-fall`, sk = `${y}-spring`;
+    const fId = sp.slots[fk] || null, sId = sp.slots[sk] || null;
+    tlHtml += `<div class="sem-year-row">
+      <div class="sem-year-lbl"><div style="font-size:11px; text-transform:uppercase; opacity:0.75;">${isNL?'Studiejaar':'Study Year'} ${y+1}</div><div style="font-size:14.5px;">${yr1}–${yr2}</div></div>
+      <div class="sem-slot ${fId?'has-card':''}" data-slot="${fk}" ondragover="onSemSlotDragOver(event,'${fk}')" ondragleave="onSemSlotDragLeave(event,'${fk}')" ondrop="onSemSlotDrop(event,'${fk}')">
+        <div class="sem-slot-head"><span class="sem-slot-term-fall">${isNL?'Najaar':'Fall'} ${yr1}</span><span>${isNL?'sep – feb':'Sep – Feb'}</span></div>
+        <div class="sem-slot-msg ok" id="semSlotOk-${fk}"></div>
+        <div class="sem-slot-msg err" id="semSlotErr-${fk}"></div>
+        ${fId ? renderCard(fId, fk) : `<div style="margin:auto; text-align:center; font-size:11.5px; color:var(--text-muted); padding:10px 4px;">${isNL?'Sleep een Najaar-semester hierheen':'Drop a Fall semester here'}</div>`}
+      </div>
+      <div class="sem-slot ${sId?'has-card':''}" data-slot="${sk}" ondragover="onSemSlotDragOver(event,'${sk}')" ondragleave="onSemSlotDragLeave(event,'${sk}')" ondrop="onSemSlotDrop(event,'${sk}')">
+        <div class="sem-slot-head"><span class="sem-slot-term-spring">${isNL?'Voorjaar':'Spring'} ${yr2}</span><span>${isNL?'feb – jul':'Feb – Jul'}</span></div>
+        <div class="sem-slot-msg ok" id="semSlotOk-${sk}"></div>
+        <div class="sem-slot-msg err" id="semSlotErr-${sk}"></div>
+        ${sId ? renderCard(sId, sk) : `<div style="margin:auto; text-align:center; font-size:11.5px; color:var(--text-muted); padding:10px 4px;">${isNL?'Sleep een Voorjaar-semester hierheen':'Drop a Spring semester here'}</div>`}
+      </div>
+    </div>`;
+  }
+  wrap.innerHTML = tlHtml;
+
+  // Summary cards & graduation projection + order checks
+  const corePlaced = SEM_CATALOG.filter(c => !!placedMap[c.id]);
+  const doneCnt = corePlaced.filter(c => sp.statuses[c.id] === "done").length;
+  const activeCnt = corePlaced.filter(c => sp.statuses[c.id] === "active").length;
+  const s8Slot = placedMap["S8"];
+  let gradTxt = isNL ? "Nog niet gepland" : "Not scheduled yet";
+  if (s8Slot) {
+    const [yStr, term] = s8Slot.split("-");
+    const yr = sp.startYear + parseInt(yStr, 10);
+    gradTxt = term === "fall" ? (isNL ? `Februari ${yr + 1}` : `February ${yr + 1}`) : (isNL ? `Juli ${yr + 1}` : `July ${yr + 1}`);
+  }
+  const sumEl = document.getElementById("semPlanSummary");
+  if (sumEl) {
+    const sc = isNL ? [
+      ["Ingeplande semesters", `${corePlaced.length} / 8`, `${corePlaced.length * 30} / 240 EC`, "var(--fontys-purple)"],
+      ["Voortgang status", `${doneCnt} afgerond · ${activeCnt} bezig`, `${corePlaced.length - doneCnt - activeCnt} nog gepland`, "var(--text)"],
+      ["Verwacht afstuderen (S8)", gradTxt, s8Slot ? "Op basis van huidige S8-positie" : "Sleep S8 op de tijdlijn", "var(--fontys-magenta)"]
+    ] : [
+      ["Scheduled Semesters", `${corePlaced.length} / 8`, `${corePlaced.length * 30} / 240 EC`, "var(--fontys-purple)"],
+      ["Status Breakdown", `${doneCnt} done · ${activeCnt} active`, `${corePlaced.length - doneCnt - activeCnt} planned`, "var(--text)"],
+      ["Expected Graduation (S8)", gradTxt, s8Slot ? "Based on current S8 slot" : "Drag S8 onto the timeline", "var(--fontys-magenta)"]
+    ];
+    sumEl.innerHTML = sc.map(([l,v,s,col]) => `<div style="padding:11px 14px; border-radius:10px; background:var(--surface-alt); border:1px solid var(--border);"><div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--text-muted);">${l}</div><div style="font-size:19px; font-weight:800; color:${col}; margin-top:2px;">${v}</div><div style="font-size:11.5px; color:var(--text-muted);">${s}</div></div>`).join("");
+  }
+
+  // Soft prerequisite sequence advisory
+  const slotIdx = (id) => {
+    const sk = placedMap[id];
+    if (!sk) return -1;
+    const [ys, tm] = sk.split("-");
+    return parseInt(ys, 10) * 2 + (tm === "spring" ? 1 : 0);
+  };
+  const warns = [];
+  const i1 = slotIdx("S1"), i2 = slotIdx("S2"), i3 = slotIdx("S3"), i4 = slotIdx("S4"), i5 = slotIdx("S5"), i6 = slotIdx("S6"), i7 = slotIdx("S7"), i8 = slotIdx("S8");
+  if (i1 >= 0 && i2 >= 0 && i2 < i1) warns.push(isNL ? "S2 staat vóór S1 gepland." : "S2 is scheduled before S1.");
+  if (i2 >= 0 && i3 >= 0 && i3 < i2) warns.push(isNL ? "S3 (Hoofdfase) staat vóór afronding van S2 (Propedeuse)." : "S3 (Main Phase) is scheduled before S2 (Propedeutic).");
+  if (i2 >= 0 && i4 >= 0 && i4 < i2) warns.push(isNL ? "S4 (Hoofdfase) staat vóór afronding van S2 (Propedeuse)." : "S4 (Main Phase) is scheduled before S2 (Propedeutic).");
+  if (i5 >= 0 && ((i3 >= 0 && i5 < i3) || (i4 >= 0 && i5 < i4))) warns.push(isNL ? "S5 (Stage) staat vóór S3 of S4 — controleer de EC-ingangseis voor Stage." : "S5 (Internship) is before S3 or S4 — check S5 EC entry requirements.");
+  if (i6 >= 0 && i2 >= 0 && i6 < i2) warns.push(isNL ? "S6 (Minor) vereist voldoende Propedeuse-EC (60 EC voor W / ≥45 EC voor ME)." : "S6 (Minor) requires Propedeutic EC (60 EC for W / ≥45 EC for ME).");
+  if (i7 >= 0 && i5 >= 0 && i7 < i5) warns.push(isNL ? "S7 (Differentiatie) vereist een afgeronde stage (S5 = 30 EC of reparatie) en 111 EC uit J1+J2." : "S7 (Differentiation) requires S5 Internship (= 30 EC or repair) and 111 EC from Y1+Y2.");
+  if (i8 >= 0 && [i1,i2,i3,i4,i5,i7].some(x => x >= 0 && i8 < x)) warns.push(isNL ? "S8 (Afstuderen) vereist dat J1+J2 (120 EC), Stage (S5) en S7 zijn afgerond." : "S8 (Graduation) requires Y1+Y2 (120 EC), S5 Internship, and S7 to be completed first.");
+
+  const valEl = document.getElementById("semValidationBox");
+  if (valEl) {
+    if (warns.length) {
+      valEl.innerHTML = `<div class="notice" style="margin:0;"><div style="font-weight:800; font-size:13px; margin-bottom:4px;">&#9888; ${isNL?'Aandachtspunten bij deze semestervolgorde':'Sequence Advisory Notes'}</div><ul style="margin:4px 0 0 18px; padding:0; font-size:12.5px; color:var(--text-muted);">${warns.map(w => `<li>${w}</li>`).join("")}</ul></div>`;
+    } else if (corePlaced.length > 0) {
+      valEl.innerHTML = `<div class="notice" style="margin:0; background:rgba(22,163,74,0.08); border-color:rgba(22,163,74,0.35);"><strong style="color:#15803d; font-size:13px;">&#10003; ${isNL?'Logische semestervolgorde! Alle vaste Najaar/Voorjaar-regels (S3 &amp; S7 Najaar, S4 Voorjaar) en doorstroomstappen kloppen.':'Valid semester sequence! All fixed Fall/Spring rules (S3 &amp; S7 Fall, S4 Spring) and progression order look good.'}</strong></div>`;
+    } else {
+      valEl.innerHTML = "";
+    }
+  }
+}
 applySavedTheme();
 let initProg = "nl";
 try { const saved = localStorage.getItem("fontys_study_guide_2627_prog"); if (saved === "en" || saved === "nl") initProg = saved; } catch (e) {}
