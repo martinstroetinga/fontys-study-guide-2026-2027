@@ -2194,6 +2194,101 @@
     .sem-status-btn.st-done { background: #dcfce7; color: #15803d; border-color: #86efac; }
     .sem-status-btn.st-active { background: #fce7f3; color: #be185d; border-color: #f9a8d4; }
     .sem-status-btn.st-planned { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+    .sem-prog-wrap {
+      margin-top: 7px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+    .sem-prog-wrap:hover {
+      border-color: var(--fontys-magenta);
+      background: rgba(229, 0, 125, 0.05);
+      transform: translateY(-1px);
+    }
+    .sem-prog-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .sem-prog-link {
+      color: var(--fontys-purple);
+      font-weight: 800;
+      font-size: 10.5px;
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .sem-prog-link { color: #e9d5ff; }
+    .sem-prog-track {
+      position: relative;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.28);
+      overflow: hidden;
+    }
+    .sem-prog-fill {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+      z-index: 2;
+    }
+    .sem-prog-plan {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      background: repeating-linear-gradient(135deg, rgba(229,0,125,0.48), rgba(229,0,125,0.48) 5px, rgba(102,51,102,0.38) 5px, rgba(102,51,102,0.38) 10px);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+      z-index: 1;
+    }
+    .sem-det-course {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--fontys-purple);
+      border-radius: 10px;
+      padding: 11px 13px;
+      background: var(--surface);
+      margin-bottom: 10px;
+    }
+    .sem-det-course.domain-CM { border-left-color: var(--cm-solid); }
+    .sem-det-course.domain-EP { border-left-color: var(--ep-solid); }
+    .sem-det-course.domain-MR { border-left-color: var(--mr-solid); }
+    .sem-det-course.domain-PM { border-left-color: var(--pm-solid); }
+    .sem-det-course.domain-PP { border-left-color: var(--pp-solid); }
+    .sem-det-course.domain-WI { border-left-color: var(--wi-solid); }
+    .sem-det-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 7px 9px;
+      margin-top: 6px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .cat-tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .cat-prac { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .cat-proj { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+    .cat-exam { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+    .cat-other { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border-strong); }
+    [data-theme="dark"] .cat-prac { background: rgba(217,119,6,0.22); color: #fcd34d; border-color: rgba(251,191,36,0.4); }
+    [data-theme="dark"] .cat-proj { background: rgba(124,58,237,0.25); color: #ddd6fe; border-color: rgba(167,139,250,0.45); }
+    [data-theme="dark"] .cat-exam { background: rgba(2,132,199,0.24); color: #7dd3fc; border-color: rgba(56,189,248,0.45); }
   </style>
 </head>
 <body>
@@ -2742,6 +2837,19 @@
     </div>
   </div>
 
+  <!-- SEMESTER PROGRESS DETAIL MODAL -->
+  <div id="semDetailBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeSemesterDetailModal()">
+    <div class="modal" style="max-width:760px;">
+      <div class="modal-head">
+        <div>
+          <h3 id="semDetailTitle" style="margin:0; font-size:17px;"></h3>
+          <div id="semDetailSub" style="font-size:12px; color:var(--text-muted); margin-top:2px;"></div>
+        </div>
+        <button class="icon-btn" onclick="closeSemesterDetailModal()" style="color:var(--text); border-color:var(--border);">&times;</button>
+      </div>
+      <div id="semDetailBody" class="modal-body" style="padding:16px 20px; max-height:72vh; overflow-y:auto;"></div>
+    </div>
+  </div>
   <!-- TOAST NOTIFICATION -->
   <div id="plannerToast" class="planner-toast"></div>
 <script>
@@ -3942,7 +4050,7 @@ function updateAllProgressUI() {
     ? [["Propedeuse (S1–S2)", s.pEc, 60],["Hoofdfase 1 (S3–S4)", s.mEc, 60],["Jaar 3 & 4 (S5–S8)", s.y34, 120]]
     : [["Propedeutic (S1–S2)", s.pEc, 60],["Core Phase 1 (S3–S4)", s.mEc, 60],["Year 3 & 4 (S5–S8)", s.y34, 120]]
   ).map(([l,v,m])=>`<div style="padding:10px 12px; border-radius:10px; background:var(--surface-alt); border:1px solid var(--border);"><div style="font-size:11.5px; color:var(--text-muted);">${l}</div><div style="font-size:15px; font-weight:800; margin-top:2px;">${v} / ${m} EC</div></div>`).join("");
-  renderMatrix(); renderCourseList(); renderStudyPlan(); renderAdvancementCheck();
+  renderMatrix(); renderCourseList(); renderStudyPlan(); renderAdvancementCheck(); renderSemesterPlanner(); if (activeSemDetailId) renderSemesterDetailModal();
 }
 function renderOverviewDomains() {
   const isNL = currentProg === "nl";
@@ -5592,22 +5700,43 @@ function renderSemesterPlanner() {
     if (!def) return "";
     const si = statusInfo(semId);
     const title = isNL ? def.nlName : def.enName;
+    const prog = def.ec ? getSemesterProgress(semId) : null;
+    const progHtml = prog ? (() => {
+      const remCnt = prog.remainingCourses.length;
+      const statusCol = prog.pct >= 100 ? "#15803d" : (prog.earnedEc > 0 ? "var(--fontys-purple)" : "var(--text-muted)");
+      const rightTxt = remCnt === 0
+        ? (isNL ? "&#10003; Behaald &#9656;" : "&#10003; Completed &#9656;")
+        : (isNL ? `Nog ${remCnt} vak${remCnt===1?'':'ken'} &#9656;` : `${remCnt} course${remCnt===1?'':'s'} left &#9656;`);
+      const planTip = prog.plannedEc > 0
+        ? (isNL ? ` · +${prog.plannedEc} EC gepland in studieplan` : ` · +${prog.plannedEc} EC planned`)
+        : "";
+      return `<div class="sem-prog-wrap" onmousedown="event.stopPropagation()" onclick="event.stopPropagation(); openSemesterDetailModal('${semId}')" title="${isNL?'Klik om te zien welke vakken, practica en projecten nog behaald moeten worden':'Click to view remaining courses, practicals and projects'}${planTip}">
+        <div class="sem-prog-top">
+          <span style="color:${statusCol};">${prog.earnedEc} / ${prog.totalEc} EC (${prog.pct}%)${prog.plannedEc>0?` <span style="color:var(--fontys-magenta); font-size:10px;">+${prog.plannedEc}</span>`:''}</span>
+          <span class="sem-prog-link">${rightTxt}</span>
+        </div>
+        <div class="sem-prog-track">
+          ${prog.planPct > prog.pct ? `<div class="sem-prog-plan" style="width:${prog.planPct}%;"></div>` : ""}
+          <div class="sem-prog-fill" style="width:${prog.pct}%;"></div>
+        </div>
+      </div>`;
+    })() : `<div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${isNL?'Extra tijd / herkansingen':'Extra time / resits'}</div>`;
     const controls = slotKey
       ? `<div style="display:flex; align-items:center; gap:4px; margin-top:7px; flex-wrap:wrap; justify-content:space-between;">
-           <button class="sem-status-btn ${si.cls}" onclick="cycleSemStatus('${semId}')" title="${isNL?'Klik om status te wisselen (Gepland / Bezig / Afgerond)':'Click to toggle status (Planned / Active / Done)'}">${si.lbl}</button>
+           <button class="sem-status-btn ${si.cls}" onmousedown="event.stopPropagation()" onclick="cycleSemStatus('${semId}')" title="${isNL?'Klik om status te wisselen (Gepland / Bezig / Afgerond)':'Click to toggle status (Planned / Active / Done)'}">${si.lbl}</button>
            <div style="display:flex; gap:4px;">
-             <button class="sem-mini-btn" onclick="shiftSemesterStep('${slotKey}',-1)" title="${isNL?'Schuif eerder':'Move earlier'}">&#8592;</button>
-             <button class="sem-mini-btn" onclick="shiftSemesterStep('${slotKey}',1)" title="${isNL?'Schuif later':'Move later'}">&#8594;</button>
-             <button class="sem-mini-btn" onclick="removeSemFromSlot('${slotKey}')" title="${isNL?'Terug naar bank':'Move to bank'}">&times;</button>
+             <button class="sem-mini-btn" onmousedown="event.stopPropagation()" onclick="shiftSemesterStep('${slotKey}',-1)" title="${isNL?'Schuif eerder':'Move earlier'}">&#8592;</button>
+             <button class="sem-mini-btn" onmousedown="event.stopPropagation()" onclick="shiftSemesterStep('${slotKey}',1)" title="${isNL?'Schuif later':'Move later'}">&#8594;</button>
+             <button class="sem-mini-btn" onmousedown="event.stopPropagation()" onclick="removeSemFromSlot('${slotKey}')" title="${isNL?'Terug naar bank':'Move to bank'}">&times;</button>
            </div>
          </div>`
       : "";
     return `<div class="sem-card phase-${def.phase} ${slotKey ? si.cls : ''}" draggable="true" ondragstart="onSemDragStart(event,'${semId}','${slotKey||''}')" ondragend="onSemDragEnd(event)">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-        <div style="font-weight:800; font-size:13.5px;"><span class="drag-grip">&#8942;&#8942;</span>${def.code} <span style="font-weight:600; font-size:12px; color:var(--text-muted);">· ${title}</span></div>
+        <div style="font-weight:800; font-size:13.5px; cursor:pointer;" ${def.ec ? `onmousedown="event.stopPropagation()" onclick="openSemesterDetailModal('${semId}')"` : ''}><span class="drag-grip">&#8942;&#8942;</span>${def.code} <span style="font-weight:600; font-size:12px; color:var(--text-muted);">· ${title}</span></div>
         ${offerPill(def)}
       </div>
-      ${def.ec ? `<div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${def.ec} EC</div>` : `<div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${isNL?'Extra tijd / herkansingen':'Extra time / resits'}</div>`}
+      ${progHtml}
       ${controls}
     </div>`;
   };
@@ -5696,6 +5825,167 @@ function renderSemesterPlanner() {
       valEl.innerHTML = "";
     }
   }
+}
+
+// ===== SEMESTER PROGRESS CALCULATION & DETAIL MODAL =====
+let activeSemDetailId = null;
+
+function getSubtestCategoryInfo(st, isNL) {
+  const txt = `${st.name || ""} ${st.form || ""}`.toLowerCase();
+  const code = String(st.code || "");
+  if (/practicum|lab|vaardigheid|skill|cad|omvormen|3d print|pompen/.test(txt)) {
+    return { cls:"cat-prac", lbl: isNL ? "Practicum / Vaardigheid" : "Practical / Skills" };
+  }
+  if (/project|expo|stage|internship|graduation|afstud|prs7|mep7|minor/.test(txt)) {
+    return { cls:"cat-proj", lbl: isNL ? "Project / Stage" : "Project / Internship" };
+  }
+  if (/schriftelijk|written|kennistoets|casustoets/.test(txt)) {
+    return { cls:"cat-exam", lbl: isNL ? "Tentamen / Toets" : "Written Exam" };
+  }
+  if (/verslag|report/.test(txt)) {
+    return { cls:"cat-prac", lbl: isNL ? "Verslag / Practicum" : "Report / Practical" };
+  }
+  if (/portfolio/.test(txt) || /P\d*$/.test(code)) {
+    return { cls:"cat-proj", lbl: isNL ? "Portfolio / Opdracht" : "Portfolio / Assignment" };
+  }
+  return { cls:"cat-other", lbl: st.form || (isNL ? "Toets" : "Assessment") };
+}
+
+function getSemesterProgress(semId) {
+  const semCourses = COURSES.filter(c => c.semester === semId);
+  const totalEc = semCourses.reduce((acc, c) => acc + (c.ec || 0), 0) || 30;
+  let earnedEc = 0, plannedEc = 0, remainingSubtestCount = 0;
+  const passedCourses = [], remainingCourses = [];
+  semCourses.forEach(c => {
+    const comp = evaluateCourseCompensation(c);
+    const isPassed = !!state.passedCourses[c.id] || comp.coursePassed;
+    if (isPassed) {
+      earnedEc += c.ec || 0;
+      passedCourses.push({ course: c, comp });
+    } else {
+      const unpassedSubs = (c.subtests || []).filter(st => !isSubtestPassed(c.id, st.code));
+      const passedSubs = (c.subtests || []).filter(st => isSubtestPassed(c.id, st.code));
+      remainingSubtestCount += unpassedSubs.length;
+      const allPlanned = unpassedSubs.length > 0 && unpassedSubs.every(st => !!state.studyPlan[st.code]);
+      if (allPlanned) plannedEc += c.ec || 0;
+      remainingCourses.push({ course: c, comp, unpassedSubs, passedSubs, allPlanned });
+    }
+  });
+  const pct = Math.min(100, Math.round((earnedEc / totalEc) * 100));
+  const planPct = Math.min(100, Math.round(((earnedEc + plannedEc) / totalEc) * 100));
+  return { semId, totalEc, earnedEc, plannedEc, pct, planPct, passedCourses, remainingCourses, remainingSubtestCount };
+}
+
+function openSemesterDetailModal(semId) {
+  activeSemDetailId = semId;
+  renderSemesterDetailModal();
+  const bd = document.getElementById("semDetailBackdrop");
+  if (bd) bd.classList.add("open");
+}
+function closeSemesterDetailModal() {
+  activeSemDetailId = null;
+  const bd = document.getElementById("semDetailBackdrop");
+  if (bd) bd.classList.remove("open");
+}
+
+function renderSemesterDetailModal() {
+  if (!activeSemDetailId) return;
+  const isNL = currentProg === "nl";
+  const def = getSemDef(activeSemDetailId);
+  const prog = getSemesterProgress(activeSemDetailId);
+  const titleEl = document.getElementById("semDetailTitle");
+  const subEl = document.getElementById("semDetailSub");
+  const bodyEl = document.getElementById("semDetailBody");
+  if (!def || !bodyEl) return;
+
+  const semTitle = isNL ? def.nlName : def.enName;
+  if (titleEl) titleEl.textContent = `${def.code} · ${semTitle}`;
+  if (subEl) {
+    const offerTxt = def.allowed.length === 1
+      ? (def.allowed[0] === "fall" ? (isNL ? "Alleen aangeboden in het Najaar" : "Offered in Fall only") : (isNL ? "Alleen aangeboden in het Voorjaar" : "Offered in Spring only"))
+      : (isNL ? "Aangeboden in Najaar & Voorjaar" : "Offered in Fall & Spring");
+    subEl.textContent = `${offerTxt} · ${prog.passedCourses.length} / ${prog.passedCourses.length + prog.remainingCourses.length} ${isNL?'vakken behaald':'courses passed'}`;
+  }
+
+  const barHtml = `<div style="padding:12px 14px; border-radius:10px; background:var(--surface-alt); border:1px solid var(--border); margin-bottom:14px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:7px;">
+      <strong style="font-size:14px; color:${prog.pct>=100?'#15803d':'var(--text)'};">${prog.earnedEc} / ${prog.totalEc} EC ${isNL?'behaald':'earned'} (${prog.pct}%)</strong>
+      <span style="font-size:12px; color:var(--text-muted); font-weight:700;">${prog.plannedEc > 0 ? `<span style="color:var(--fontys-magenta);">+${prog.plannedEc} EC ${isNL?'gepland in studieplan':'in Study Plan'}</span> · ` : ''}${prog.remainingCourses.length} ${isNL?(prog.remainingCourses.length===1?'vak nog open':'vakken nog open'):(prog.remainingCourses.length===1?'course remaining':'courses remaining')} (${prog.remainingSubtestCount} ${isNL?'deeltoetsen':'subtests'})</span>
+    </div>
+    <div class="sem-prog-track" style="height:11px;">
+      ${prog.planPct > prog.pct ? `<div class="sem-prog-plan" style="width:${prog.planPct}%;"></div>` : ""}
+      <div class="sem-prog-fill" style="width:${prog.pct}%;"></div>
+    </div>
+  </div>`;
+
+  let remHtml = "";
+  if (!prog.remainingCourses.length) {
+    remHtml = `<div class="notice" style="background:rgba(22,163,74,0.1); border-color:rgba(22,163,74,0.4); margin-bottom:14px;">
+      <strong style="color:#15803d; font-size:13.5px;">&#10003; ${isNL?`Gefeliciteerd! Alle vakken, practica en projecten van ${def.code} (${prog.totalEc} EC) zijn behaald!`:`All courses, practicals and projects in ${def.code} (${prog.totalEc} EC) are completed!`}</strong>
+    </div>`;
+  } else {
+    remHtml = `<h4 style="margin:0 0 8px; font-size:13.5px; color:var(--fontys-purple);">${isNL?`Nog te behalen in ${def.code} (vakken, practica &amp; projecten)`:`Still to complete in ${def.code} (courses, practicals &amp; projects)`}</h4>` +
+      prog.remainingCourses.map(({ course, unpassedSubs, passedSubs, allPlanned }) => {
+        const subHtml = unpassedSubs.map(st => {
+          const cat = getSubtestCategoryInfo(st, isNL);
+          const stStatus = getSubStatus(course.id, st.code);
+          const plannedQ = state.studyPlan[st.code];
+          const statusTag = stStatus === "failed"
+            ? `<span class="badge pill-err" style="font-size:10px;">${isNL?'Niet behaald':'Not passed'}</span>`
+            : `<span class="badge" style="font-size:10px; background:#e0f2fe; color:#0369a1; border:1px solid #7dd3fc;">${isNL?'Open':'Open'}</span>`;
+          const planTag = plannedQ
+            ? `<span class="badge pill-PP" style="font-size:10px;">${isNL?'Ingepland':'Planned'}: ${plannedQ} (${quarterToPeriodId(plannedQ)})</span>`
+            : "";
+          return `<div class="sem-det-sub">
+            <div style="min-width:0; flex:1;">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <strong>${st.code}</strong>
+                <span>${st.name}</span>
+                <span class="cat-tag ${cat.cls}">${cat.lbl}</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:4px;">
+                ${statusTag} ${planTag}
+                <span style="font-size:11px; color:var(--text-muted);">${st.form} · ${isNL?'Eis':'Min'}: ${st.minReq}</span>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm" style="border-color:#16a34a; color:#15803d; font-size:11px; padding:4px 9px; white-space:nowrap;" onclick="setSubtestStatus('${course.id}','${st.code}','passed')">&#10003; ${isNL?'Markeer behaald':'Mark passed'}</button>
+          </div>`;
+        }).join("");
+        const partNote = passedSubs.length
+          ? `<div style="font-size:11px; color:#15803d; font-weight:700; margin-top:4px;">&#10003; ${isNL?'Al behaald binnen dit vak':'Already passed in this course'}: ${passedSubs.map(s => `${s.code} (${s.name})`).join(", ")}</div>`
+          : "";
+        return `<div class="sem-det-course domain-${course.domain}">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+            <div style="cursor:pointer;" onclick="openCourseModal('${course.id}')">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span class="badge pill-${course.domain}">${course.code}</span>
+                <strong style="font-size:13.5px;">${course.name}</strong>
+                <span class="badge pill-neutral">${course.ec} EC</span>
+                ${allPlanned ? `<span class="badge pill-PP" style="font-size:10px;">${isNL?'Volledig ingepland':'Fully planned'}</span>` : ''}
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm" style="border-color:#16a34a; color:#15803d; font-size:11px; padding:4px 9px;" onclick="toggleCoursePassed('${course.id}')">&#10003; ${isNL?'Heel vak behaald':'Pass course'}</button>
+          </div>
+          ${partNote}
+          ${subHtml}
+        </div>`;
+      }).join("");
+  }
+
+  let passedHtml = "";
+  if (prog.passedCourses.length) {
+    passedHtml = `<details style="margin-top:12px;" ${!prog.remainingCourses.length ? 'open' : ''}>
+      <summary style="cursor:pointer; font-weight:800; font-size:13px; color:#15803d; padding:6px 0;">&#10003; ${isNL?`Al behaald in ${def.code} (${prog.passedCourses.length} vak${prog.passedCourses.length===1?'':'ken'} · ${prog.earnedEc} EC)`:`Already passed in ${def.code} (${prog.passedCourses.length} course${prog.passedCourses.length===1?'':'s'} · ${prog.earnedEc} EC)`}</summary>
+      <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
+        ${prog.passedCourses.map(({ course }) => `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 11px; border-radius:8px; background:rgba(22,163,74,0.08); border:1px solid rgba(22,163,74,0.3); font-size:12.5px;">
+          <div style="cursor:pointer;" onclick="openCourseModal('${course.id}')"><strong style="color:#15803d;">&#10003; ${course.code}</strong> · ${course.name} <span class="badge pill-ok" style="margin-left:4px;">${course.ec} EC</span></div>
+          <button class="btn btn-outline btn-sm" style="font-size:11px; padding:3px 8px;" onclick="toggleCoursePassed('${course.id}')">${isNL?'Ongedaan maken':'Undo'}</button>
+        </div>`).join("")}
+      </div>
+    </details>`;
+  }
+
+  bodyEl.innerHTML = barHtml + remHtml + passedHtml;
 }
 applySavedTheme();
 let initProg = "nl";
