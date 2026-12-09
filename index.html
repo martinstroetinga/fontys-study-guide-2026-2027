@@ -2652,6 +2652,23 @@
       align-items: center;
       gap: 12px;
     }
+    /* Perfectly rounded spotlight dim: transparent click-masks + rounded 9999px box-shadow on spotlight itself */
+    .tour-mask, .tour-mask.soft-blur {
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .tour-spotlight {
+      box-shadow: 0 0 0 6px rgba(229, 0, 125, 0.22), 0 0 0 9999px rgba(15, 23, 42, 0.24) !important;
+    }
+    @keyframes tourPulseRingRounded {
+      0%   { box-shadow: 0 0 0 0 rgba(229, 0, 125, 0.65), 0 0 0 9999px rgba(15, 23, 42, 0.24); }
+      70%  { box-shadow: 0 0 0 12px rgba(229, 0, 125, 0), 0 0 0 9999px rgba(15, 23, 42, 0.24); }
+      100% { box-shadow: 0 0 0 0 rgba(229, 0, 125, 0), 0 0 0 9999px rgba(15, 23, 42, 0.24); }
+    }
+    .tour-spotlight.is-click-step {
+      animation: tourPulseRingRounded 1.45s infinite ease-out !important;
+    }
   </style>
 </head>
 <body>
