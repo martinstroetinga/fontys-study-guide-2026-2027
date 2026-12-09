@@ -2682,6 +2682,27 @@
     }
     .sem-extra-box:hover { background: rgba(229, 0, 125, 0.13); }
     [data-theme="dark"] .sem-extra-box { color: #f0abfc; background: rgba(229, 0, 125, 0.14); }
+    /* Sticky sub-navigation docked cleanly inside .app-header */
+    .app-header .subnav-bar {
+      margin: 0;
+      border-radius: 0;
+      border: none;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      box-shadow: none;
+      background: var(--surface-alt);
+      padding: 7px 20px;
+    }
+    .subnav-inner {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
   </style>
 </head>
 <body>
@@ -2720,13 +2741,15 @@
         <button class="nav-tab" data-group="practical" onclick="switchView('exams')" data-i18n="navGroupPractical"></button>
       </div>
     </nav>
+    <div id="subnavBar" class="subnav-bar no-print">
+      <div class="subnav-inner">
+        <div id="subnavPills" class="subnav-pills"></div>
+        <div id="subnavHint" style="font-size:12px; color:var(--text-muted); font-weight:600;"></div>
+      </div>
+    </div>
   </header>
 
   <main class="main-wrap">
-    <div id="subnavBar" class="subnav-bar no-print">
-      <div id="subnavPills" class="subnav-pills"></div>
-      <div id="subnavHint" style="font-size:12px; color:var(--text-muted); font-weight:600;"></div>
-    </div>
 
     <!-- VIEW 1: OVERVIEW -->
     <section id="view-overview" class="view active">
