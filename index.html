@@ -3868,7 +3868,7 @@ const COURSES_NL = [
     coordinator:{name:"Amelsvoort, van Marieke", email:"m.vanamelsvoort@fontys.nl"}
   },
   { id:"MINOR", code:"Minor", shortCode:"MINOR", name:"Vrij te kiezen minor", year:3, phase:"Hoofdfase 2", semester:"S6", quarters:["Q11","Q12"], domain:"PP", ec:30,
-    description:"Vrij te kiezen verdiepende of verbredende minor van 30 EC (binnen Fontys, bij een andere hogeschool/universiteit of in het buitenland). OER W6 ingangseis: 60 EC uit jaar 1 behaald.",
+    description:"Vrij te kiezen verdiepende of verbredende minor van 30 EC (binnen Fontys, bij een andere hogeschool/universiteit of in het buitenland). Ingangseis: ≥ 45 EC uit jaar 1 behaald.",
     finalGrade:"Conform gekozen minor (30 EC)",
     subtests:[{ code:"Minor", short:"MINOR", name:"Freely selectable minor", form:"N.v.t.", minReq:"30 EC", reg:"N.v.t.", schedule:{} }],
     learningGoals:["Leeruitkomsten conform het programma van de gekozen minor (30 EC)."],
@@ -4125,7 +4125,7 @@ const I18N = {
       "Controleer vóór de deadline de bevestigingsmail in je Fontys-mailbox.",
       "Controleer je toetsrooster en zaalindeling in MyFontys."
     ],
-    semPrefix:"W", s6ReqP:60, s6Label:"= 60 EC (OER W6)", s7Proj:"PRS7A", stageCode:"WASTAGE", locale:"nl-NL"
+    semPrefix:"W", s6ReqP:45, s6Label:"≥ 45 EC", s7Proj:"PRS7A", stageCode:"WASTAGE", locale:"nl-NL"
   },
   en: {
     lang:"en", logo:"ME", pageTitle:"Study Guide 2026–2027 · Bachelor Mechanical Engineering · Fontys",
@@ -4343,7 +4343,7 @@ function renderAdvancementStaticCards() {
         <tr><td><strong>Naar S3 / S4 (Hoofdfase)</strong></td><td><span class="badge pill-PP">&ge; 45 EC</span></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
         <tr><td><strong>Naar S5 (Stage · Cohort sept 2025 e.v.)</strong></td><td><span class="badge pill-PM">= 60 EC</span></td><td><span class="badge pill-PP">&amp; &ge; 40 EC (S3 + S4)</span></td><td>—</td><td>—</td><td>—</td></tr>
         <tr><td><strong>Naar S5 (Stage · Cohort vóór sept 2025)</strong><div style="font-size:11px; color:var(--text-muted); font-weight:600; margin-top:2px;">OER-wijziging (OC 27-10-2025 / IMR 27-11-2025)</div></td><td colspan="2"><span class="badge pill-warn">&ge; 80 EC uit jaar 1 + 2 (S1–S4), waarvan &ge; 25 EC uit S3 <strong>OF</strong> &ge; 25 EC uit S4</span></td><td>—</td><td>—</td><td>—</td></tr>
-        <tr><td><strong>Naar S6 (Minor)</strong></td><td><span class="badge pill-PM">= 60 EC (OER W6)</span></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td><strong>Naar S6 (Minor)</strong></td><td><span class="badge pill-PP">&ge; 45 EC</span></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
         <tr><td><strong>Naar S7 (Differentiatie)</strong></td><td colspan="2"><span class="badge pill-WI">= 111 EC uit jaar 1 + 2 (S1–S4)</span></td><td><span class="badge pill-warn">Behaald (30 EC) of reparatie</span></td><td>—</td><td>—</td></tr>
         <tr><td><strong>Naar S8 (Afstuderen)</strong></td><td colspan="2"><span class="badge pill-ok">= 120 EC (geheel jaar 1 + 2)</span></td><td><span class="badge pill-ok">= 30 EC</span></td><td>—</td><td><span class="badge pill-ok">PRS7 behaald &amp; S7 gemaakt</span></td></tr>
       </tbody>
@@ -4833,7 +4833,7 @@ function renderAdvancementCheck() {
   const checks = isNL ? [
     [ "Naar S3/S4 (Hoofdfase)", p >= 45, pProj >= 45, p >= 45 ? `Voldaan (${p} EC)` : `Eis: ≥ 45 EC in P-fase (nu ${p} EC)`, `Nu ${p} EC → met studieplan ${pProj} EC` ],
     [ isPre?"Naar S5 (Stage · Cohort vóór 2025)":"Naar S5 (Stage · Cohort 2025+)", s5Now, s5Proj, isPre?(s5Now?`Voldaan (${comb} EC J1+J2 · S3:${s3}/S4:${s4})`:`Eis: ≥80 EC J1+J2 & ≥25 S3 OF S4`):(s5Now?`Voldaan (60P + ${m} J2)`:`Eis: = 60 EC Propedeuse & ≥ 40 EC Jaar 2`), isPre?`Nu ${comb} EC (S3:${s3}/S4:${s4}) → met studieplan ${combProj} EC (S3:${s3Proj}/S4:${s4Proj})`:`Nu ${p}P + ${m} J2 → met studieplan ${pProj}P + ${mProj} J2` ],
-    [ "Naar S6 (Minor · OER W6)", p >= T.s6ReqP, pProj >= T.s6ReqP, p >= T.s6ReqP ? "Voldaan (60 EC P-fase)" : `Eis OER W6: = 60 EC uit jaar 1 behaald`, `Nu ${p} / 60 EC → met studieplan ${pProj} / 60 EC` ],
+    [ "Naar S6 (Minor)", p >= T.s6ReqP, pProj >= T.s6ReqP, p >= T.s6ReqP ? `Voldaan (${p} EC P-fase)` : `Vereist ≥ 45 EC uit P-fase`, `Nu ${p} / 45 EC → met plan ${pProj} / 45 EC` ],
     [ "Naar S7 (Differentiatie)", comb >= 111 && (s5||s5r), combProj >= 111 && (s5||s5r), "Eis: 111 EC (S1–S4) & Stage behaald of reparatie", `Nu ${comb} / 111 EC → met studieplan ${combProj} / 111 EC` ],
     [ "Naar S8 (Afstuderen)", comb === 120 && s5 && s7, combProj === 120 && s5 && s7, "Eis: 120 EC (S1–S4), Stage 30 EC & PRS7 behaald", `Nu ${comb} / 120 EC → met studieplan ${combProj} / 120 EC` ]
   ] : [
@@ -5089,7 +5089,7 @@ function buildCoachReportSheetHtml() {
   const projS3 = proj.earned.s3Ec + COURSES.filter(c=>c.semester==="S3"&&!state.passedCourses[c.id]&&!evaluateCourseCompensation(c).coursePassed).reduce((a,c)=>{const u=c.subtests.filter(st=>!isSubtestPassed(c.id,st.code));return (u.length&&u.every(st=>!!state.studyPlan[st.code]))?a+c.ec:a;},0);
   const projS4 = proj.earned.s4Ec + COURSES.filter(c=>c.semester==="S4"&&!state.passedCourses[c.id]&&!evaluateCourseCompensation(c).coursePassed).reduce((a,c)=>{const u=c.subtests.filter(st=>!isSubtestPassed(c.id,st.code));return (u.length&&u.every(st=>!!state.studyPlan[st.code]))?a+c.ec:a;},0);
   const s5Ok = isPre ? ((proj.projP+proj.projM)>=80 && (projS3>=25 || projS4>=25)) : (proj.projP===60 && proj.projM>=40);
-  const ms = isNL ? [["Naar S3/S4 (≥45 P)",proj.projP>=45],[isPre?"Naar S5 Stage (≥80 J1+J2 · ≥25 S3/S4)":"Naar S5 Stage (60P + ≥40 J2)",s5Ok],["Naar S6 Minor (60P)",proj.projP>=T.s6ReqP],["Naar S7 (≥111 S1–S4)",proj.projP+proj.projM>=111]] : [["To S3/S4 (≥45 P)",proj.projP>=45],[isPre?"To S5 Internship (≥80 Y1+Y2 · ≥25 S3/S4)":"To S5 Internship (60P + ≥40M)",s5Ok],["To S6 Minor (≥45 P)",proj.projP>=T.s6ReqP],["To S7 (≥111 S1–S4)",proj.projP+proj.projM>=111]];
+  const ms = isNL ? [["Naar S3/S4 (≥45 P)",proj.projP>=45],[isPre?"Naar S5 Stage (≥80 J1+J2 · ≥25 S3/S4)":"Naar S5 Stage (60P + ≥40 J2)",s5Ok],["Naar S6 Minor (≥45 P)",proj.projP>=45],["Naar S7 (≥111 S1–S4)",proj.projP+proj.projM>=111]] : [["To S3/S4 (≥45 P)",proj.projP>=45],[isPre?"To S5 Internship (≥80 Y1+Y2 · ≥25 S3/S4)":"To S5 Internship (60P + ≥40M)",s5Ok],["To S6 Minor (≥45 P)",proj.projP>=T.s6ReqP],["To S7 (≥111 S1–S4)",proj.projP+proj.projM>=111]];
   const cardHtml = e => {
     const pal = domPal[e.course.domain]||{b:"#663366",bg:"#f8fafc",t:"#334155"}, isR = isPersonalResitEntry(e), isW = isWrittenExam(e.subtest);
     return `<div style="background:${pal.bg}; border:1px solid #e2e8f0; border-left:3.5px solid ${pal.b}; border-radius:6px; padding:6px 7px; margin-bottom:5px; break-inside:avoid;"><div style="display:flex; justify-content:space-between; align-items:center; gap:4px;"><strong style="font-size:10.5px; color:#0f172a;">${e.subtest.code}</strong><span style="font-size:9px; font-weight:800; padding:1px 5px; border-radius:999px; white-space:nowrap; ${isR?'background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;':'background:#ede9fe;color:#5b21b6;border:1px solid #c4b5fd;'}">${e.quarter} · ${isR?(isNL?'Herkansing':'Resit'):(isNL?'Regulier':'Regular')}</span></div><div style="font-size:10px; font-weight:700; color:${pal.t}; margin-top:2px; line-height:1.25;">${e.course.shortCode} — ${e.subtest.name}</div><div style="display:flex; justify-content:space-between; align-items:center; margin-top:3px; font-size:9px; color:#475569;"><span>${e.course.semester} · ${isW?(isNL?'Schriftelijk':'Written'):e.subtest.form.split(' ')[0]}</span>${isRegYes(e.subtest.reg)?`<span style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:0 4px;border-radius:4px;font-weight:800;">&#9888; ${isNL?'Intek.':'Reg.'}</span>`:''}</div></div>`;
@@ -6416,7 +6416,7 @@ function renderSemesterPlanner() {
   if (i2 >= 0 && i3 >= 0 && i3 < i2) warns.push(isNL ? "S3 (Hoofdfase) staat vóór afronding van S2 (Propedeuse)." : "S3 (Main Phase) is scheduled before S2 (Propedeutic).");
   if (i2 >= 0 && i4 >= 0 && i4 < i2) warns.push(isNL ? "S4 (Hoofdfase) staat vóór afronding van S2 (Propedeuse)." : "S4 (Main Phase) is scheduled before S2 (Propedeutic).");
   if (i5 >= 0 && ((i3 >= 0 && i5 < i3) || (i4 >= 0 && i5 < i4))) warns.push(isNL ? "S5 (Stage) staat vóór S3 of S4 — controleer de EC-ingangseis voor Stage." : "S5 (Internship) is before S3 or S4 — check S5 EC entry requirements.");
-  if (i6 >= 0 && i2 >= 0 && i6 < i2) warns.push(isNL ? "S6 (Minor) vereist voldoende Propedeuse-EC (60 EC voor W / ≥45 EC voor ME)." : "S6 (Minor) requires Propedeutic EC (60 EC for W / ≥45 EC for ME).");
+  if (i6 >= 0 && i2 >= 0 && i6 < i2) warns.push(isNL ? "S6 (Minor) vereist ≥ 45 EC uit de Propedeuse (jaar 1)." : "S6 (Minor) requires ≥ 45 EC from the Propedeutic phase (Year 1).");
   if (i7 >= 0 && i5 >= 0 && i7 < i5) warns.push(isNL ? "S7 (Differentiatie) vereist een afgeronde stage (S5 = 30 EC of reparatie) en 111 EC uit J1+J2." : "S7 (Differentiation) requires S5 Internship (= 30 EC or repair) and 111 EC from Y1+Y2.");
   if (i8 >= 0 && [i1,i2,i3,i4,i5,i7].some(x => x >= 0 && i8 < x)) warns.push(isNL ? "S8 (Afstuderen) vereist dat J1+J2 (120 EC), Stage (S5) en S7 zijn afgerond." : "S8 (Graduation) requires Y1+Y2 (120 EC), S5 Internship, and S7 to be completed first.");
 
@@ -6615,7 +6615,7 @@ function getSemesterProgressionStatus(semId) {
   const s5Passed = !!state.passedCourses["STAGE"] || sp.statuses["S5"] === "done" || !!document.getElementById("simS5Pass")?.checked;
   const s5Repair = !!document.getElementById("simS5Repair")?.checked;
   const s7Passed = !!state.passedCourses["S7"] || sp.statuses["S7"] === "done" || !!document.getElementById("simS7Pass")?.checked;
-  const s6Req = isNL ? 60 : 45;
+  const s6Req = 45;
 
   let metNow = false, metProj = false, ruleText = "", nowText = "";
   if (semId === "S3" || semId === "S4") {
@@ -6638,7 +6638,7 @@ function getSemesterProgressionStatus(semId) {
   } else if (semId === "S6") {
     metNow = p >= s6Req;
     metProj = pProj >= s6Req;
-    ruleText = isNL ? "= 60 EC uit Propedeuse (OER W6)" : "≥ 45 EC from Propedeutic (TER ME)";
+    ruleText = isNL ? "≥ 45 EC uit Propedeuse (S1+S2)" : "≥ 45 EC from Propedeutic (S1+S2)";
     nowText = isNL ? `Nu: ${p} / 60 EC P-fase` + (proj.plannedP > 0 ? ` (met studieplan: ${pProj} EC)` : "") : `Now: ${p} / 60 EC P-phase` + (proj.plannedP > 0 ? ` (with plan: ${pProj} EC)` : "");
   } else if (semId === "S7") {
     const s5Ok = s5Passed || s5Repair;
