@@ -2703,6 +2703,30 @@
       flex-wrap: wrap;
       gap: 10px;
     }
+    .sem-year-actions {
+      display: flex;
+      gap: 4px;
+      margin-top: 7px;
+      flex-wrap: wrap;
+    }
+    .sem-yr-btn {
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--fontys-purple);
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+    .sem-yr-btn:hover {
+      border-color: var(--fontys-magenta);
+      color: var(--fontys-magenta);
+      background: rgba(229, 0, 125, 0.06);
+    }
+    [data-theme="dark"] .sem-yr-btn { color: #e9d5ff; }
   </style>
 </head>
 <body>
@@ -6360,7 +6384,7 @@ function renderSemesterPlanner() {
           <div class="sem-prog-fill" style="width:${prog.pct}%;"></div>
         </div>
       </div>`;
-    })() : `<div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${isNL?'Extra tijd / herkansingen':'Extra time / resits'}</div>`;
+    })() : `<div class="sem-prog-wrap" onmousedown="event.stopPropagation()" onclick="event.stopPropagation(); openExtraSlotOverviewModal('${semId}', ${yr1||2026}, '${term||"fall"}', null)" title="${isNL?'Klik om vakken in dit herkansingssemester te bekijken':'Click to view courses in this resit semester'}"><div class="sem-prog-top" style="margin-bottom:0;"><span style="color:var(--text-muted);">${isNL?'Extra tijd / herkansingen':'Extra time / resits'}</span><span class="sem-prog-link">${isNL?'Bekijk vakken &#9656;':'View courses &#9656;'}</span></div></div>`;
     const controls = slotKey
       ? `<div style="display:flex; align-items:center; gap:4px; margin-top:7px; flex-wrap:wrap; justify-content:space-between;">
            <button class="sem-status-btn ${si.cls}" onmousedown="event.stopPropagation()" onclick="cycleSemStatus('${semId}')" title="${isNL?'Klik om status te wisselen (Gepland / Bezig / Afgerond)':'Click to toggle status (Planned / Active / Done)'}">${si.lbl}</button>
@@ -6397,7 +6421,7 @@ function renderSemesterPlanner() {
     const fk = `${y}-fall`, sk = `${y}-spring`;
     const fId = sp.slots[fk] || null, sId = sp.slots[sk] || null;
     tlHtml += `<div class="sem-year-row">
-      <div class="sem-year-lbl"><div style="font-size:11px; text-transform:uppercase; opacity:0.75;">${isNL?'Studiejaar':'Study Year'} ${y+1}</div><div style="font-size:14.5px;">${yr1}–${yr2}</div></div>
+      <div class="sem-year-lbl"><div style="font-size:11px; text-transform:uppercase; opacity:0.75;">${isNL?'Studiejaar':'Study Year'} ${y+1}</div><div style="font-size:14.5px;">${yr1}–${yr2}</div><div class="sem-year-actions no-print"><button class="sem-yr-btn" onclick="insertDelayAfterYear(${y},1)" title="${isNL?'Voeg 1 herkansingssemester in na dit jaar en schuif alles op':'Insert 1 resit semester after this year and shift later semesters'}">+ &frac12; ${isNL?'jr':'yr'}</button><button class="sem-yr-btn" onclick="insertDelayAfterYear(${y},2)" title="${isNL?'Voeg 1 extra studiejaar in na dit jaar en schuif alles 1 jaar op':'Insert 1 extra year after this year and shift later semesters'}">+ 1 ${isNL?'jr':'yr'}</button></div></div>
       <div class="sem-slot ${fId?'has-card':''}" data-slot="${fk}" ondragover="onSemSlotDragOver(event,'${fk}')" ondragleave="onSemSlotDragLeave(event,'${fk}')" ondrop="onSemSlotDrop(event,'${fk}')">
         <div class="sem-slot-head"><span class="sem-slot-term-fall">${isNL?'Najaar':'Fall'} ${yr1}</span><span>${isNL?'sep – feb':'Sep – Feb'}</span></div>
         <div class="sem-slot-msg ok" id="semSlotOk-${fk}"></div>
@@ -7319,9 +7343,145 @@ function renderSemExtraFromPlanHtml(yr1, term, mainSemId, forPdf) {
   const tip = isNL
     ? "Automatisch overgenomen uit je Periodeplan (2026–2027). Klik om je Periodeplan te bekijken."
     : "Automatically synced from your Period Plan (2026–2027). Click to open Period Plan.";
-  return `<div class="sem-extra-box" onmousedown="event.stopPropagation()" onclick="event.stopPropagation(); switchView('studyplan')" title="${tip}">
+  return `<div class="sem-extra-box" onmousedown="event.stopPropagation()" onclick="event.stopPropagation(); openExtraSlotOverviewModal(null, ${yr1}, '${term}', '${mainSemId}')" title="${tip}">
     ${lines} <span style="opacity:0.78; font-weight:600;">(${isNL?'Periodeplan':'Period Plan'})</span>
   </div>`;
+}
+
+// ===== INSERT +1/2 YR OR +1 YR DELAY AFTER ANY STUDY YEAR (AUTO-SHIFT WITH FALL/SPRING RULES) =====
+function insertDelayAfterYear(yearIdx, count) {
+  const sp = ensureSemesterPlan();
+  const isNL = currentProg === "nl";
+  const insertAt = (yearIdx + 1) * 2; // Fall of next year
+
+  // Collect all semesters currently at or after insertAt in chronological order
+  const toShift = [];
+  for (let i = insertAt; i < sp.numYears * 2; i++) {
+    const k = `${Math.floor(i / 2)}-${i % 2 === 0 ? "fall" : "spring"}`;
+    if (sp.slots[k]) {
+      toShift.push(sp.slots[k]);
+      delete sp.slots[k];
+    }
+  }
+
+  // Create `count` new EXTRA resit semesters at insertAt .. insertAt+count-1
+  let nextNum = sp.extras.length ? Math.max(...sp.extras.map(x => parseInt(x.replace("EXTRA",""),10) || 0)) : 0;
+  for (let c = 0; c < count; c++) {
+    nextNum++;
+    const eid = "EXTRA" + nextNum;
+    sp.extras.push(eid);
+    const idx = insertAt + c;
+    const yr = Math.floor(idx / 2);
+    if (yr + 1 > sp.numYears) sp.numYears = Math.min(9, yr + 1);
+    sp.slots[`${yr}-${idx % 2 === 0 ? "fall" : "spring"}`] = eid;
+  }
+
+  // Re-place shifted semesters into earliest available valid Fall/Spring slots >= insertAt + count
+  const startPlace = insertAt + count;
+  toShift.forEach(semId => {
+    const def = getSemDef(semId);
+    if (!def) return;
+    for (let i = startPlace; i < 18; i++) {
+      const term = i % 2 === 0 ? "fall" : "spring";
+      if (!def.allowed.includes(term)) continue;
+      const yr = Math.floor(i / 2);
+      const k = `${yr}-${term}`;
+      if (!sp.slots[k]) {
+        if (yr + 1 > sp.numYears) sp.numYears = Math.min(9, yr + 1);
+        sp.slots[k] = semId;
+        break;
+      }
+    }
+  });
+
+  saveState();
+  renderSemesterPlanner();
+  showPlannerToast(isNL
+    ? (count === 1 ? "✓ Half jaar uitloop/herkansen ingevoegd — latere semesters zijn opgeschoven" : "✓ Extra studiejaar (uitloop/herkansen) ingevoegd — latere semesters zijn 1 jaar opgeschoven")
+    : (count === 1 ? "✓ Inserted 1 extra resit semester — later semesters shifted" : "✓ Inserted 1 extra year — later semesters shifted by 1 year"), "ok");
+}
+
+// ===== CLICKABLE OVERVIEW MODAL FOR EXTRA / RESIT SEMESTERS & PERIOD-PLAN EXTRAS (STAYS ON SEMESTER PLANNER!) =====
+function openExtraSlotOverviewModal(semId, yr1, term, mainSemId) {
+  const isNL = currentProg === "nl";
+  const titleEl = document.getElementById("semDetailTitle");
+  const subEl = document.getElementById("semDetailSub");
+  const bodyEl = document.getElementById("semDetailBody");
+  if (!bodyEl) return;
+
+  const isExtraCard = String(semId || "").startsWith("EXTRA");
+  const termLbl = term === "fall" ? (isNL ? `Najaar ${yr1}` : `Fall ${yr1}`) : (isNL ? `Voorjaar ${yr1 + 1}` : `Spring ${yr1 + 1}`);
+  if (titleEl) {
+    titleEl.textContent = isExtraCard
+      ? (isNL ? `Uitloop / Herkansingssemester (${termLbl})` : `Extra / Resit Semester (${termLbl})`)
+      : (isNL ? `Extra vakken uit Periodeplan (${termLbl})` : `Extra courses from Period Plan (${termLbl})`);
+  }
+  if (subEl) {
+    subEl.textContent = isNL
+      ? `Overzicht van vakken & openstaande onderdelen voor ${termLbl} (je blijft gewoon in de Semesterplanner)`
+      : `Overview of courses & remaining components for ${termLbl} (stays right in the Semester Planner)`;
+  }
+
+  let html = "";
+  const plannedGroups = getExtraPlannedCoursesForSlot(yr1, term, isExtraCard ? null : mainSemId);
+  if (plannedGroups.length) {
+    html += `<h4 style="margin:0 0 8px; font-size:13.5px; color:var(--fontys-purple);">${isNL ? 'Ingepland in je Periodeplan (2026–2027)' : 'Scheduled in your Period Plan (2026–2027)'}</h4>`;
+    plannedGroups.forEach(g => {
+      g.courses.forEach(({ course, subtests }) => {
+        const subRows = subtests.map(sc => {
+          const stObj = (course.subtests || []).find(x => x.code === sc);
+          const q = state.studyPlan[sc] || "";
+          return `<div class="sem-det-sub"><div><strong>${sc}</strong> ${stObj ? stObj.name : ""}</div><span class="badge pill-PP" style="font-size:10.5px;">${q} (${quarterToPeriodId(q)})</span></div>`;
+        }).join("");
+        html += `<div class="sem-det-course domain-${course.domain}">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; cursor:pointer;" onclick="openCourseModal('${course.id}')">
+            <span class="badge pill-${course.domain}">${course.code}</span>
+            <strong>${course.name}</strong>
+            <span class="badge pill-neutral">${course.semester} · ${course.ec} EC</span>
+          </div>
+          ${subRows}
+        </div>`;
+      });
+    });
+  }
+
+  if (isExtraCard) {
+    // Also show all currently unpassed courses from Year 1 & 2 that could be retaken in this resit semester
+    const openCourses = COURSES.filter(c => c.year <= 2 && !(state.passedCourses[c.id] || evaluateCourseCompensation(c).coursePassed));
+    html += `<h4 style="margin:${plannedGroups.length?'14px':'0'} 0 8px; font-size:13.5px; color:var(--fontys-purple);">${isNL ? `Alle nog openstaande vakken uit Jaar 1 &amp; 2 (${openCourses.length})` : `All remaining courses from Year 1 &amp; 2 (${openCourses.length})`}</h4>`;
+    if (!openCourses.length) {
+      html += `<div class="notice" style="background:rgba(22,163,74,0.08); border-color:rgba(22,163,74,0.35);"><strong style="color:#15803d;">&#10003; ${isNL ? 'Alle vakken uit Jaar 1 en 2 zijn al behaald!' : 'All Year 1 & 2 courses are already passed!'}</strong></div>`;
+    } else {
+      html += openCourses.map(c => {
+        const unp = (c.subtests || []).filter(st => !isSubtestPassed(c.id, st.code));
+        return `<div class="sem-det-course domain-${c.domain}">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; cursor:pointer;" onclick="openCourseModal('${c.id}')">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span class="badge pill-${c.domain}">${c.code}</span>
+              <strong>${c.name}</strong>
+              <span class="badge pill-neutral">${c.semester} · ${c.ec} EC</span>
+            </div>
+            <span style="font-size:11.5px; color:var(--text-muted);">${unp.length} ${isNL?'deeltoets(en) open':'subtest(s) open'}</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;">
+            ${unp.map(st => {
+              const isF = getSubStatus(c.id, st.code) === "failed";
+              return `<span class="badge ${isF?'pill-err':'pill-neutral'}" style="font-size:10.5px;">${st.code}: ${st.name}</span>`;
+            }).join("")}
+          </div>
+        </div>`;
+      }).join("");
+    }
+  }
+
+  html += `<div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border); display:flex; justify-content:flex-end; gap:8px;">
+    <button class="btn btn-outline btn-sm" onclick="closeSemesterDetailModal()">${isNL?'Sluiten':'Close'}</button>
+    <button class="btn btn-outline btn-sm" style="border-color:var(--fontys-purple); color:var(--fontys-purple);" onclick="closeSemesterDetailModal(); switchView('studyplan');">${isNL?'Open Periodeplan →':'Open Period Plan →'}</button>
+  </div>`;
+
+  bodyEl.innerHTML = html;
+  activeSemDetailId = null;
+  document.getElementById("semDetailBackdrop").classList.add("open");
 }
 applySavedTheme();
 let initProg = "nl";
