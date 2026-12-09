@@ -2669,6 +2669,19 @@
     .tour-spotlight.is-click-step {
       animation: tourPulseRingRounded 1.45s infinite ease-out !important;
     }
+    .sem-extra-box {
+      margin-top: 6px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: rgba(229, 0, 125, 0.07);
+      border: 1px dashed rgba(229, 0, 125, 0.45);
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--fontys-purple);
+      cursor: pointer;
+    }
+    .sem-extra-box:hover { background: rgba(229, 0, 125, 0.13); }
+    [data-theme="dark"] .sem-extra-box { color: #f0abfc; background: rgba(229, 0, 125, 0.14); }
   </style>
 </head>
 <body>
@@ -6299,7 +6312,7 @@ function renderSemesterPlanner() {
     return { cls:"st-planned", lbl: isNL ? "Gepland" : "Planned" };
   };
 
-  const renderCard = (semId, slotKey) => {
+  const renderCard = (semId, slotKey, yr1, term) => {
     const def = getSemDef(semId);
     if (!def) return "";
     const si = statusInfo(semId);
@@ -6341,7 +6354,7 @@ function renderSemesterPlanner() {
         ${offerPill(def)}
       </div>
       ${progHtml}
-      ${def.ec ? renderSemProgressionBadgeHtml(semId) : ""}
+      ${def.ec ? renderSemProgressionBadgeHtml(semId) : ""}${(slotKey && yr1) ? renderSemExtraFromPlanHtml(yr1, term, semId, false) : ""}
       ${controls}
     </div>`;
   };
@@ -6366,13 +6379,13 @@ function renderSemesterPlanner() {
         <div class="sem-slot-head"><span class="sem-slot-term-fall">${isNL?'Najaar':'Fall'} ${yr1}</span><span>${isNL?'sep – feb':'Sep – Feb'}</span></div>
         <div class="sem-slot-msg ok" id="semSlotOk-${fk}"></div>
         <div class="sem-slot-msg err" id="semSlotErr-${fk}"></div>
-        ${fId ? renderCard(fId, fk) : `<div style="margin:auto; text-align:center; font-size:11.5px; color:var(--text-muted); padding:10px 4px;">${isNL?'Sleep een Najaar-semester hierheen':'Drop a Fall semester here'}</div>`}
+        ${fId ? renderCard(fId, fk, yr1, "fall") : `<div style="margin:auto; text-align:center; font-size:11.5px; color:var(--text-muted); padding:10px 4px;">${isNL?'Sleep een Najaar-semester hierheen':'Drop a Fall semester here'}</div>`}
       </div>
       <div class="sem-slot ${sId?'has-card':''}" data-slot="${sk}" ondragover="onSemSlotDragOver(event,'${sk}')" ondragleave="onSemSlotDragLeave(event,'${sk}')" ondrop="onSemSlotDrop(event,'${sk}')">
         <div class="sem-slot-head"><span class="sem-slot-term-spring">${isNL?'Voorjaar':'Spring'} ${yr2}</span><span>${isNL?'feb – jul':'Feb – Jul'}</span></div>
         <div class="sem-slot-msg ok" id="semSlotOk-${sk}"></div>
         <div class="sem-slot-msg err" id="semSlotErr-${sk}"></div>
-        ${sId ? renderCard(sId, sk) : `<div style="margin:auto; text-align:center; font-size:11.5px; color:var(--text-muted); padding:10px 4px;">${isNL?'Sleep een Voorjaar-semester hierheen':'Drop a Spring semester here'}</div>`}
+        ${sId ? renderCard(sId, sk, yr1, "spring") : `<div style="margin:auto; text-align:center; font-size:11.5px; color:var(--text-muted); padding:10px 4px;">${isNL?'Sleep een Voorjaar-semester hierheen':'Drop a Spring semester here'}</div>`}
       </div>
     </div>`;
   }
@@ -6708,7 +6721,7 @@ function buildSemesterCoachReportSheetHtml() {
     gradTxt = tm === "fall" ? (isNL ? `Februari ${yr + 1}` : `February ${yr + 1}`) : (isNL ? `Juli ${yr + 1}` : `July ${yr + 1}`);
   }
 
-  const fmtCell = (semId) => {
+  const fmtCell = (semId, yr1, term) => {
     if (!semId) return `<span style="color:#94a3b8;">—</span>`;
     const def = getSemDef(semId);
     if (!def) return semId;
@@ -6721,7 +6734,7 @@ function buildSemesterCoachReportSheetHtml() {
       : "";
     return `<div><strong>${def.code}</strong> · ${isNL ? def.nlName : def.enName} <span style="font-size:10px; padding:1px 6px; border-radius:4px; background:#f1f5f9; color:#334155;">${stLbl}</span></div>` +
       (prog ? `<div style="font-size:10.5px; color:#475569; margin-top:2px;">${isNL?'Voortgang':'Progress'}: <strong>${prog.earnedEc}/${prog.totalEc} EC (${prog.pct}%)</strong> · ${prog.remainingCourses.length ? (isNL?`Nog ${prog.remainingCourses.length} vak(ken)`:`${prog.remainingCourses.length} course(s) left`) : (isNL?'Volledig behaald':'Completed')}</div>` : "") +
-      eligHtml;
+      eligHtml + (yr1 ? renderSemExtraFromPlanHtml(yr1, term, semId, true) : "");
   };
 
   let rowsHtml = "";
@@ -6731,8 +6744,8 @@ function buildSemesterCoachReportSheetHtml() {
     if (!fId && !sId2 && y >= 4) continue;
     rowsHtml += `<tr>
       <td><strong>${isNL?'Jaar':'Year'} ${y+1}</strong><div style="font-size:10.5px; color:#64748b;">${yr1}–${yr2}</div></td>
-      <td>${fmtCell(fId)}</td>
-      <td>${fmtCell(sId2)}</td>
+      <td>${fmtCell(fId, yr1, "fall")}</td>
+      <td>${fmtCell(sId2, yr1, "spring")}</td>
     </tr>`;
   }
 
@@ -7245,6 +7258,48 @@ document.getElementById("courseSearch")?.addEventListener("input", () => complet
 ["simP","simM","simS3","simS4"].forEach(id => {
   document.getElementById(id)?.addEventListener("input", () => completeTourAction("simSlide"));
 });
+
+// ===== OPTION 2: AUTO-SYNC EXTRA COURSES FROM PERIOD PLAN (2026-2027) ONTO SEMESTER PLANNER =====
+function getExtraPlannedCoursesForSlot(yr1, term, mainSemId) {
+  // Period Plan covers academic year 2026-2027: Fall 2026 = P1+P2, Spring 2027 = P3+P4+P5(Q9)
+  if (yr1 !== 2026) return [];
+  const targetPids = term === "fall" ? ["P1","P2"] : ["P3","P4","P5"];
+  const bySem = {};
+  Object.entries(state.studyPlan || {}).forEach(([subCode, q]) => {
+    const pid = quarterToPeriodId(q);
+    if (!targetPids.includes(pid)) return;
+    const f = findCourseAndSubtest(subCode);
+    if (!f || !f.course) return;
+    const cSem = f.course.semester;
+    if (cSem === mainSemId) return;
+    if (!bySem[cSem]) bySem[cSem] = {};
+    if (!bySem[cSem][f.course.id]) bySem[cSem][f.course.id] = { course: f.course, subtests: [] };
+    bySem[cSem][f.course.id].subtests.push(subCode);
+  });
+  return Object.entries(bySem).sort((a,b) => a[0].localeCompare(b[0])).map(([sem, map]) => ({
+    sem,
+    courses: Object.values(map)
+  }));
+}
+
+function renderSemExtraFromPlanHtml(yr1, term, mainSemId, forPdf) {
+  const groups = getExtraPlannedCoursesForSlot(yr1, term, mainSemId);
+  if (!groups.length) return "";
+  const isNL = currentProg === "nl";
+  const lines = groups.map(g => {
+    const cList = g.courses.map(x => `${x.course.code}`).join(", ");
+    return `<strong>+ ${isNL?'uit':'from'} ${g.sem}:</strong> ${cList}`;
+  }).join(" &middot; ");
+  if (forPdf) {
+    return `<div style="margin-top:3px; font-size:10px; color:#86198f; background:#fdf4ff; border:1px dashed #d946ef; border-radius:4px; padding:2px 6px;">${lines} <span style="opacity:0.8;">(${isNL?'uit Periodeplan':'from Period Plan'})</span></div>`;
+  }
+  const tip = isNL
+    ? "Automatisch overgenomen uit je Periodeplan (2026–2027). Klik om je Periodeplan te bekijken."
+    : "Automatically synced from your Period Plan (2026–2027). Click to open Period Plan.";
+  return `<div class="sem-extra-box" onmousedown="event.stopPropagation()" onclick="event.stopPropagation(); switchView('studyplan')" title="${tip}">
+    ${lines} <span style="opacity:0.78; font-weight:600;">(${isNL?'Periodeplan':'Period Plan'})</span>
+  </div>`;
+}
 applySavedTheme();
 let initProg = "nl";
 try { const saved = localStorage.getItem("fontys_study_guide_2627_prog"); if (saved === "en" || saved === "nl") initProg = saved; } catch (e) {}
