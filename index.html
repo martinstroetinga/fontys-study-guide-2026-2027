@@ -6352,8 +6352,19 @@ function renderSemesterPlanner() {
     if (def.allowed.length === 1 && def.allowed[0] === "spring") return `<span class="sem-offer-pill offer-spring">${isNL?'Alleen Voorjaar':'Spring only'}</span>`;
     return `<span class="sem-offer-pill offer-both">${isNL?'Najaar &amp; Voorjaar':'Fall &amp; Spring'}</span>`;
   };
+  const getEffStatus = (semId) => {
+    const explicit = sp.statuses[semId];
+    if (explicit) return explicit;
+    const def = getSemDef(semId);
+    if (def && def.ec) {
+      const pr = getSemesterProgress(semId);
+      if (pr.pct >= 100) return "done";
+      if (pr.earnedEc > 0 || state.currentSem === semId) return "active";
+    }
+    return "planned";
+  };
   const statusInfo = (semId) => {
-    const st = sp.statuses[semId] || "planned";
+    const st = getEffStatus(semId);
     if (st === "done") return { cls:"st-done", lbl: isNL ? "✓ Afgerond" : "✓ Done" };
     if (st === "active") return { cls:"st-active", lbl: isNL ? "● Bezig" : "● Active" };
     return { cls:"st-planned", lbl: isNL ? "Gepland" : "Planned" };
@@ -6440,8 +6451,8 @@ function renderSemesterPlanner() {
 
   // Summary cards & graduation projection + order checks
   const corePlaced = SEM_CATALOG.filter(c => !!placedMap[c.id]);
-  const doneCnt = corePlaced.filter(c => sp.statuses[c.id] === "done").length;
-  const activeCnt = corePlaced.filter(c => sp.statuses[c.id] === "active").length;
+  const doneCnt = corePlaced.filter(c => getEffStatus(c.id) === "done").length;
+  const activeCnt = corePlaced.filter(c => getEffStatus(c.id) === "active").length;
   const s8Slot = placedMap["S8"];
   let gradTxt = isNL ? "Nog niet gepland" : "Not scheduled yet";
   if (s8Slot) {
