@@ -2289,6 +2289,369 @@
     [data-theme="dark"] .cat-prac { background: rgba(217,119,6,0.22); color: #fcd34d; border-color: rgba(251,191,36,0.4); }
     [data-theme="dark"] .cat-proj { background: rgba(124,58,237,0.25); color: #ddd6fe; border-color: rgba(167,139,250,0.45); }
     [data-theme="dark"] .cat-exam { background: rgba(2,132,199,0.24); color: #7dd3fc; border-color: rgba(56,189,248,0.45); }
+    .sem-elig-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .sem-elig-row.elig-ok {
+      background: rgba(22, 163, 74, 0.11);
+      color: #15803d;
+      border: 1px solid rgba(22, 163, 74, 0.35);
+    }
+    .sem-elig-row.elig-proj {
+      background: rgba(102, 51, 102, 0.1);
+      color: var(--fontys-purple);
+      border: 1px dashed rgba(229, 0, 125, 0.45);
+    }
+    .sem-elig-row.elig-no {
+      background: rgba(220, 38, 38, 0.07);
+      color: #b91c1c;
+      border: 1px solid rgba(220, 38, 38, 0.28);
+    }
+    [data-theme="dark"] .sem-elig-row.elig-ok { color: #86efac; }
+    [data-theme="dark"] .sem-elig-row.elig-proj { color: #f0abfc; }
+    [data-theme="dark"] .sem-elig-row.elig-no { color: #fca5a5; }
+    .sem-sub-pass-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .sem-sub-pass-btn .sq-box {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1.5px solid var(--border-strong);
+      background: transparent;
+      flex-shrink: 0;
+    }
+    .sem-sub-pass-btn:hover {
+      border-color: #16a34a;
+      color: #15803d;
+      background: rgba(22, 163, 74, 0.08);
+    }
+    .sem-sub-pass-btn:hover .sq-box {
+      border-color: #16a34a;
+    }
+
+    /* ===== SIMPLIFIED PROTOTYPE UX: 4 TABS, SUB-BARS, ROLE START, PROFILE HUB, SIMPLE MODE & TUTORIAL ===== */
+    .tutorial-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .tutorial-btn:hover {
+      background: var(--fontys-magenta);
+      border-color: var(--fontys-magenta);
+      transform: translateY(-1px);
+    }
+    .subnav-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .subnav-bar.show { display: flex; }
+    .subnav-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .subnav-pill {
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .subnav-pill:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .subnav-pill.active {
+      background: var(--fontys-purple);
+      color: #fff;
+      box-shadow: 0 3px 10px -3px rgba(102,51,102,0.45);
+    }
+    .role-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 760px) { .role-grid { grid-template-columns: 1fr; } }
+    .role-card {
+      padding: 18px 20px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .role-card:hover {
+      border-color: var(--fontys-magenta);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px -8px rgba(102,51,102,0.2);
+    }
+    .role-card.role-new { border-top: 4px solid #0284c7; }
+    .role-card.role-plan { border-top: 4px solid var(--fontys-magenta); }
+    .role-card h3 { margin: 0; font-size: 16px; color: var(--text); }
+    .role-card p { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.45; }
+    .profile-hub {
+      border: 1.5px solid rgba(102,51,102,0.25);
+      border-top: 4px solid var(--fontys-purple);
+      margin-bottom: 18px;
+    }
+    .profile-hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+    }
+    .profile-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .profile-field .input, .profile-field .select { width: 100%; }
+    .adv-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .adv-toggle-btn:hover { border-color: var(--fontys-magenta); color: var(--fontys-magenta); }
+    .adv-collapsible { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .adv-collapsible.open { display: block; }
+
+    /* Interactive Tutorial Tour Popover — NO blur or dim backdrop so the page stays 100% sharp & visible */
+    .tour-overlay {
+      position: fixed;
+      inset: 0;
+      background: transparent;
+      pointer-events: none;
+      z-index: 9500;
+      display: none;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 22px;
+    }
+    .tour-overlay.open { display: flex; }
+    .tour-card {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 16px;
+      border: 2px solid var(--fontys-purple);
+      box-shadow: 0 18px 50px rgba(15, 23, 42, 0.28), 0 0 0 4px rgba(102, 51, 102, 0.12);
+      padding: 18px 20px;
+      animation: tourUp 0.2s ease;
+    }
+
+    /* First-Visit Welcome Screen */
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(76, 35, 77, 0.92), rgba(26, 31, 46, 0.92));
+      z-index: 9800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .welcome-overlay.open { display: flex; }
+    .welcome-card {
+      width: 100%;
+      max-width: 640px;
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255,255,255,0.15);
+      animation: tourUp 0.22s ease;
+    }
+    .welcome-hero {
+      background: linear-gradient(135deg, var(--fontys-purple) 0%, #4b234b 100%);
+      color: #fff;
+      padding: 22px 24px 18px;
+      border-bottom: 3px solid var(--fontys-magenta);
+    }
+    .welcome-body {
+      padding: 20px 24px 22px;
+    }
+    @keyframes tourUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+    .tour-dots { display: flex; gap: 6px; align-items: center; }
+    .tour-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); transition: all 0.15s; }
+    .tour-dot.active { width: 22px; border-radius: 999px; background: var(--fontys-magenta); }
+    .tour-dot.done { background: var(--fontys-purple); }
+    .tour-jargon {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border-left: 3px solid var(--fontys-magenta);
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    /* 4-panel spotlight blur mask: blurs ONLY surrounding area, keeping highlighted element 100% crystal sharp! */
+    .tour-mask {
+      position: fixed;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 9485;
+      display: none;
+      pointer-events: auto;
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tour-mask.open { display: block; }
+    .tour-spotlight {
+      position: fixed;
+      z-index: 9490;
+      border-radius: 14px;
+      border: 3px solid var(--fontys-magenta);
+      box-shadow: 0 0 0 4px rgba(229, 0, 125, 0.22), 0 12px 32px rgba(0, 0, 0, 0.22);
+      pointer-events: none;
+      display: none;
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tour-spotlight.open { display: block; }
+    @keyframes tourPulseRing {
+      0%   { box-shadow: 0 0 0 0 rgba(229, 0, 125, 0.65), 0 0 18px rgba(229, 0, 125, 0.35); }
+      70%  { box-shadow: 0 0 0 12px rgba(229, 0, 125, 0), 0 0 24px rgba(229, 0, 125, 0.45); }
+      100% { box-shadow: 0 0 0 0 rgba(229, 0, 125, 0), 0 0 18px rgba(229, 0, 125, 0.35); }
+    }
+    .tour-spotlight.is-click-step {
+      border-color: var(--fontys-magenta);
+      animation: tourPulseRing 1.45s infinite ease-out;
+    }
+    .tour-mask.soft-blur {
+      background: rgba(15, 23, 42, 0.32);
+      backdrop-filter: blur(2.5px);
+      -webkit-backdrop-filter: blur(2.5px);
+    }
+    /* Larger, more legible tutorial card */
+    .tour-card {
+      max-width: 560px !important;
+      padding: 22px 26px !important;
+    }
+    .tour-card h3 { font-size: 19px !important; margin-bottom: 8px !important; }
+    .tour-card p  { font-size: 14.5px !important; line-height: 1.55 !important; }
+    .tour-jargon  { font-size: 13px !important; padding: 10px 14px !important; margin-top: 12px !important; }
+
+    /* Zero blur — just a crisp subtle dim around the focus area so the whole page stays 100% readable */
+    .tour-mask, .tour-mask.soft-blur {
+      background: rgba(15, 23, 42, 0.24) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .tour-spotlight {
+      border: 3.5px solid var(--fontys-magenta) !important;
+      box-shadow: 0 0 0 6px rgba(229, 0, 125, 0.22), 0 12px 34px rgba(102, 51, 102, 0.28) !important;
+    }
+
+    /* Animated floating arrow / pointer badge */
+    @keyframes tourArrowBounce {
+      0%, 100% { transform: translate(-50%, 0); }
+      50%      { transform: translate(-50%, 7px); }
+    }
+    .tour-pointer {
+      position: fixed;
+      z-index: 9495;
+      display: none;
+      pointer-events: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--fontys-magenta);
+      box-shadow: 0 8px 22px rgba(229, 0, 125, 0.45);
+      white-space: nowrap;
+      transform: translateX(-50%);
+    }
+    .tour-pointer.open { display: inline-flex; align-items: center; gap: 6px; }
+    .tour-pointer.is-arrow { animation: tourArrowBounce 1.1s infinite ease-in-out; }
+    .tour-pointer.is-focus {
+      background: var(--fontys-purple);
+      box-shadow: 0 6px 18px rgba(102, 51, 102, 0.35);
+      font-size: 11.5px;
+      padding: 4px 11px;
+    }
+    .modal-backdrop { z-index: 9700 !important; }
+    .tour-pointer { z-index: 9750 !important; }
+    .prog-imp-footer {
+      position: sticky;
+      bottom: -18px;
+      background: var(--surface);
+      padding: 12px 20px;
+      margin: 12px -20px -18px -20px;
+      border-top: 1.5px solid var(--border);
+      box-shadow: 0 -6px 18px rgba(15, 23, 42, 0.08);
+      z-index: 6;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
   </style>
 </head>
 <body>
@@ -2313,29 +2676,27 @@
           <button id="progBtnNL" class="cohort-btn active" onclick="setProgram('nl')">NL · W</button>
           <button id="progBtnEN" class="cohort-btn" onclick="setProgram('en')">EN · ME</button>
         </div>
-        <div class="cohort-toggle" title="September / February cohort">
-          <button id="cohortSep" class="cohort-btn active" onclick="setCohort('sep')">Sep</button>
-          <button id="cohortFeb" class="cohort-btn" onclick="setCohort('feb')">Feb</button>
-        </div>
+
+        <button id="tutorialStartBtn" class="tutorial-btn no-print" onclick="startTutorial(0)">&#9432; <span data-i18n="btnTutorial">Rondleiding</span></button>
         <button id="themeToggle" class="icon-btn" onclick="toggleTheme()" title="Wissel thema / Toggle theme">&#9789;</button>
       </div>
     </div>
 
     <nav class="nav-bar">
       <div class="nav-inner">
-        <button class="nav-tab active" data-view="overview" onclick="switchView('overview')" data-i18n="navOverview"></button>
-        <button class="nav-tab" data-view="curriculum" onclick="switchView('curriculum')" data-i18n="navCurriculum"></button>
-        <button class="nav-tab" data-view="courses" onclick="switchView('courses')" data-i18n="navCourses"></button>
-        <button class="nav-tab" data-view="studyplan" onclick="switchView('studyplan')"><span data-i18n="navStudyPlan"></span> <span id="planTabBadge" class="badge pill-neutral" style="margin-left:4px;">0</span></button>
-        <button class="nav-tab" data-view="semplanner" onclick="switchView('semplanner')" data-i18n="navSemPlanner"></button>
-        <button class="nav-tab" data-view="exams" onclick="switchView('exams')" data-i18n="navExams"></button>
-        <button class="nav-tab" data-view="advancement" onclick="switchView('advancement')" data-i18n="navAdvancement"></button>
-        <button class="nav-tab" data-view="calendar" onclick="switchView('calendar')" data-i18n="navCalendar"></button>
+        <button class="nav-tab active" data-group="overview" onclick="switchView('overview')" data-i18n="navOverview"></button>
+        <button class="nav-tab" data-group="program" onclick="switchView('curriculum')" data-i18n="navGroupProgram"></button>
+        <button class="nav-tab" data-group="planner" onclick="switchView('studyplan')"><span data-i18n="navGroupPlanner"></span> <span id="planTabBadge" class="badge pill-neutral" style="margin-left:4px;">0</span></button>
+        <button class="nav-tab" data-group="practical" onclick="switchView('exams')" data-i18n="navGroupPractical"></button>
       </div>
     </nav>
   </header>
 
   <main class="main-wrap">
+    <div id="subnavBar" class="subnav-bar no-print">
+      <div id="subnavPills" class="subnav-pills"></div>
+      <div id="subnavHint" style="font-size:12px; color:var(--text-muted); font-weight:600;"></div>
+    </div>
 
     <!-- VIEW 1: OVERVIEW -->
     <section id="view-overview" class="view active">
@@ -2360,17 +2721,51 @@
         </div>
       </div>
 
-      <div class="card" style="margin-bottom:16px; padding:14px 18px;">
-        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+      <!-- #6: CENTRAAL STUDENTENPROFIEL & INSTELLINGEN -->
+      <div class="card profile-hub" style="padding:16px 18px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <h3 class="card-title" style="margin:0; font-size:15px;" data-i18n="ovStudentTitle"></h3>
+            <h3 class="card-title" style="margin:0; font-size:15.5px;" data-i18n="profileHubTitle">Mijn Profiel &amp; Instellingen</h3>
             <span id="ovStudentBadge" class="badge pill-PP" style="display:none;"></span>
           </div>
-          <span style="font-size:12px; color:var(--text-muted);" data-i18n="ovStudentSyncHint"></span>
+          <span style="font-size:12px; color:var(--text-muted);" data-i18n="profileHubSub">Vul dit één keer in — werkt automatisch door in je Studieplan, Semesterplanner &amp; PDF-export.</span>
         </div>
-        <div class="grid-2" style="gap:10px;">
-          <input id="overviewStudentName" class="input" oninput="updatePlanMeta('overview')" data-i18n-ph="ovNamePh" />
-          <input id="overviewStudentId" class="input" oninput="updatePlanMeta('overview')" data-i18n-ph="metaIdPh" />
+        <div class="profile-hub-grid">
+          <div class="profile-field">
+            <label data-i18n="lblProfName">Naam student</label>
+            <input id="overviewStudentName" class="input" oninput="updatePlanMeta('overview')" data-i18n-ph="ovNamePh" />
+          </div>
+          <div class="profile-field">
+            <label data-i18n="lblProfId">Studentnummer / PCN</label>
+            <input id="overviewStudentId" class="input" oninput="updatePlanMeta('overview')" data-i18n-ph="metaIdPh" />
+          </div>
+          <div class="profile-field">
+            <label data-i18n="lblProfCohort">Instroomcohort</label>
+            <select id="profCohortSelect" class="select" onchange="setCohort(this.value)">
+              <option value="sep">September-instroom</option>
+              <option value="feb">Februari-instroom</option>
+            </select>
+          </div>
+          <div class="profile-field">
+            <label data-i18n="lblProfStage">Huidig semester</label>
+            <select id="profSemSelect" class="select" onchange="setCurrentSem(this.value)">
+              <option value="S1">S1 (Jaar 1 · P-fase)</option>
+              <option value="S2">S2 (Jaar 1 · P-fase)</option>
+              <option value="S3">S3 (Jaar 2 · Hoofdfase)</option>
+              <option value="S4">S4 (Jaar 2 · Hoofdfase)</option>
+            </select>
+          </div>
+          <div class="profile-field">
+            <label data-i18n="lblProfStartYr">Startjaar studie</label>
+            <select id="profStartYearSelect" class="select" onchange="setSemPlanStartYear(this.value)">
+              <option value="2023">2023–2024</option>
+              <option value="2024">2024–2025</option>
+              <option value="2025">2025–2026</option>
+              <option value="2026" selected>2026–2027</option>
+              <option value="2027">2027–2028</option>
+            </select>
+          </div>
+
         </div>
       </div>
 
@@ -2378,7 +2773,7 @@
         <div class="card">
           <div class="card-header">
             <h3 class="card-title" data-i18n="progressTitle"></h3>
-            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><button class="btn btn-sm" style="background:var(--fontys-purple); color:#fff;" onclick="openProgressImport()" data-i18n="btnImportProgress"></button><button class="btn btn-outline btn-sm" onclick="clearProgress()" data-i18n="btnClearAll"></button></div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><button id="ovImportProgressBtn" class="btn btn-sm" style="background:var(--fontys-purple); color:#fff;" onclick="if(tourStep>=0) closeTutorial(false); openProgressImport()" data-i18n="btnImportProgress"></button><button class="btn btn-outline btn-sm" onclick="clearProgress()" data-i18n="btnClearAll"></button></div>
           </div>
           <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:6px;">
             <span data-i18n="totalEarnedLbl"></span>
@@ -2436,7 +2831,7 @@
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <button id="markCoursesShownPassedBtn" class="btn btn-sm" style="background:#16a34a; color:#fff; border:1px solid #15803d;" onclick="markFilteredCoursesPassed()"></button>
+
           <button id="resetCoursesShownBtn" class="btn btn-outline btn-sm" onclick="resetFilteredCourses()"></button>
         </div>
         <div id="courseCountBar" style="font-size:13px; color:var(--text-muted); font-weight:600;"></div>
@@ -2494,7 +2889,7 @@
             <p style="font-size:13px; color:var(--text-muted); margin:0;" data-i18n="planSub"></p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-sm" style="background:var(--fontys-purple); color:#fff;" onclick="openProgressImport()" data-i18n="btnImportProgress"></button>
+            <button id="ovImportProgressBtn" class="btn btn-sm" style="background:var(--fontys-purple); color:#fff;" onclick="if(tourStep>=0) closeTutorial(false); openProgressImport()" data-i18n="btnImportProgress"></button>
             <button class="btn btn-primary btn-sm" onclick="openCoachReport()" data-i18n-html="btnExportPdf"></button>
             <button class="btn btn-outline btn-sm" onclick="copyStudyPlan(this)" data-i18n="btnCopyText"></button>
           </div>
@@ -2535,6 +2930,9 @@
 
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
         <h3 style="margin:0; font-size:16px;" data-i18n="boardTitle"></h3>
+        <button class="adv-toggle-btn no-print" onclick="toggleAdvPanel('planBoardFiltersWrap', this)">&#9881; <span data-i18n="btnMoreFilters">Meer filters</span> &#9662;</button>
+      </div>
+      <div id="planBoardFiltersWrap" class="adv-collapsible" style="margin-top:0; margin-bottom:12px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--surface);">
         <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
           <span style="font-size:12px; font-weight:700; color:var(--text-muted);" data-i18n="boardShowLbl"></span>
           <button id="boardFilterALL" class="chip active" onclick="setPlanBoardFilter('ALL')" data-i18n="bfAll"></button>
@@ -2575,7 +2973,7 @@
         <div id="oppBulkBar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <label id="oppHidePassedPill" class="hide-passed-pill active"><input type="checkbox" id="oppHidePassedToggle" checked onchange="onHidePassedToggleChange()" /><span id="oppHidePassedLbl"></span></label>
-            <button id="markShownPassedBtn" class="btn btn-outline btn-sm" onclick="markFilteredPassed()" style="border-color:#16a34a; color:#15803d; font-weight:700; padding:7px 12px;"></button>
+
             <button id="resetShownBtn" class="btn btn-outline btn-sm" onclick="resetFilteredStatuses()" style="font-size:12px;"></button>
           </div>
           <span id="oppShownMeta" style="font-size:12px; color:var(--text-muted); font-weight:600;"></span>
@@ -2595,6 +2993,8 @@
             <p class="section-sub" style="margin:0;" data-i18n="semPlanSub"></p>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="openSemesterCoachReport()" data-i18n-html="btnExportPdf"></button>
+
             <label style="font-size:12px; font-weight:700; color:var(--text-muted);" data-i18n="semStartYearLbl"></label>
             <select id="semStartYearSelect" class="select" onchange="setSemPlanStartYear(this.value)">
               <option value="2023">2023–2024</option>
@@ -2657,7 +3057,7 @@
           <div style="display:flex; flex-direction:column; gap:14px;">
             <div>
               <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:5px;" data-i18n="simCohortLbl"></div>
-              <select id="simCohortRule" class="select" style="width:100%;" onchange="renderAdvancementCheck()"></select>
+              <select id="simCohortRule" class="select" style="width:100%;" onchange="const sc=document.getElementById('semCohortRule'); if(sc) sc.value=this.value; renderAdvancementCheck(); renderSemesterPlanner();"></select>
             </div>
             <div>
               <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:4px;"><span data-i18n="simPLbl"></span><span id="simPVal">0 / 60 EC</span></div>
@@ -2771,7 +3171,7 @@
               </label>
             </div>
             <div id="progDropP" class="prog-drop" ondragover="event.preventDefault(); this.classList.add('drag-over');" ondragleave="this.classList.remove('drag-over');" ondrop="event.preventDefault(); this.classList.remove('drag-over'); handleProgressFiles(event.dataTransfer.files, 'P');">
-              <textarea id="progTextP" class="prog-textarea" rows="5" oninput="runProgressParse()" placeholder=""></textarea>
+              <textarea id="progTextP" class="prog-textarea" rows="3" oninput="runProgressParse()" placeholder=""></textarea>
             </div>
             <div id="progFileStatusP" style="font-size:11.5px; color:var(--text-muted);"></div>
           </div>
@@ -2785,7 +3185,7 @@
               </label>
             </div>
             <div id="progDropM" class="prog-drop" ondragover="event.preventDefault(); this.classList.add('drag-over');" ondragleave="this.classList.remove('drag-over');" ondrop="event.preventDefault(); this.classList.remove('drag-over'); handleProgressFiles(event.dataTransfer.files, 'M');">
-              <textarea id="progTextM" class="prog-textarea" rows="5" oninput="runProgressParse()" placeholder=""></textarea>
+              <textarea id="progTextM" class="prog-textarea" rows="3" oninput="runProgressParse()" placeholder=""></textarea>
             </div>
             <div id="progFileStatusM" style="font-size:11.5px; color:var(--text-muted);"></div>
           </div>
@@ -2794,7 +3194,7 @@
         <div id="progImpSummaryBar" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;"></div>
         <div id="progImpPreviewWrap" class="table-wrap" style="margin-bottom:14px;"></div>
 
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-top:12px; border-top:1px solid var(--border);">
+        <div class="prog-imp-footer">
           <div style="display:flex; flex-wrap:wrap; gap:14px; font-size:12.5px;">
             <label style="display:inline-flex; align-items:center; gap:6px; font-weight:600; cursor:pointer;">
               <input type="checkbox" id="progImportMerge" checked style="width:16px; height:16px; accent-color:var(--fontys-magenta);" />
@@ -2848,6 +3248,98 @@
         <button class="icon-btn" onclick="closeSemesterDetailModal()" style="color:var(--text); border-color:var(--border);">&times;</button>
       </div>
       <div id="semDetailBody" class="modal-body" style="padding:16px 20px; max-height:72vh; overflow-y:auto;"></div>
+    </div>
+  </div>
+  <!-- FIRST-VISIT WELCOME SCREEN -->
+  <div id="welcomeOverlay" class="welcome-overlay">
+    <div class="welcome-card">
+      <div class="welcome-hero">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+          <span style="font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:#f4b8d8;">Fontys Engineering · 2026–2027</span>
+          <div style="display:inline-flex; gap:4px; background:rgba(255,255,255,0.14); padding:3px; border-radius:999px;">
+            <button id="welLangNl" class="btn btn-sm" style="padding:3px 10px; border-radius:999px; font-size:11.5px; border:none;" onclick="setWelcomeLang('nl')">NL · W</button>
+            <button id="welLangEn" class="btn btn-sm" style="padding:3px 10px; border-radius:999px; font-size:11.5px; border:none;" onclick="setWelcomeLang('en')">EN · ME</button>
+          </div>
+        </div>
+        <h2 id="welTitle" style="margin:0; font-size:22px; line-height:1.2;"></h2>
+        <p id="welSubtitle" style="margin:6px 0 0; font-size:13.5px; color:#eadceb; line-height:1.45;"></p>
+      </div>
+      <div class="welcome-body">
+        <div class="profile-hub-grid" style="margin-bottom:16px;">
+          <div class="profile-field">
+            <label data-i18n="lblProfName">Naam student</label>
+            <input id="welName" class="input" oninput="liveSyncWelcomeMeta()" data-i18n-ph="ovNamePh" />
+          </div>
+          <div class="profile-field">
+            <label data-i18n="lblProfId">Studentnummer / PCN</label>
+            <input id="welId" class="input" oninput="liveSyncWelcomeMeta()" data-i18n-ph="metaIdPh" />
+          </div>
+          <div class="profile-field">
+            <label data-i18n="lblProfCohort">Instroomcohort</label>
+            <select id="welCohort" class="select">
+              <option value="sep">September</option>
+              <option value="feb">Februari / February</option>
+            </select>
+          </div>
+          <div class="profile-field">
+            <label data-i18n="lblProfStage">Huidig semester</label>
+            <select id="welSem" class="select">
+              <option value="S1">S1 (Jaar 1 · P-fase)</option>
+              <option value="S2">S2 (Jaar 1 · P-fase)</option>
+              <option value="S3">S3 (Jaar 2 · Hoofdfase)</option>
+              <option value="S4">S4 (Jaar 2 · Hoofdfase)</option>
+            </select>
+          </div>
+          <div class="profile-field">
+            <label data-i18n="lblProfStartYr">Startjaar studie</label>
+            <select id="welStartYear" class="select">
+              <option value="2023">2023–2024</option>
+              <option value="2024">2024–2025</option>
+              <option value="2025">2025–2026</option>
+              <option value="2026" selected>2026–2027</option>
+              <option value="2027">2027–2028</option>
+            </select>
+          </div>
+
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-top:12px; border-top:1px solid var(--border);">
+          <button id="welSkipBtn" class="btn btn-outline btn-sm" onclick="skipWelcomeScreen()"></button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="welSaveTourBtn" class="btn btn-outline btn-sm" style="border-color:var(--fontys-purple); color:var(--fontys-purple);" onclick="completeWelcomeScreen(true)"></button>
+            <button id="welSaveBtn" class="btn btn-primary btn-sm" onclick="completeWelcomeScreen(false)"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- SPOTLIGHT BLUR PANELS + HIGHLIGHT RING -->
+  <div id="tourMaskTop" class="tour-mask"></div>
+  <div id="tourMaskBottom" class="tour-mask"></div>
+  <div id="tourMaskLeft" class="tour-mask"></div>
+  <div id="tourMaskRight" class="tour-mask"></div>
+  <div id="tourSpotlight" class="tour-spotlight"></div>
+  <div id="tourPointer" class="tour-pointer"></div>
+  <!-- INTERACTIVE TUTORIAL TOUR OVERLAY -->
+  <div id="tourOverlay" class="tour-overlay">
+    <div class="tour-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="tourStepBadge" class="badge pill-PP"></span>
+          <div id="tourDots" class="tour-dots"></div>
+        </div>
+        <button class="icon-btn" onclick="closeTutorial()" style="color:var(--text); border-color:var(--border);">&times;</button>
+      </div>
+      <h3 id="tourTitle" style="margin:0 0 6px; font-size:17px; color:var(--fontys-purple);"></h3>
+      <p id="tourBody" style="margin:0; font-size:13.5px; line-height:1.5; color:var(--text);"></p>
+      <div id="tourJargon" class="tour-jargon"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:16px; padding-top:12px; border-top:1px solid var(--border);">
+        <button id="tourPrevBtn" class="btn btn-outline btn-sm" onclick="stepTutorial(-1)"></button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="tourSkipStepBtn" class="btn btn-outline btn-sm" style="display:none;" onclick="stepTutorial(1)"></button>
+          <button class="btn btn-outline btn-sm" onclick="closeTutorial()" data-i18n="tourSkip">Sluiten</button>
+          <button id="tourNextBtn" class="btn btn-primary btn-sm" onclick="stepTutorial(1)"></button>
+        </div>
+      </div>
     </div>
   </div>
   <!-- TOAST NOTIFICATION -->
@@ -3555,7 +4047,15 @@ const I18N = {
     btnExportPdf:"&#128196; Export Studentcoach PDF", btnCopyText:"Kopieer tekst", copied:"Gekopieerd!",
     stagePrompt:"Waar zit je nu?", quickPlanLbl:"Snel plannen:",
     presetUpcomingResits:"Plan Komend + Herkansingen", presetFailed:"Alleen Herkansingen (Niet behaald)", presetUpcoming:"Alleen Komend Regulier", presetClear:"Plan Wissen",
-    navSemPlanner:"Semesterplanner",
+    navGroupProgram:"Opleiding & Vakken", navGroupPlanner:"Studieplanner", navGroupPractical:"Toetsen & Praktisch",
+    btnTutorial:"Rondleiding", btnTutorialShort:"Start rondleiding →", btnMoreFilters:"Meer filters", tourSkip:"Sluiten",
+    roleNewTag:"Nieuw bij de opleiding?", roleNewTitle:"Verken de opleiding & vakken",
+    roleNewDesc:"Bekijk hoe de 4 jaar zijn opgebouwd (60 EC per jaar, 6 leerlijnen), klik op elk vak voor leerdoelen en bekijk de officiële OER-vakcodes.",
+    rolePlanTag:"Al student bij Fontys?", rolePlanTitle:"Importeer Progress & plan je studie",
+    rolePlanDesc:"Laad je behaalde vakken uit Progress, bouw je periode- en semesterplan en controleer direct of je aan de doorstroomeisen voldoet.",
+    profileHubTitle:"Mijn Profiel & Instellingen",
+    profileHubSub:"Vul dit één keer in — werkt automatisch door in je Studieplan, Semesterplanner & PDF-export.",
+    lblProfName:"Naam student", lblProfId:"Studentnummer / PCN", lblProfCohort:"Instroomcohort", lblProfStage:"Huidig semester", lblProfStartYr:"Startjaar studie", lblProfS5Rule:"Stage-doorstroomeis",    navSemPlanner:"Semesterplanner",
     semPlanTitle:"Interactieve Semesterplanner (J1–J4+)",
     semPlanSub:"Sleep semesters naar het gewenste Najaar- of Voorjaar-slot om je meerjarenplanning te maken. Semesters met vast aanbod (zoals S3, S4 en S7) worden automatisch beveiligd.",
     semStartYearLbl:"Startjaar:", semPresetSep:"Standaard September-route", semPresetFeb:"Standaard Februari-route", semAddYear:"+ Extra jaar", semAddExtra:"+ Uitloop / herkansing", semClear:"Leegmaken",
@@ -3640,7 +4140,15 @@ const I18N = {
     btnExportPdf:"&#128196; Export Study Coach PDF", btnCopyText:"Copy text", copied:"Copied!",
     stagePrompt:"Where are you now?", quickPlanLbl:"Quick Plan:",
     presetUpcomingResits:"Plan Upcoming + Resits", presetFailed:"Resits Only (Not Passed)", presetUpcoming:"Upcoming Regular Only", presetClear:"Clear Plan",
-    navSemPlanner:"Semester Planner",
+    navGroupProgram:"Programme & Courses", navGroupPlanner:"Study Planner", navGroupPractical:"Exams & Practical",
+    btnTutorial:"Tutorial", btnTutorialShort:"Start tutorial →", btnMoreFilters:"More filters", tourSkip:"Close",
+    roleNewTag:"New to the programme?", roleNewTitle:"Explore programme & courses",
+    roleNewDesc:"See how the 4 years are structured (60 EC/year, 6 learning tracks), click any course for learning goals and official TER course codes.",
+    rolePlanTag:"Current Fontys student?", rolePlanTitle:"Import Progress & plan your studies",
+    rolePlanDesc:"Import your passed courses from Progress, build your period and semester plan, and check advancement requirements instantly.",
+    profileHubTitle:"My Profile & Settings",
+    profileHubSub:"Fill in once — automatically synced across your Study Plan, Semester Planner & PDF exports.",
+    lblProfName:"Student name", lblProfId:"Student number / PCN", lblProfCohort:"Enrolment cohort", lblProfStage:"Current semester", lblProfStartYr:"Study start year", lblProfS5Rule:"S5 Internship rule",    navSemPlanner:"Semester Planner",
     semPlanTitle:"Interactive Semester Planner (Y1–Y4+)",
     semPlanSub:"Drag semesters into your preferred Fall or Spring slots to map out your multi-year study route. Fixed Fall/Spring offerings (S3, S4, and S7) are automatically enforced.",
     semStartYearLbl:"Start year:", semPresetSep:"Standard September Track", semPresetFeb:"Standard February Track", semAddYear:"+ Add Year", semAddExtra:"+ Extra / Resit Sem", semClear:"Clear",
@@ -3777,6 +4285,18 @@ function populateLocalizedSelects() {
   keepVal("simCohortRule", isNL
     ? `<option value="2025_PLUS">Cohort sept 2025 en verder (= 60 EC P-fase &amp; ≥ 40 EC Jaar 2)</option><option value="PRE_2025">Cohort vóór sept 2025 — OER-wijziging (≥ 80 EC J1+J2, waarvan ≥ 25 EC S3 OF S4)</option>`
     : `<option value="2025_PLUS">Cohort 2025 &amp; later (= 60 EC P-phase &amp; ≥ 40 EC S3–S4)</option><option value="PRE_2025">Cohort before 2025 — TER Amended (≥ 80 EC Y1+Y2, of which ≥ 25 EC S3 OR S4)</option>`);
+  const cohortOpts = isNL
+    ? `<option value="sep">September-instroom</option><option value="feb">Februari-instroom</option>`
+    : `<option value="sep">September enrolment</option><option value="feb">February enrolment</option>`;
+  const semOpts = isNL
+    ? `<option value="S1">S1 (Jaar 1 · P-fase)</option><option value="S2">S2 (Jaar 1 · P-fase)</option><option value="S3">S3 (Jaar 2 · Hoofdfase)</option><option value="S4">S4 (Jaar 2 · Hoofdfase)</option>`
+    : `<option value="S1">S1 (Year 1 · P-phase)</option><option value="S2">S2 (Year 1 · P-phase)</option><option value="S3">S3 (Year 2 · Main Phase)</option><option value="S4">S4 (Year 2 · Main Phase)</option>`;
+  keepVal("profCohortSelect", cohortOpts);
+  keepVal("welCohort", cohortOpts);
+  keepVal("profSemSelect", semOpts);
+  keepVal("welSem", semOpts);  keepVal("semCohortRule", isNL
+    ? `<option value="2025_PLUS">Stage-eis: Cohort 2025+ (60 P &amp; ≥40 J2)</option><option value="PRE_2025">Stage-eis: Cohort vóór 2025 (≥80 EC, ≥25 S3/S4)</option>`
+    : `<option value="2025_PLUS">S5 Rule: Cohort 2025+ (60 P &amp; ≥40 Y2)</option><option value="PRE_2025">S5 Rule: Pre-2025 (≥80 EC, ≥25 S3/S4)</option>`);
 }
 
 function toggleTheme() {
@@ -3908,10 +4428,55 @@ function setProgram(prog, isInit) {
   updateAllProgressUI();
 }
 
+let currentActiveView = "overview";
+const VIEW_GROUPS = {
+  overview:    { group:"overview",  subs:[] },
+  curriculum:  { group:"program",   subs:["curriculum","courses"] },
+  courses:     { group:"program",   subs:["curriculum","courses"] },
+  studyplan:   { group:"planner",   subs:["studyplan","semplanner","advancement"] },
+  semplanner:  { group:"planner",   subs:["studyplan","semplanner","advancement"] },
+  advancement: { group:"planner",   subs:["studyplan","semplanner","advancement"] },
+  exams:       { group:"practical", subs:["exams","calendar"] },
+  calendar:    { group:"practical", subs:["exams","calendar"] }
+};
+
+function renderSubnavFor(v) {
+  const bar = document.getElementById("subnavBar"), pills = document.getElementById("subnavPills"), hint = document.getElementById("subnavHint");
+  if (!bar || !pills) return;
+  const cfg = VIEW_GROUPS[v] || VIEW_GROUPS.overview;
+  if (!cfg.subs.length) { bar.classList.remove("show"); return; }
+  const isNL = currentProg === "nl";
+  const labels = isNL ? {
+    curriculum:"Curriculummatrix (visueel)", courses:"Vakken & Leerdoelen",
+    studyplan:"Periodeplan (Q1–Q9)", semplanner:"Semesterplanner (J1–J4)", advancement:"Doorstroomcheck",
+    exams:"Toetsrooster & Regels", calendar:"Jaarkalender & Coördinatoren"
+  } : {
+    curriculum:"Curriculum Matrix (visual)", courses:"Courses & Learning Goals",
+    studyplan:"Period Plan (Q1–Q9)", semplanner:"Semester Planner (Y1–Y4)", advancement:"Advancement Check",
+    exams:"Exam Schedule & Rules", calendar:"Calendar & Coordinators"
+  };
+  const hints = isNL ? {
+    program:"Kies tussen het visuele overzicht of zoeken op vakcode/leerdoel",
+    planner:"Plan toetsen per periode, schuif semesters of check je doorstroom",
+    practical:"Toetsroosters, inschrijven in ProgressPortaal, vakanties & contact"
+  } : {
+    program:"Switch between the visual matrix or searching by course code/goal",
+    planner:"Plan exams per period, arrange semesters, or check advancement",
+    practical:"Exam schedules, ProgressPortaal registration, holidays & contacts"
+  };
+  pills.innerHTML = cfg.subs.map(sv => `<button class="subnav-pill ${sv===v?'active':''}" data-subview="${sv}" onclick="switchView('${sv}')">${labels[sv]||sv}</button>`).join("");
+  if (hint) hint.textContent = hints[cfg.group] || "";
+  bar.classList.add("show");
+}
+
 function switchView(v) {
+  currentActiveView = v;
   document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
-  document.getElementById("view-" + v).classList.add("active");
-  document.querySelectorAll(".nav-tab").forEach(t => t.classList.toggle("active", t.dataset.view === v));
+  const target = document.getElementById("view-" + v);
+  if (target) target.classList.add("active");
+  const grp = (VIEW_GROUPS[v] || VIEW_GROUPS.overview).group;
+  document.querySelectorAll(".nav-tab").forEach(t => t.classList.toggle("active", t.dataset.group === grp));
+  renderSubnavFor(v);
   if (v === "advancement") renderAdvancementCheck();
   if (v === "studyplan") renderStudyPlan();
   if (v === "semplanner") renderSemesterPlanner();
@@ -3920,8 +4485,8 @@ function switchView(v) {
 
 function setCohort(c, skipSave) {
   state.cohort = c;
-  document.getElementById("cohortSep").classList.toggle("active", c === "sep");
-  document.getElementById("cohortFeb").classList.toggle("active", c === "feb");
+  document.getElementById("cohortSep")?.classList.toggle("active", c === "sep");
+  document.getElementById("cohortFeb")?.classList.toggle("active", c === "feb");
   document.getElementById("heroCohortLabel").textContent = c === "sep" ? "Sep '26" : "Feb '27";
   const hint = document.getElementById("examCohortHint");
   if (hint) {
@@ -4082,7 +4647,7 @@ function renderMatrix() {
         const p = !!state.passedCourses["S7"];
         html += `<div class="course-tile domain-PP ${p?'passed':''}" onclick="openCourseModal('S7')"><div class="tile-top"><span>${isNL?'W7 RICHTINGEN':'S7 TRACKS'}</span><span>30 EC</span></div><div class="tile-name">${isNL?'Differentiatie-overzicht (ET/IE/PE)':'Specialisation Overview'}</div>${state.trackMode?`<input type="checkbox" class="tile-check" ${p?'checked':''} onclick="toggleCoursePassed('S7',event)" />`:''}</div>`;
       } else if (!list.length) html += `<div class="matrix-empty">—</div>`;
-      else list.forEach(c => { const p = !!state.passedCourses[c.id]; html += `<div class="course-tile domain-${d} ${p?'passed':''}" onclick="openCourseModal('${c.id}')"><div class="tile-top"><span>${c.code}</span><span>${c.ec} EC</span></div><div class="tile-name">${c.name}</div>${state.trackMode?`<input type="checkbox" class="tile-check" ${p?'checked':''} onclick="toggleCoursePassed('${c.id}',event)" />`:''}</div>`; });
+      else list.forEach(c => { const p = !!state.passedCourses[c.id]; html += `<div class="course-tile domain-${d} ${p?'passed':''}" data-cid="${c.id}" onclick="openCourseModal('${c.id}')"><div class="tile-top"><span>${c.code}</span><span>${c.ec} EC</span></div><div class="tile-name">${c.name}</div>${state.trackMode?`<input type="checkbox" class="tile-check" ${p?'checked':''} onclick="toggleCoursePassed('${c.id}',event)" />`:''}</div>`; });
       html += `</td>`;
     });
     html += `</tr>`;
@@ -4144,7 +4709,7 @@ function openCourseModal(id) {
   const qCols = c.year === 1 ? ["Q1","Q2","Q3","Q4"] : ["Q5","Q6","Q7","Q8","Q9"], showQ = c.year <= 2;
   const calcHtml = c.calc ? `<div style="padding:12px 14px; border-radius:10px; background:var(--surface-alt); border:1px solid var(--border); margin-top:14px;"><div style="font-weight:800; font-size:13px; margin-bottom:8px;">${isNL?'Cijfer- &amp; Compensatiecalculator':'Grade &amp; Compensation Calculator'} (${c.finalGrade})</div><div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; font-size:13px;">${c.calc.inputs.map((inp,i)=>`<label style="display:inline-flex; align-items:center; gap:6px; font-weight:700;">${inp.id}: <input type="number" min="1" max="10" step="0.1" id="calcIn${i}" oninput="runCalc('${c.id}')" placeholder="min ${inp.min}" class="input" style="width:82px; padding:5px 8px;" /></label>`).join("")}<span id="calcOut" style="font-weight:800;"></span></div></div>` : "";
   document.getElementById("modalBody").innerHTML = `<p style="margin-top:0; font-size:14px; line-height:1.55;">${c.description}</p>
-    <div style="margin-bottom:14px;"><button class="btn ${p?'btn-outline':'btn-primary'} btn-sm" onclick="toggleCoursePassed('${c.id}'); openCourseModal('${c.id}');">${p?(isNL?'&#10003; Gemarkeerd als behaald (klik om uit te vinken)':'&#10003; Marked Passed (Click to unmark)'):(isNL?'+ Markeer vak als behaald ('+c.ec+' EC)':'+ Mark Course Passed ('+c.ec+' EC)')}</button></div>
+    ${p?`<div style="margin-bottom:14px;"><span class="badge pill-ok" style="font-size:12px;">&#10003; ${isNL?'Vak behaald':'Course passed'} (${c.ec} EC)</span></div>`:''}
     <div class="table-wrap"><table class="data-table"><thead><tr><th>${isNL?'Toetscode':'Test Code'}</th><th>${isNL?'Onderdeel':'Component'}</th><th>${isNL?'Vorm':'Form'}</th><th>${isNL?'Min. eis':'Min. Req.'}</th><th>${isNL?'Intek.':'Reg'}</th>${showQ?qCols.map(q=>`<th style="text-align:center;">${q==='Q9'?`Q9<div style="font-size:9.5px; text-transform:none; color:var(--fontys-magenta);">${isNL?'Laatste wk aug':'Last wk Aug'}</div>`:q}</th>`).join(""):""}</tr></thead>
     <tbody>${c.subtests.map(st=>`<tr><td><strong>${st.code}</strong></td><td>${st.name}</td><td>${st.form}</td><td>${st.minReq}</td><td>${isRegYes(st.reg)?`<span class="badge pill-warn">${isNL?'Ja':'Yes'}</span>`:st.reg}</td>${showQ?qCols.map(q=>`<td style="text-align:center;">${fmtQ(st.schedule[q])}</td>`).join(""):""}</tr>`).join("")}</tbody></table></div>
     ${calcHtml}<h4 style="margin:16px 0 8px;">${isNL?'Leeruitkomsten':'Learning Objectives'}</h4><ul style="margin:0; padding-left:20px; font-size:13.5px; line-height:1.55;">${c.learningGoals.map(g=>`<li style="margin-bottom:4px;">${g}</li>`).join("")}</ul>
@@ -4485,7 +5050,7 @@ function renderOpportunityPicker() {
     const comp = evaluateCourseCompensation(course), cp = !!state.passedCourses[course.id] || comp.coursePassed, isCP = !!getCompensablePair(course);
     return `<div style="background:var(--surface-alt); padding:10px 14px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"><span class="badge pill-${course.domain}" style="cursor:pointer;" onclick="openCourseModal('${course.id}')">${course.domain}</span><strong style="font-size:13.5px; cursor:pointer;" onclick="openCourseModal('${course.id}')">${course.shortCode} — ${course.name}</strong><span class="badge pill-neutral">${course.semester} &middot; ${course.ec} EC</span>${isCP?`<span class="badge pill-PP">${isNL?'Componseerbaar':'Compensable'}</span>`:''}<span id="comp-badge-${course.id}">${comp.badgeHtml}</span></div>
-      <div style="display:flex; align-items:center; gap:10px;"><span style="font-size:11.5px; color:var(--text-muted);"><code>${course.finalGrade}</code></span><button class="course-pass-btn ${cp?'is-passed':''}" onclick="toggleCoursePassed('${course.id}')">${cp?(isNL?'&#10003; Vak behaald':'&#10003; Course Passed'):(isNL?'+ Hele vak behaald':'+ Pass Whole Course')}</button></div>
+      <div style="display:flex; align-items:center; gap:10px;"><span style="font-size:11.5px; color:var(--text-muted);"><code>${course.finalGrade}</code></span></div>
     </div>${subtests.map(st => {
       const status = getSubStatus(course.id, st.code), gv = state.subtestGrades[st.code]||"", chosen = state.studyPlan[st.code]||null, ent = Object.entries(st.schedule||{}).filter(([_,t])=>matchesExamTypeFilter(t,typeFilter));
       const showGrade = isCP && /4,5/.test(st.minReq||"") && (status==="failed"||status==="passed");
@@ -4548,13 +5113,28 @@ function buildCoachReportSheetHtml() {
     <div style="margin-top:9px; font-size:9.5px; color:#64748b; display:flex; justify-content:space-between;"><span>${isNL?'Interactieve Studiegids W 2026–2027':'Interactive Study Guide ME 2026–2027'}</span><span>${isNL?'Officiële OER (oer.fontys.nl) is leidend':'Official TER (oer.fontys.nl) takes precedence'}</span></div>
   </div>`;
 }
-function openCoachReport() { document.getElementById("coachReportBody").innerHTML = buildCoachReportSheetHtml(); document.getElementById("coachReportBackdrop").classList.add("open"); }
+let activeCoachReportMode = "studyplan";
+function openCoachReport() {
+  activeCoachReportMode = "studyplan";
+  document.getElementById("coachReportBody").innerHTML = buildCoachReportSheetHtml();
+  document.getElementById("coachReportBackdrop").classList.add("open");
+}
+function openSemesterCoachReport() {
+  activeCoachReportMode = "semplanner";
+  document.getElementById("coachReportBody").innerHTML = buildSemesterCoachReportSheetHtml();
+  document.getElementById("coachReportBackdrop").classList.add("open");
+}
 function closeCoachReport() { document.getElementById("coachReportBackdrop").classList.remove("open"); }
 function triggerCoachPrint() { document.body.classList.add("print-coach-report"); window.print(); setTimeout(()=>document.body.classList.remove("print-coach-report"), 500); }
 function downloadCoachReportHtml() {
-  const isNL = currentProg === "nl", sheet = buildCoachReportSheetHtml(), safe = (state.planMeta.name||"Student").replace(/[^a-zA-Z0-9_-]+/g,"_");
-  const doc = `<!DOCTYPE html><html lang="${T.lang}"><head><meta charset="UTF-8"><title>${isNL?'Studieplan':'Study Plan'} ${safe} 2026-2027</title><style>body{font-family:"Segoe UI",Arial,sans-serif;background:#f1f5f9;margin:0;padding:24px;color:#1a1f2e;}.coach-sheet{max-width:860px;margin:0 auto;background:#fff;padding:24px 28px;border-radius:10px;}table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px;}th{background:#f3eff4;color:#4c234d;text-align:left;padding:6px 8px;border-bottom:2px solid #663366;font-size:11px;text-transform:uppercase;}td{padding:6px 8px;border-bottom:1px solid #e5e7eb;}.bar{max-width:860px;margin:0 auto 12px;display:flex;justify-content:flex-end;}button{background:#e5007d;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer;}@media print{@page{size:A4;margin:12mm;}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}body{background:#fff;padding:0;}.bar{display:none;}.coach-sheet{padding:0;max-width:100%;}}</style></head><body><div class="bar"><button onclick="window.print()">${isNL?'Print / Opslaan als PDF':'Print / Save as PDF'}</button></div>${sheet}</body></html>`;
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([doc], { type:"text/html;charset=utf-8" })); a.download = `Fontys_${currentProg==='nl'?'W_Studieplan':'ME_StudyPlan'}_${safe}_2026-2027.html`; a.click();
+  const isNL = currentProg === "nl", isSem = activeCoachReportMode === "semplanner";
+  const sheet = isSem ? buildSemesterCoachReportSheetHtml() : buildCoachReportSheetHtml();
+  const safe = (state.planMeta.name||"Student").replace(/[^a-zA-Z0-9_-]+/g,"_");
+  const titleStr = isSem ? (isNL ? "Semesterplan" : "Semester Plan") : (isNL ? "Studieplan" : "Study Plan");
+  const doc = `<!DOCTYPE html><html lang="${T.lang}"><head><meta charset="UTF-8"><title>${titleStr} ${safe} 2026-2027</title><style>body{font-family:"Segoe UI",Arial,sans-serif;background:#f1f5f9;margin:0;padding:24px;color:#1a1f2e;}.coach-sheet{max-width:860px;margin:0 auto;background:#fff;padding:24px 28px;border-radius:10px;}table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px;}th{background:#f3eff4;color:#4c234d;text-align:left;padding:6px 8px;border-bottom:2px solid #663366;font-size:11px;text-transform:uppercase;}td{padding:6px 8px;border-bottom:1px solid #e5e7eb;}.bar{max-width:860px;margin:0 auto 12px;display:flex;justify-content:flex-end;}button{background:#e5007d;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer;}@media print{@page{size:A4;margin:12mm;}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}body{background:#fff;padding:0;}.bar{display:none;}.coach-sheet{padding:0;max-width:100%;}}</style></head><body><div class="bar"><button onclick="window.print()">${isNL?'Print / Opslaan als PDF':'Print / Save as PDF'}</button></div>${sheet}</body></html>`;
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([doc], { type:"text/html;charset=utf-8" }));
+  a.download = `Fontys_${currentProg==='nl'?(isSem?'W_Semesterplan':'W_Studieplan'):(isSem?'ME_SemesterPlan':'ME_StudyPlan')}_${safe}_2026-2027.html`;
+  a.click();
 }
 function copyStudyPlan(btn) {
   const isNL = currentProg === "nl", proj = computePlanProjections();
@@ -5462,9 +6042,16 @@ function applySemPlanPreset(type) {
     ? (type === "sep" ? "Standaard September-route ingeladen" : "Standaard Februari-route ingeladen (S4 vóór S3, S7 vóór S6)")
     : (type === "sep" ? "Loaded Standard September Track" : "Loaded Standard February Track (S4 before S3, S7 before S6)"), "info");
 }
+function syncCohortRuleFromStartYear(yr) {
+  const rule = (parseInt(yr, 10) || 2026) < 2025 ? "PRE_2025" : "2025_PLUS";
+  const sim = document.getElementById("simCohortRule");
+  if (sim && sim.value !== rule) sim.value = rule;
+  renderAdvancementCheck();
+}
 function setSemPlanStartYear(val) {
   const sp = ensureSemesterPlan();
   sp.startYear = parseInt(val, 10) || 2026;
+  syncCohortRuleFromStartYear(sp.startYear);
   saveState();
   renderSemesterPlanner();
 }
@@ -5737,6 +6324,7 @@ function renderSemesterPlanner() {
         ${offerPill(def)}
       </div>
       ${progHtml}
+      ${def.ec ? renderSemProgressionBadgeHtml(semId) : ""}
       ${controls}
     </div>`;
   };
@@ -5948,7 +6536,7 @@ function renderSemesterDetailModal() {
                 <span style="font-size:11px; color:var(--text-muted);">${st.form} · ${isNL?'Eis':'Min'}: ${st.minReq}</span>
               </div>
             </div>
-            <button class="btn btn-outline btn-sm" style="border-color:#16a34a; color:#15803d; font-size:11px; padding:4px 9px; white-space:nowrap;" onclick="setSubtestStatus('${course.id}','${st.code}','passed')">&#10003; ${isNL?'Markeer behaald':'Mark passed'}</button>
+            <button class="sem-sub-pass-btn" onclick="setSubtestStatus('${course.id}','${st.code}','passed')" title="${isNL?'Klik als je deze deeltoets behaald hebt':'Click if you passed this subtest'}"><span class="sq-box"></span>${isNL?'Markeer behaald':'Mark passed'}</button>
           </div>`;
         }).join("");
         const partNote = passedSubs.length
@@ -5964,7 +6552,7 @@ function renderSemesterDetailModal() {
                 ${allPlanned ? `<span class="badge pill-PP" style="font-size:10px;">${isNL?'Volledig ingepland':'Fully planned'}</span>` : ''}
               </div>
             </div>
-            <button class="btn btn-outline btn-sm" style="border-color:#16a34a; color:#15803d; font-size:11px; padding:4px 9px;" onclick="toggleCoursePassed('${course.id}')">&#10003; ${isNL?'Heel vak behaald':'Pass course'}</button>
+            
           </div>
           ${partNote}
           ${subHtml}
@@ -5985,12 +6573,666 @@ function renderSemesterDetailModal() {
     </details>`;
   }
 
-  bodyEl.innerHTML = barHtml + remHtml + passedHtml;
+  const eligBanner = renderSemProgressionBannerHtml(activeSemDetailId);
+  bodyEl.innerHTML = barHtml + eligBanner + remHtml + passedHtml;
 }
+
+// ===== SEMESTER PROGRESSION CHECKS (DOORSTROOM) & SEMESTER PLANNER PDF REPORT =====
+function onSemCohortRuleChange(val) {
+  const sim = document.getElementById("simCohortRule");
+  if (sim) sim.value = val;
+  renderAdvancementCheck();
+  renderSemesterPlanner();
+  if (activeSemDetailId) renderSemesterDetailModal();
+}
+
+function getSemesterProgressionStatus(semId) {
+  const isNL = currentProg === "nl";
+  if (semId === "S1" || semId === "S2") return null;
+  const proj = computePlanProjections();
+  const e = proj.earned;
+  const p = e.pEc, s3 = e.s3Ec, s4 = e.s4Ec, m = e.mEc, comb = p + m;
+  const pProj = proj.projP, s3Proj = proj.projS3, s4Proj = proj.projS4, mProj = proj.projM, combProj = pProj + mProj;
+  const isPre = (document.getElementById("semCohortRule")?.value || document.getElementById("simCohortRule")?.value || "2025_PLUS") === "PRE_2025";
+  const sp = ensureSemesterPlan();
+  const s5Passed = !!state.passedCourses["STAGE"] || sp.statuses["S5"] === "done" || !!document.getElementById("simS5Pass")?.checked;
+  const s5Repair = !!document.getElementById("simS5Repair")?.checked;
+  const s7Passed = !!state.passedCourses["S7"] || sp.statuses["S7"] === "done" || !!document.getElementById("simS7Pass")?.checked;
+  const s6Req = isNL ? 60 : 45;
+
+  let metNow = false, metProj = false, ruleText = "", nowText = "";
+  if (semId === "S3" || semId === "S4") {
+    metNow = p >= 45;
+    metProj = pProj >= 45;
+    ruleText = isNL ? "≥ 45 EC uit Propedeuse (S1+S2)" : "≥ 45 EC from Propedeutic (S1+S2)";
+    nowText = isNL ? `Nu: ${p} / 60 EC P-fase` + (proj.plannedP > 0 ? ` (met studieplan: ${pProj} EC)` : "") : `Now: ${p} / 60 EC P-phase` + (proj.plannedP > 0 ? ` (with plan: ${pProj} EC)` : "");
+  } else if (semId === "S5") {
+    if (isPre) {
+      metNow = comb >= 80 && (s3 >= 25 || s4 >= 25);
+      metProj = combProj >= 80 && (s3Proj >= 25 || s4Proj >= 25);
+      ruleText = isNL ? "Cohort vóór 2025: ≥ 80 EC J1+J2 én ≥ 25 EC uit S3 OF S4" : "Pre-2025: ≥ 80 EC Y1+Y2 & ≥ 25 EC from S3 OR S4";
+      nowText = isNL ? `Nu: ${comb} EC (S3: ${s3}, S4: ${s4})` + (proj.plannedTotal > 0 ? ` → plan: ${combProj} EC (S3: ${s3Proj}, S4: ${s4Proj})` : "") : `Now: ${comb} EC (S3: ${s3}, S4: ${s4})` + (proj.plannedTotal > 0 ? ` → plan: ${combProj} EC (S3: ${s3Proj}, S4: ${s4Proj})` : "");
+    } else {
+      metNow = (p === 60 && m >= 40);
+      metProj = (pProj === 60 && mProj >= 40);
+      ruleText = isNL ? "Cohort 2025+: 60 EC P-fase én ≥ 40 EC Jaar 2" : "Cohort 2025+: 60 EC P-phase & ≥ 40 EC Year 2";
+      nowText = isNL ? `Nu: ${p}/60 P · ${m}/60 J2` + (proj.plannedTotal > 0 ? ` → plan: ${pProj}/60 P · ${mProj}/60 J2` : "") : `Now: ${p}/60 P · ${m}/60 Y2` + (proj.plannedTotal > 0 ? ` → plan: ${pProj}/60 P · ${mProj}/60 Y2` : "");
+    }
+  } else if (semId === "S6") {
+    metNow = p >= s6Req;
+    metProj = pProj >= s6Req;
+    ruleText = isNL ? "= 60 EC uit Propedeuse (OER W6)" : "≥ 45 EC from Propedeutic (TER ME)";
+    nowText = isNL ? `Nu: ${p} / 60 EC P-fase` + (proj.plannedP > 0 ? ` (met studieplan: ${pProj} EC)` : "") : `Now: ${p} / 60 EC P-phase` + (proj.plannedP > 0 ? ` (with plan: ${pProj} EC)` : "");
+  } else if (semId === "S7") {
+    const s5Ok = s5Passed || s5Repair;
+    metNow = comb >= 111 && s5Ok;
+    metProj = combProj >= 111 && s5Ok;
+    ruleText = isNL ? "≥ 111 EC uit J1+J2 én Stage (S5) behaald/reparatie" : "≥ 111 EC from Y1+Y2 & S5 Internship passed/repair";
+    nowText = isNL ? `Nu: ${comb}/120 EC · Stage: ${s5Ok ? 'ok' : 'nog open'}` : `Now: ${comb}/120 EC · S5: ${s5Ok ? 'ok' : 'open'}`;
+  } else if (semId === "S8") {
+    metNow = comb >= 120 && s5Passed && s7Passed;
+    metProj = combProj >= 120 && s5Passed && s7Passed;
+    ruleText = isNL ? "= 120 EC J1+J2, Stage (30 EC) én S7 behaald" : "= 120 EC Y1+Y2, S5 (30 EC) & S7 completed";
+    nowText = isNL ? `Nu: ${comb}/120 EC · S5: ${s5Passed?'ok':'open'} · S7: ${s7Passed?'ok':'open'}` : `Now: ${comb}/120 EC · S5: ${s5Passed?'ok':'open'} · S7: ${s7Passed?'ok':'open'}`;
+  } else {
+    return null;
+  }
+
+  const prog = getSemesterProgress(semId);
+  const alreadyDone = prog.pct >= 100 || sp.statuses[semId] === "done";
+  if (alreadyDone || metNow) {
+    return { state:"ok", icon:"&#10003;", label: isNL ? "Voldoet aan doorstroomeisen" : "Meets advancement requirements", ruleText, nowText };
+  }
+  if (metProj) {
+    return { state:"proj", icon:"&#8599;", label: isNL ? "Voldoet met huidig studieplan" : "Eligible with Study Plan", ruleText, nowText };
+  }
+  return { state:"no", icon:"&#10007;", label: isNL ? "Nog niet aan doorstroomeisen" : "Requirements not yet met", ruleText, nowText };
+}
+
+function renderSemProgressionBadgeHtml(semId) {
+  const st = getSemesterProgressionStatus(semId);
+  if (!st) return "";
+  return `<div class="sem-elig-row elig-${st.state}" onmousedown="event.stopPropagation()" onclick="event.stopPropagation(); openSemesterDetailModal('${semId}')" style="cursor:pointer;" title="${st.ruleText} — ${st.nowText}">
+    <span>${st.icon} ${st.label}</span>
+  </div>`;
+}
+
+function renderSemProgressionBannerHtml(semId) {
+  const st = getSemesterProgressionStatus(semId);
+  if (!st) return "";
+  const isNL = currentProg === "nl";
+  return `<div class="sem-elig-row elig-${st.state}" style="padding:9px 12px; font-size:12px; margin:0 0 14px; flex-direction:column; align-items:flex-start; gap:2px;">
+    <div><strong>${st.icon} ${st.label}</strong></div>
+    <div style="font-weight:500; opacity:0.9; font-size:11.5px;">${isNL ? 'Eis' : 'Requirement'}: ${st.ruleText} &middot; ${st.nowText}</div>
+  </div>`;
+}
+
+function buildSemesterCoachReportSheetHtml() {
+  const isNL = currentProg === "nl";
+  const sp = ensureSemesterPlan();
+  const proj = computePlanProjections();
+  const sName = (state.planMeta.name || "").trim() || (isNL ? "— (Vul naam in)" : "— (Fill in name)");
+  const sId = (state.planMeta.id || "").trim() || "—";
+  const notes = (state.planMeta.notes || "").trim();
+  const dateStr = new Date().toLocaleDateString(T.locale, { day:"2-digit", month:"long", year:"numeric" });
+  const isPre = (document.getElementById("semCohortRule")?.value || document.getElementById("simCohortRule")?.value || "2025_PLUS") === "PRE_2025";
+  const cohortRuleLbl = isPre
+    ? (isNL ? "Stage-eis: Cohort vóór 2025 (≥ 80 EC J1+J2, ≥ 25 EC S3 OF S4)" : "S5 Rule: Pre-2025 (≥ 80 EC Y1+Y2, ≥ 25 EC S3 OR S4)")
+    : (isNL ? "Stage-eis: Cohort 2025+ (60 EC P-fase & ≥ 40 EC Jaar 2)" : "S5 Rule: Cohort 2025+ (60 EC P-phase & ≥ 40 EC Year 2)");
+
+  const placedMap = {};
+  Object.entries(sp.slots).forEach(([k, v]) => { if (v) placedMap[v] = k; });
+  const corePlaced = SEM_CATALOG.filter(c => !!placedMap[c.id]);
+  const s8Slot = placedMap["S8"];
+  let gradTxt = isNL ? "Nog niet gepland" : "Not scheduled";
+  if (s8Slot) {
+    const [ys, tm] = s8Slot.split("-");
+    const yr = sp.startYear + parseInt(ys, 10);
+    gradTxt = tm === "fall" ? (isNL ? `Februari ${yr + 1}` : `February ${yr + 1}`) : (isNL ? `Juli ${yr + 1}` : `July ${yr + 1}`);
+  }
+
+  const fmtCell = (semId) => {
+    if (!semId) return `<span style="color:#94a3b8;">—</span>`;
+    const def = getSemDef(semId);
+    if (!def) return semId;
+    const st = sp.statuses[semId] || "planned";
+    const stLbl = st === "done" ? (isNL ? "Afgerond" : "Done") : st === "active" ? (isNL ? "Bezig" : "Active") : (isNL ? "Gepland" : "Planned");
+    const prog = def.ec ? getSemesterProgress(semId) : null;
+    const elig = def.ec ? getSemesterProgressionStatus(semId) : null;
+    const eligHtml = elig
+      ? `<div style="margin-top:3px; font-size:10px; font-weight:700; color:${elig.state==='ok'?'#15803d':elig.state==='proj'?'#663366':'#b91c1c'};">${elig.icon} ${elig.label}</div>`
+      : "";
+    return `<div><strong>${def.code}</strong> · ${isNL ? def.nlName : def.enName} <span style="font-size:10px; padding:1px 6px; border-radius:4px; background:#f1f5f9; color:#334155;">${stLbl}</span></div>` +
+      (prog ? `<div style="font-size:10.5px; color:#475569; margin-top:2px;">${isNL?'Voortgang':'Progress'}: <strong>${prog.earnedEc}/${prog.totalEc} EC (${prog.pct}%)</strong> · ${prog.remainingCourses.length ? (isNL?`Nog ${prog.remainingCourses.length} vak(ken)`:`${prog.remainingCourses.length} course(s) left`) : (isNL?'Volledig behaald':'Completed')}</div>` : "") +
+      eligHtml;
+  };
+
+  let rowsHtml = "";
+  for (let y = 0; y < sp.numYears; y++) {
+    const yr1 = sp.startYear + y, yr2 = yr1 + 1;
+    const fId = sp.slots[`${y}-fall`] || null, sId2 = sp.slots[`${y}-spring`] || null;
+    if (!fId && !sId2 && y >= 4) continue;
+    rowsHtml += `<tr>
+      <td><strong>${isNL?'Jaar':'Year'} ${y+1}</strong><div style="font-size:10.5px; color:#64748b;">${yr1}–${yr2}</div></td>
+      <td>${fmtCell(fId)}</td>
+      <td>${fmtCell(sId2)}</td>
+    </tr>`;
+  }
+
+  // Open courses summary for S1-S4
+  const openSemRows = ["S1","S2","S3","S4"].map(sid => {
+    const pr = getSemesterProgress(sid);
+    if (!pr.remainingCourses.length) return "";
+    return `<tr>
+      <td><strong>${sid}</strong> (${pr.earnedEc}/${pr.totalEc} EC)</td>
+      <td>${pr.remainingCourses.map(r => `<strong>${r.course.code}</strong> (${r.course.ec} EC): ${r.unpassedSubs.map(u => u.code).join(", ")}`).join("<br/>")}</td>
+    </tr>`;
+  }).filter(Boolean).join("");
+
+  return `<div class="coach-sheet">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:3px solid #663366; padding-bottom:10px; gap:14px;">
+      <div>
+        <div style="font-size:10.5px; font-weight:800; color:#e5007d; text-transform:uppercase; letter-spacing:0.6px;">${isNL?'Fontys Engineering · Bachelor Werktuigbouwkunde':'Fontys Engineering · Bachelor Mechanical Engineering'}</div>
+        <h1 style="margin:2px 0 0; font-size:19px; color:#4c234d;">${isNL?'Meerjaren Semesterplan &amp; Doorstroomoverzicht':'Multi-Year Semester Plan &amp; Advancement Overview'}</h1>
+        <div style="font-size:11px; color:#64748b; margin-top:2px;">${cohortRuleLbl}</div>
+      </div>
+      <div style="text-align:right; font-size:11px; color:#475569;">
+        <div><strong>${isNL?'Datum':'Date'}:</strong> ${dateStr}</div>
+        <div><strong>${isNL?'Startjaar':'Start year'}:</strong> ${sp.startYear}–${sp.startYear+1}</div>
+        <div><strong>${isNL?'Verwacht afstuderen':'Expected graduation'}:</strong> <strong style="color:#e5007d;">${gradTxt}</strong></div>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns:1.2fr 1fr 1fr 1fr; gap:8px; margin-top:11px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:9px 11px;">
+      <div><div style="font-size:9.5px; font-weight:800; color:#64748b; text-transform:uppercase;">Student</div><div style="font-weight:800; font-size:12.5px;">${sName}</div><div style="font-size:11px; color:#475569;">ID/PCN: ${sId}</div></div>
+      <div><div style="font-size:9.5px; font-weight:800; color:#64748b; text-transform:uppercase;">${isNL?'Behaald (nu)':'Earned (now)'}</div><div style="font-weight:800; font-size:14px; color:#15803d;">${proj.earned.total} / 240 EC</div><div style="font-size:10.5px; color:#475569;">P: ${proj.earned.pEc} · S3: ${proj.earned.s3Ec} · S4: ${proj.earned.s4Ec}</div></div>
+      <div><div style="font-size:9.5px; font-weight:800; color:#64748b; text-transform:uppercase;">${isNL?'Ingeplande semesters':'Scheduled Semesters'}</div><div style="font-weight:800; font-size:14px; color:#663366;">${corePlaced.length} / 8</div><div style="font-size:10.5px; color:#475569;">${corePlaced.length*30} / 240 EC</div></div>
+      <div><div style="font-size:9.5px; font-weight:800; color:#64748b; text-transform:uppercase;">${isNL?'Verwacht (incl. plan)':'Projected (w/ plan)'}</div><div style="font-weight:800; font-size:14px; color:#e5007d;">${proj.projTotal} EC</div><div style="font-size:10.5px; color:#475569;">P: ${proj.projP} · J2: ${proj.projM} EC</div></div>
+    </div>
+
+    <div style="margin-top:13px;">
+      <h2 style="font-size:13.5px; color:#522453; margin:0 0 5px;">${isNL?'Geplande Semestervolgorde &amp; Doorstroomcheck':'Planned Semester Sequence &amp; Advancement Check'}</h2>
+      <table>
+        <thead><tr><th style="width:16%;">${isNL?'Studiejaar':'Study Year'}</th><th style="width:42%;">${isNL?'Najaar (sep–feb)':'Fall (Sep–Feb)'}</th><th style="width:42%;">${isNL?'Voorjaar (feb–jul)':'Spring (Feb–Jul)'}</th></tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </div>
+
+    ${openSemRows ? `<div style="margin-top:13px; break-inside:avoid;"><h2 style="font-size:13px; color:#522453; margin:0 0 4px;">${isNL?'Nog openstaande vakken &amp; deeltoetsen (Jaar 1 &amp; 2)':'Remaining Courses &amp; Subtests (Year 1 &amp; 2)'}</h2><table><thead><tr><th style="width:20%;">Semester</th><th style="width:80%;">${isNL?'Nog te behalen onderdelen':'Remaining components'}</th></tr></thead><tbody>${openSemRows}</tbody></table></div>` : ""}
+
+    <div style="margin-top:13px; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; break-inside:avoid;">
+      <div style="font-size:10px; font-weight:800; color:#522453; text-transform:uppercase;">${isNL?'Notities Student &amp; Afspraken Studentcoach':'Student Notes &amp; Study Coach Agreements'}</div>
+      <p style="margin:5px 0 11px; font-size:11.5px; color:#334155;">${notes || `<span style="color:#94a3b8;">${isNL?'(Geen aanvullende notities)':'(No additional notes)'}</span>`}</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr 0.7fr; gap:14px; padding-top:11px; border-top:1px dashed #cbd5e1; font-size:11px; color:#64748b;">
+        <div>${isNL?'Handtekening student':'Student Signature'}:<div style="height:20px; border-bottom:1px solid #94a3b8;"></div></div>
+        <div>${isNL?'Studentcoach':'Study Coach'}:<div style="height:20px; border-bottom:1px solid #94a3b8;"></div></div>
+        <div>${isNL?'Datum':'Date'}:<div style="height:20px; border-bottom:1px solid #94a3b8;"></div></div>
+      </div>
+    </div>
+    <div style="margin-top:9px; font-size:9.5px; color:#64748b; display:flex; justify-content:space-between;">
+      <span>${isNL?'Interactieve Studiegids W 2026–2027 · Semesterplanner':'Interactive Study Guide ME 2026–2027 · Semester Planner'}</span>
+      <span>${isNL?'Officiële OER (oer.fontys.nl) is leidend':'Official TER (oer.fontys.nl) takes precedence'}</span>
+    </div>
+  </div>`;
+}
+
+// ===== PROTOTYPE HELPERS: PROFILE SYNC, SIMPLE MODE TOGGLE & INTERACTIVE TUTORIAL =====
+function toggleAdvPanel(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const open = el.classList.toggle("open");
+  if (btn) btn.innerHTML = `&#9881; ${currentProg==='nl'?(open?'Minder filters':'Meer filters'):(open?'Fewer filters':'More filters')} ${open?'&#9652;':'&#9662;'}`;
+}
+
+function syncProfileHubSelects() {
+  const cSel = document.getElementById("profCohortSelect");
+  if (cSel) cSel.value = state.cohort || "sep";
+  const sSel = document.getElementById("profSemSelect");
+  if (sSel) sSel.value = state.currentSem || "S1";
+  const ySel = document.getElementById("profStartYearSelect");
+  const sp = ensureSemesterPlan();
+  if (ySel) ySel.value = String(sp.startYear || 2026);
+  const rSel = document.getElementById("profS5RuleSelect");
+  const simR = document.getElementById("simCohortRule");
+  if (rSel && simR) rSel.value = simR.value || "2025_PLUS";
+}
+
+// Hook profile sync into existing setters
+const _origSetCohort = setCohort;
+setCohort = function(c, skipSave) { _origSetCohort(c, skipSave); syncProfileHubSelects(); renderSubnavFor(currentActiveView); };
+const _origSetCurrentSem = setCurrentSem;
+setCurrentSem = function(sem) { _origSetCurrentSem(sem); syncProfileHubSelects(); };
+const _origSetSemPlanStartYear = setSemPlanStartYear;
+setSemPlanStartYear = function(val) { _origSetSemPlanStartYear(val); syncProfileHubSelects(); };
+const _origOnSemCohortRuleChange = onSemCohortRuleChange;
+onSemCohortRuleChange = function(val) { _origOnSemCohortRuleChange(val); syncProfileHubSelects(); };
+const _origSetProgram = setProgram;
+setProgram = function(prog, isInit) { _origSetProgram(prog, isInit); renderSubnavFor(currentActiveView); syncProfileHubSelects(); if (tourStep >= 0) renderTutorialStep(); };
+
+let tourStep = -1, tourActionDone = false;
+function getTourSteps() {
+  const isNL = currentProg === "nl";
+  return isNL ? [
+    { view:"overview", selector:".profile-hub", waitForView:null, blurPage:false,
+      title:"1. Welkom! Jouw eigen profiel",
+      body:"Op deze startpagina vul je één keer je naam, studentnummer en het jaar waarin je bent gestart in. Daarna past de hele studiegids zich automatisch aan jouw situatie aan.",
+      jargon:"<strong>Goed om te weten:</strong> Op het hbo verdien je voor elk behaald vak studiepunten. In 1 jaar haal je normaal 60 punten; de hele opleiding duurt 4 jaar." },
+    { view:"overview", selector:"button.nav-tab[data-group='program']", waitForView:"curriculum", blurPage:true,
+      title:"2. Ga naar: Opleiding & Vakken",
+      body:"Benieuwd wat je allemaal gaat leren? <strong>Klik hierboven op het oplichtende tabblad 'Opleiding & Vakken'</strong> om het overzicht te openen.",
+      jargon:"<strong>Actie:</strong> Klik op het knipperende tabblad <strong>Opleiding &amp; Vakken</strong>." },
+    { view:"curriculum", selector:".course-tile[data-cid='CAD']", waitForView:null, requireAction:"openCAD", blurPage:true,
+      title:"3. De hele opleiding op één scherm",
+      body:"Hier zie je alle 4 studiejaren overzichtelijk onder elkaar. <strong>Klik op het oplichtende vak \u0027CAD &amp; tekenen\u0027</strong> om de vakdetails en leerdoelen te bekijken!",
+      jargon:"<strong>Tip:</strong> Klik op <strong>CAD &amp; tekenen</strong> om de vakomschrijving en leerdoelen te zien (daarna kun je het venster sluiten en op Volgende klikken)." },
+    { view:"curriculum", selector:"button.subnav-pill[data-subview='courses']", waitForView:"courses", blurPage:true,
+      title:"4. Subhoofdstuk: Vakken & Leerdoelen",
+      body:"Wil je liever zoeken op een onderwerp (bijvoorbeeld wiskunde, 3D-tekenen of lassen)? <strong>Klik op de oplichtende knop 'Vakken & Leerdoelen'</strong>.",
+      jargon:"<strong>Actie:</strong> Klik op <strong>Vakken &amp; Leerdoelen</strong>." },
+    { view:"courses", selector:"#view-courses", waitForView:null, requireAction:"openCourse", blurPage:false,
+      title:"5. Zoeken & filteren door alle vakken",
+      body:"Op deze pagina kun je op elk trefwoord, leerjaar of toetsvorm zoeken. <strong>Probeer het eens: klik op een vakkaart</strong> om de volledige uitleg en leerdoelen te bekijken.",
+      jargon:"<strong>Doe-opdracht:</strong> Klik op een willekeurige vakkaart om door te gaan (of klik op Sla stap over)." },
+    { view:"courses", selector:"button.nav-tab[data-group='planner']", waitForView:"studyplan", blurPage:true,
+      title:"6. Ga naar: Studieplanner",
+      body:"Als je eenmaal studeert, helpt de Studieplanner je om rust en overzicht te houden over je toetsen. <strong>Klik hierboven op 'Studieplanner'</strong>.",
+      jargon:"<strong>Actie:</strong> Klik op het knipperende tabblad <strong>Studieplanner</strong>." },
+    { view:"studyplan", selector:"#planBoard", waitForView:null, requireAction:null, blurPage:false,
+      title:"7. Jouw toetsen per periode plannen",
+      body:"Hier plan je per periode welke toetsen en herkansingen je gaat maken. Je kunt vakblokjes gewoon verslepen naar een andere periode (ongeldige periodes kleuren rood) of onderaan handmatig een vak toevoegen.",
+      jargon:"<strong>Tip:</strong> Via 'Importeer uit Progress' op het Overzicht wordt dit bord automatisch gevuld met jouw echte resultaten." },
+    { view:"studyplan", selector:"button.subnav-pill[data-subview='semplanner']", waitForView:"semplanner", blurPage:true,
+      title:"8. Subhoofdstuk: Semesterplanner",
+      body:"Wil je verder vooruitkijken over meerdere jaren — zoals wanneer je op stage gaat of afstudeert? <strong>Klik op 'Semesterplanner'</strong>.",
+      jargon:"<strong>Actie:</strong> Klik op <strong>Semesterplanner</strong>." },
+    { view:"semplanner", selector:"#semTimeline", waitForView:null, requireAction:"semSwapS1S2", blurPage:false,
+      title:"9. Meerjarenplanning & voortgang",
+      body:"Hier zie je jouw opleiding per half jaar. <strong>Probeer het eens: wissel S1 en S2 met elkaar om!</strong> Sleep <strong>S1</strong> op <strong>S2</strong> (of klik op het pijltje <strong>→</strong> bij S1).",
+      jargon:"<strong>Doe-opdracht:</strong> Wissel <strong>S1</strong> en <strong>S2</strong> om op de tijdlijn om door te gaan (of klik op Sla stap over)." },
+    { view:"semplanner", selector:"button.subnav-pill[data-subview='advancement']", waitForView:"advancement", blurPage:true,
+      title:"10. Subhoofdstuk: Doorstroomcheck",
+      body:"Voor grote stappen (zoals op stage gaan of afstuderen) heb je genoeg studiepunten nodig. <strong>Klik op 'Doorstroomcheck'</strong> om te zien hoe dat werkt.",
+      jargon:"<strong>Actie:</strong> Klik op <strong>Doorstroomcheck</strong>." },
+    { view:"advancement", selector:"#view-advancement .grid-2", waitForView:null, requireAction:"simSlide", blurPage:false,
+      title:"11. Check of je door mag",
+      body:"Hier zie je direct wat je al hebt (groen) en wat je verwacht te halen (paars). <strong>Probeer het eens: beweeg één van de studiepunten-schuifjes</strong> om het effect te zien!",
+      jargon:"<strong>Doe-opdracht:</strong> Verschuif een schuifje links om te zien wanneer de vinkjes rechts op groen springen." },
+    { view:"advancement", selector:"button.nav-tab[data-group='practical']", waitForView:"exams", blurPage:true,
+      title:"12. Ga naar: Toetsen & Praktisch",
+      body:"Tot slot het laatste hoofdonderdeel: wanneer zijn de toetsen, hoe meld je je aan en wanneer heb je vakantie? <strong>Klik op 'Toetsen & Praktisch'</strong>.",
+      jargon:"<strong>Actie:</strong> Klik op het knipperende tabblad <strong>Toetsen &amp; Praktisch</strong>." },
+    { view:"exams", selector:"#view-exams .card:first-child", waitForView:null, blurPage:false,
+      title:"13. Toetsrooster & aanmelden voor toetsen",
+      body:"Hier vind je het volledige overzicht van alle toetsmomenten door het jaar heen en een simpel stappenplan voor het aanmelden voor schriftelijke toetsen.",
+      jargon:"<strong>Belangrijk:</strong> Voor schriftelijke kennistoetsen moet je je altijd vooraf even aanmelden via het studentensysteem." },
+    { view:"exams", selector:"button.subnav-pill[data-subview='calendar']", waitForView:"calendar", blurPage:true,
+      title:"14. Subhoofdstuk: Jaarkalender & Coördinatoren",
+      body:"Wil je weten wanneer alle vakanties zijn of aan welke docent je een vraag kunt stellen? <strong>Klik op 'Jaarkalender & Coördinatoren'</strong>.",
+      jargon:"<strong>Actie:</strong> Klik op <strong>Jaarkalender &amp; Coördinatoren</strong> voor de laatste stap." },
+    { view:"calendar", selector:"#view-calendar", waitForView:null, blurPage:false,
+      title:"15. Vakanties & contactpersonen",
+      body:"Hier vind je alle lesweken, schoolvakanties en de e-mailadressen van de docenten bij wie je met vragen over een vak terechtkunt.",
+      jargon:"<strong>Bijna klaar!</strong> Klik op <strong>Volgende →</strong> voor de laatste stap terug op het Overzicht." },
+    { view:"overview", selector:"#ovImportProgressBtn", waitForView:null, blurPage:true, isFinalProgress:true,
+      title:"16. Klaar! Importeer je resultaten uit Progress",
+      body:"Je bent weer terug op het Overzicht en kent nu de hele studiegids! <strong>Klik op de opgelichte knop hierboven</strong> om je resultaten uit Progress te importeren en direct met je studieplan te starten.",
+      jargon:"<strong>Net begonnen of liever later?</strong> Heb je nog geen resultaten in Progress, klik dan gewoon op <strong>Overslaan / Klaar! ✓</strong> (je oefenwissel van S1/S2 wordt automatisch teruggezet)." }
+  ] : [
+    { view:"overview", selector:".profile-hub", waitForView:null, blurPage:false,
+      title:"1. Welcome! Your Personal Profile",
+      body:"On this home page you enter your name, student number, and start year once. The entire study guide then adapts automatically to your situation.",
+      jargon:"<strong>Good to know:</strong> Every passed course earns study credits. A normal study year is 60 credits, and the full programme takes 4 years." },
+    { view:"overview", selector:"button.nav-tab[data-group='program']", waitForView:"curriculum", blurPage:true,
+      title:"2. Go to: Programme & Courses",
+      body:"Curious what you will learn? <strong>Click the glowing 'Programme & Courses' tab above</strong> to open the overview.",
+      jargon:"<strong>Action:</strong> Click the pulsing tab <strong>Programme &amp; Courses</strong>." },
+    { view:"curriculum", selector:".course-tile[data-cid='CAD']", waitForView:null, requireAction:"openCAD", blurPage:true,
+      title:"3. The Entire Programme on One Screen",
+      body:"Here you see all 4 study years clearly laid out by theme. <strong>Click on the highlighted \u0027CAD &amp; Drawings\u0027 course</strong> to see the course details &amp; learning goals!",
+      jargon:"<strong>Tip:</strong> Click on the <strong>CAD &amp; Drawings</strong> course to see the course details &amp; learning goals (then close the popup and click Next)." },
+    { view:"curriculum", selector:"button.subnav-pill[data-subview='courses']", waitForView:"courses", blurPage:true,
+      title:"4. Subpage: Courses & Learning Goals",
+      body:"Want to search by topic (like math, 3D modeling, or welding)? <strong>Click the glowing 'Courses & Learning Goals' button</strong>.",
+      jargon:"<strong>Action:</strong> Click <strong>Courses &amp; Learning Goals</strong>." },
+    { view:"courses", selector:"#view-courses", waitForView:null, requireAction:"openCourse", blurPage:false,
+      title:"5. Search & Filter All Courses",
+      body:"Search by any keyword, year, or assessment type. Super handy to quickly see when a topic is taught or what you need to do to pass.",
+      jargon:"<strong>Tip:</strong> Click any course card to view the full description and learning goals." },
+    { view:"courses", selector:"button.nav-tab[data-group='planner']", waitForView:"studyplan", blurPage:true,
+      title:"6. Go to: Study Planner",
+      body:"Once you are studying, the Study Planner helps you stay organized. <strong>Click the glowing 'Study Planner' tab above</strong>.",
+      jargon:"<strong>Action:</strong> Click the pulsing tab <strong>Study Planner</strong>." },
+    { view:"studyplan", selector:"#planBoard", waitForView:null, requireAction:null, blurPage:false,
+      title:"7. Plan Your Exams per Period",
+      body:"Schedule upcoming exams and resits per period. You can simply drag cards to another period — if an exam isn't offered there, that period turns red automatically!",
+      jargon:"<strong>Tip:</strong> At the bottom of each period you can also manually add a course, e.g. to retry for a higher grade." },
+    { view:"studyplan", selector:"button.subnav-pill[data-subview='semplanner']", waitForView:"semplanner", blurPage:true,
+      title:"8. Subpage: Semester Planner",
+      body:"Want to look ahead across multiple years — like when you do your internship or graduate? <strong>Click 'Semester Planner'</strong>.",
+      jargon:"<strong>Action:</strong> Click <strong>Semester Planner</strong>." },
+    { view:"semplanner", selector:"#semTimeline", waitForView:null, requireAction:"semSwapS1S2", blurPage:false,
+      title:"9. Multi-Year Planning & Progress",
+      body:"See your studies per half-year. <strong>Try it out: swap S1 and S2 with each other!</strong> Drag <strong>S1</strong> onto <strong>S2</strong> (or click the <strong>→</strong> arrow on S1).",
+      jargon:"<strong>Try it:</strong> Swap <strong>S1</strong> and <strong>S2</strong> on the timeline to continue (or click Skip step)." },
+    { view:"semplanner", selector:"button.subnav-pill[data-subview='advancement']", waitForView:"advancement", blurPage:true,
+      title:"10. Subpage: Advancement Check",
+      body:"Big milestones (like starting your internship or graduating) require enough credits. <strong>Click 'Advancement Check'</strong> to see how it works.",
+      jargon:"<strong>Action:</strong> Click <strong>Advancement Check</strong>." },
+    { view:"advancement", selector:"#view-advancement .grid-2", waitForView:null, requireAction:"simSlide", blurPage:false,
+      title:"11. Check If You Can Advance",
+      body:"See at a glance what you have already earned (green) and what you expect to earn with your study plan (purple). That way you know early if you're on track for your internship or next year.",
+      jargon:"<strong>Tip:</strong> You can also move the sliders to test what happens if you pass extra courses." },
+    { view:"advancement", selector:"button.nav-tab[data-group='practical']", waitForView:"exams", blurPage:true,
+      title:"12. Go to: Exams & Practical",
+      body:"Finally, the last main section: exam dates, signing up for exams, and holidays. <strong>Click 'Exams & Practical'</strong>.",
+      jargon:"<strong>Action:</strong> Click the pulsing tab <strong>Exams &amp; Practical</strong>." },
+    { view:"exams", selector:"#view-exams .card:first-child", waitForView:null, blurPage:false,
+      title:"13. Exam Schedule & Sign-Up",
+      body:"Find the complete exam timetable for the year and a simple step-by-step guide for signing up for written exams.",
+      jargon:"<strong>Important:</strong> Written exams always require signing up in advance via the student portal." },
+    { view:"exams", selector:"button.subnav-pill[data-subview='calendar']", waitForView:"calendar", blurPage:true,
+      title:"14. Subpage: Calendar & Coordinators",
+      body:"Want to check holiday dates or which teacher coordinates each course? <strong>Click 'Calendar & Coordinators'</strong>.",
+      jargon:"<strong>Action:</strong> Click <strong>Calendar &amp; Coordinators</strong> for the final step." },
+    { view:"calendar", selector:"#view-calendar", waitForView:null, blurPage:false,
+      title:"15. Holidays & course contacts",
+      body:"Here you'll find all teaching weeks, school holidays, and email addresses for the teachers coordinating each course.",
+      jargon:"<strong>Almost done!</strong> Click <strong>Next →</strong> for the final step back on the Overview page." },
+    { view:"overview", selector:"#ovImportProgressBtn", waitForView:null, blurPage:true, isFinalProgress:true,
+      title:"16. Done! Import your results from Progress",
+      body:"You are back on the Overview page and now know the entire study guide! <strong>Click the highlighted button above</strong> to import your results from Progress and start planning your studies.",
+      jargon:"<strong>Just started or prefer later?</strong> If you don't have results yet, simply click <strong>Skip / Done! ✓</strong> (your S1/S2 practice swap is reset automatically)." }
+  ];
+}
+
+// Auto-advance tutorial when the user clicks the highlighted tab/subtab!
+const _origSwitchViewForTour = switchView;
+switchView = function(v) {
+  _origSwitchViewForTour(v);
+  if (tourStep >= 0) {
+    const steps = getTourSteps(), cur = steps[tourStep];
+    if (cur && cur.waitForView && v === cur.waitForView) {
+      tourStep += 1;
+      tourActionDone = false;
+      renderTutorialStep(true);
+    }
+  }
+};
+
+function positionTourSpotlight() {
+  if (tourStep < 0) return;
+  const steps = getTourSteps(), s = steps[tourStep];
+  const mT = document.getElementById("tourMaskTop"), mB = document.getElementById("tourMaskBottom");
+  const mL = document.getElementById("tourMaskLeft"), mR = document.getElementById("tourMaskRight");
+  const sp = document.getElementById("tourSpotlight"), ptr = document.getElementById("tourPointer");
+  if (!s || !mT || !sp) return;
+  const target = s.selector ? document.querySelector(s.selector) : null;
+  const vw = window.innerWidth, vh = window.innerHeight;
+
+  // Full-page overview steps (#view-...) OR completed action steps (e.g. after closing CAD): clear frame, dim & arrow!
+  if ((s.requireAction && tourActionDone) || (!s.blurPage && s.selector && s.selector.startsWith("#view-"))) {
+    [mT,mB,mL,mR,sp].forEach(el => el.classList.remove("open", "soft-blur", "is-click-step"));
+    if (document.getElementById("courseModalBackdrop")?.classList.contains("open")) { pointArrowAtModalClose(); }
+    else if (ptr) { ptr.classList.remove("open","is-arrow","is-focus"); }
+    const ov = document.getElementById("tourOverlay");
+    if (ov) ov.style.alignItems = "flex-end";
+    return;
+  }
+
+  // On click-to-navigate steps (blurPage === true): softly blur the page and make the target button glow & pulse!
+  if (!target) {
+    [mT,mB,mL,mR,sp].forEach(el => el.classList.remove("open", "soft-blur", "is-click-step")); if (ptr) ptr.classList.remove("open","is-arrow","is-focus");
+    return;
+  }
+  const r = target.getBoundingClientRect();
+  const pad = 6;
+  const top = Math.max(0, r.top - pad);
+  const left = Math.max(0, r.left - pad);
+  const right = Math.min(vw, r.right + pad);
+  const bottom = Math.min(vh, r.bottom + pad);
+  const w = Math.max(0, right - left);
+  const h = Math.max(0, bottom - top);
+
+  mT.style.cssText = `top:0; left:0; width:${vw}px; height:${top}px;`;
+  mB.style.cssText = `top:${bottom}px; left:0; width:${vw}px; height:${Math.max(0, vh - bottom)}px;`;
+  mL.style.cssText = `top:${top}px; left:0; width:${left}px; height:${h}px;`;
+  mR.style.cssText = `top:${top}px; left:${right}px; width:${Math.max(0, vw - right)}px; height:${h}px;`;
+  sp.style.cssText = `top:${top}px; left:${left}px; width:${w}px; height:${h}px;`;
+  [mT,mB,mL,mR].forEach(el => { el.classList.add("open", "soft-blur"); });
+  sp.classList.add("open"); sp.classList.toggle("is-click-step", !!(s.waitForView || s.requireAction === "openCAD" || s.isFinalProgress));
+  if (ptr) {
+    const isNL = currentProg === "nl";
+    const cx = Math.min(vw - 90, Math.max(90, left + w / 2));
+    if (s.waitForView || s.requireAction === "openCAD" || s.isFinalProgress) {
+      ptr.innerHTML = s.isFinalProgress ? (isNL ? "&#9650; Importeer je resultaten uit Progress" : "&#9650; Import your results from Progress") : (isNL ? "&#9650; Klik hier!" : "&#9650; Click here!");
+      ptr.className = "tour-pointer open is-arrow";
+      ptr.style.left = cx + "px";
+      ptr.style.top = Math.min(vh - 48, bottom + 10) + "px";
+    } else {
+      ptr.innerHTML = isNL ? "&#9733; Hier gaat deze stap over" : "&#9733; Focus area";
+      ptr.className = "tour-pointer open is-focus";
+      ptr.style.left = Math.min(vw - 110, Math.max(110, left + 105)) + "px";
+      ptr.style.top = Math.max(8, top - 28) + "px";
+    }
+  }
+
+  const ov = document.getElementById("tourOverlay");
+  if (ov) ov.style.alignItems = "flex-end";
+}
+
+function completeTourAction(act) {
+  if (tourStep < 0) return;
+  const s = getTourSteps()[tourStep];
+  if (s && s.requireAction === act && !tourActionDone) {
+    tourActionDone = true;
+    renderTutorialStep(true);
+  }
+}
+let _tourSemSnapshot = null;
+function startTutorial(idx) {
+  _tourSemSnapshot = JSON.parse(JSON.stringify(ensureSemesterPlan()));
+  tourStep = idx || 0;
+  tourActionDone = false;
+  document.getElementById("tourOverlay").classList.add("open");
+  renderTutorialStep(false);
+}
+function closeTutorial(goOverview) {
+  tourStep = -1;
+  document.getElementById("tourOverlay").classList.remove("open");
+  ["tourMaskTop","tourMaskBottom","tourMaskLeft","tourMaskRight","tourSpotlight","tourPointer"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove("open", "soft-blur", "is-click-step");
+  });
+  if (_tourSemSnapshot) {
+    state.semesterPlan = _tourSemSnapshot;
+    _tourSemSnapshot = null;
+    saveState();
+    renderSemesterPlanner();
+  }
+  simManuallyEdited = false;
+  syncSimFromTracked(true);
+  renderAdvancementCheck();
+  if (goOverview) _origSwitchViewForTour("overview");
+}
+function stepTutorial(delta) {
+  const steps = getTourSteps();
+  const next = tourStep + delta;
+  if (next < 0) return;
+  if (next >= steps.length) { closeTutorial(true); return; }
+  tourStep = next;
+  tourActionDone = false;
+  renderTutorialStep(false);
+}
+function renderTutorialStep(alreadySwitched) {
+  const steps = getTourSteps(), isNL = currentProg === "nl";
+  const s = steps[tourStep];
+  if (!s) return;
+  if (!alreadySwitched && currentActiveView !== s.view) _origSwitchViewForTour(s.view);
+  document.getElementById("tourStepBadge").textContent = `${isNL?'Stap':'Step'} ${tourStep + 1} / ${steps.length}`;
+  document.getElementById("tourDots").innerHTML = steps.map((_, i) => `<span class="tour-dot ${i===tourStep?'active':(i<tourStep?'done':'')}"></span>`).join("");
+  document.getElementById("tourTitle").textContent = s.title;
+  document.getElementById("tourBody").innerHTML = s.body;
+  document.getElementById("tourJargon").innerHTML = s.jargon;
+  const prevBtn = document.getElementById("tourPrevBtn"), nextBtn = document.getElementById("tourNextBtn");
+  prevBtn.style.visibility = tourStep === 0 ? "hidden" : "visible";
+  prevBtn.textContent = isNL ? "← Vorige" : "← Previous";
+  const skipStepBtn = document.getElementById("tourSkipStepBtn");
+  const waitingAction = !!(s.requireAction && !tourActionDone);
+  if (s.waitForView || waitingAction) {
+    nextBtn.disabled = true;
+    nextBtn.style.opacity = "0.55";
+    nextBtn.style.cursor = "not-allowed";
+    nextBtn.textContent = s.waitForView
+      ? (isNL ? "👆 Klik op de knop" : "👆 Click the button")
+      : (isNL ? "👆 Probeer eerst uit" : "👆 Try it first");
+    if (skipStepBtn) {
+      skipStepBtn.style.display = "inline-flex";
+      skipStepBtn.textContent = isNL ? "Sla stap over →" : "Skip step →";
+    }
+  } else {
+    nextBtn.disabled = false;
+    nextBtn.style.opacity = "1";
+    nextBtn.style.cursor = "pointer";
+    nextBtn.textContent = tourStep === steps.length - 1 ? (isNL ? "Overslaan / Klaar! ✓" : "Skip / Done! ✓") : (isNL ? "Volgende →" : "Next →");
+    if (skipStepBtn) skipStepBtn.style.display = "none";
+    if (s.requireAction && tourActionDone) {
+      document.getElementById("tourJargon").innerHTML = isNL
+        ? `<strong style="color:#15803d;">✓ Gelukt!</strong> Je hebt deze functie uitgeprobeerd. Klik op <strong>Volgende →</strong> om door te gaan.`
+        : `<strong style="color:#15803d;">✓ Nice!</strong> You tried this feature. Click <strong>Next →</strong> to continue.`;
+    }
+  }
+
+  setTimeout(() => {
+    const target = s.selector ? document.querySelector(s.selector) : null;
+    if (target && (s.blurPage || !s.selector.startsWith("#view-"))) target.scrollIntoView({ behavior:"smooth", block:"center" });
+    else window.scrollTo({ top: 0, behavior: "smooth" });
+    positionTourSpotlight();
+    setTimeout(positionTourSpotlight, 360);
+  }, 60);
+}
+window.addEventListener("scroll", () => { if (tourStep >= 0) positionTourSpotlight(); }, { passive:true });
+window.addEventListener("resize", () => { if (tourStep >= 0) positionTourSpotlight(); });
+
+// ===== FIRST-VISIT WELCOME SCREEN =====
+function populateWelcomeText() {
+  const isNL = currentProg === "nl";
+  const t = document.getElementById("welTitle"), s = document.getElementById("welSubtitle");
+  const sk = document.getElementById("welSkipBtn"), st = document.getElementById("welSaveTourBtn"), sv = document.getElementById("welSaveBtn");
+  if (t) t.textContent = isNL ? "Welkom bij de Studiegids Werktuigbouwkunde" : "Welcome to the Mechanical Engineering Study Guide";
+  if (s) s.textContent = isNL
+    ? "Vul hieronder eventueel alvast je profiel in zodat je naam, instroomcohort en studieplanner direct goed staan. Je kunt dit later altijd nog aanpassen — of direct overslaan."
+    : "Optionally fill in your profile below so your name, enrolment cohort, and study planner are ready to go. You can always change this later — or skip straight ahead.";
+  if (sk) sk.textContent = isNL ? "Overslaan" : "Skip for now";
+  if (st) st.textContent = isNL ? "Opslaan & start rondleiding" : "Save & start tutorial";
+  if (sv) sv.textContent = isNL ? "Opslaan & naar studiegids →" : "Save & open guide →";
+  const nlB = document.getElementById("welLangNl"), enB = document.getElementById("welLangEn");
+  if (nlB) { nlB.style.background = isNL ? "#fff" : "transparent"; nlB.style.color = isNL ? "var(--fontys-purple)" : "#fff"; }
+  if (enB) { enB.style.background = !isNL ? "#fff" : "transparent"; enB.style.color = !isNL ? "var(--fontys-purple)" : "#fff"; }
+}
+function setWelcomeLang(lang) {
+  setProgram(lang);
+  populateWelcomeText();
+}
+function openWelcomeScreen() {
+  populateWelcomeText();
+  const sp = ensureSemesterPlan();
+  const nEl = document.getElementById("welName"), iEl = document.getElementById("welId");
+  if (nEl) nEl.value = (state.planMeta && state.planMeta.name) || "";
+  if (iEl) iEl.value = (state.planMeta && state.planMeta.id) || "";
+  const cEl = document.getElementById("welCohort"); if (cEl) cEl.value = state.cohort || "sep";
+  const sEl = document.getElementById("welSem"); if (sEl) sEl.value = state.currentSem || "S1";
+  const yEl = document.getElementById("welStartYear"); if (yEl) yEl.value = String(sp.startYear || 2026);
+  const rEl = document.getElementById("welS5Rule");
+  const simR = document.getElementById("simCohortRule");
+  if (rEl && simR) rEl.value = simR.value || "2025_PLUS";
+  const ov = document.getElementById("welcomeOverlay");
+  if (ov) ov.classList.add("open");
+}
+function skipWelcomeScreen() {
+  try { localStorage.setItem("fontys_study_guide_2627_welcomed", "1"); } catch (e) {}
+  const ov = document.getElementById("welcomeOverlay");
+  if (ov) ov.classList.remove("open");
+}
+function liveSyncWelcomeMeta() {
+  const name = (document.getElementById("welName")?.value || "");
+  const id = (document.getElementById("welId")?.value || "");
+  state.planMeta = { ...(state.planMeta || {}), name, id };
+  syncStudentMetaInputs();
+  saveState();
+}
+function completeWelcomeScreen(alsoStartTour) {
+  const wName = (document.getElementById("welName")?.value || "").trim();
+  const wId = (document.getElementById("welId")?.value || "").trim();
+  const name = wName || (state.planMeta && state.planMeta.name) || "";
+  const id = wId || (state.planMeta && state.planMeta.id) || "";
+  const cohort = document.getElementById("welCohort")?.value || "sep";
+  const sem = document.getElementById("welSem")?.value || "S1";
+  const startYr = document.getElementById("welStartYear")?.value || "2026";
+  setCohort(cohort);
+  setCurrentSem(sem);
+  setSemPlanStartYear(startYr);
+  state.planMeta = { ...(state.planMeta || {}), name, id };
+  syncStudentMetaInputs();
+  syncProfileHubSelects();
+  saveState();
+  try { localStorage.setItem("fontys_study_guide_2627_welcomed", "1"); } catch (e) {}
+  const ov = document.getElementById("welcomeOverlay");
+  if (ov) ov.classList.remove("open");
+  if (alsoStartTour) startTutorial(0);
+}
+function maybeShowWelcomeOnFirstVisit() {
+  let seen = false;
+  try { seen = localStorage.getItem("fontys_study_guide_2627_welcomed") === "1"; } catch (e) {}
+  if (!seen) openWelcomeScreen();
+}
+
+// Hook interactive actions for learn-by-doing tutorial steps
+const _origOpenCourseModalTour = openCourseModal;
+function pointArrowAtModalClose() {
+  if (tourStep < 0) return;
+  const closeBtn = document.querySelector("#courseModalBackdrop .modal-head .icon-btn, #courseModalBackdrop button[onclick*='closeCourseModal']");
+  const ptr = document.getElementById("tourPointer");
+  if (!closeBtn || !ptr) return;
+  const r = closeBtn.getBoundingClientRect();
+  const isNL = currentProg === "nl";
+  ptr.innerHTML = isNL ? "&#9650; Sluit venster om verder te gaan" : "&#9650; Close window to continue";
+  ptr.className = "tour-pointer open is-arrow";
+  ptr.style.left = Math.min(window.innerWidth - 130, Math.max(130, r.left + r.width / 2)) + "px";
+  ptr.style.top = (r.bottom + 10) + "px";
+}
+openCourseModal = function(id) {
+  _origOpenCourseModalTour(id);
+  completeTourAction("openCourse");
+  if (id === "CAD") completeTourAction("openCAD");
+  if (tourStep >= 0) setTimeout(pointArrowAtModalClose, 80);
+};
+const _origCloseCourseModalTour = closeCourseModal;
+closeCourseModal = function() {
+  _origCloseCourseModalTour();
+  if (tourStep >= 0) setTimeout(positionTourSpotlight, 60);
+};
+const _origOpenManualAddTour = openManualAddModal;
+openManualAddModal = function(pid) { _origOpenManualAddTour(pid); completeTourAction("planAction"); };
+const _origOnPlanDropTour = onPlanColDrop;
+onPlanColDrop = function(ev, pid) { _origOnPlanDropTour(ev, pid); completeTourAction("planAction"); };
+function checkTourS1S2Swapped() {
+  const sp = ensureSemesterPlan();
+  const s1k = Object.keys(sp.slots).find(k => sp.slots[k] === "S1");
+  const s2k = Object.keys(sp.slots).find(k => sp.slots[k] === "S2");
+  if (s1k && s2k && (s1k !== "0-fall" || s2k !== "0-spring")) completeTourAction("semSwapS1S2");
+}
+const _origOnSemDropTour = onSemSlotDrop;
+onSemSlotDrop = function(ev, sk) { _origOnSemDropTour(ev, sk); checkTourS1S2Swapped(); };
+const _origShiftSemTour = shiftSemesterStep;
+shiftSemesterStep = function(sk, dir) { _origShiftSemTour(sk, dir); checkTourS1S2Swapped(); };
+document.getElementById("courseSearch")?.addEventListener("input", () => completeTourAction("searchCourse"));
+["simP","simM","simS3","simS4"].forEach(id => {
+  document.getElementById(id)?.addEventListener("input", () => completeTourAction("simSlide"));
+});
 applySavedTheme();
 let initProg = "nl";
 try { const saved = localStorage.getItem("fontys_study_guide_2627_prog"); if (saved === "en" || saved === "nl") initProg = saved; } catch (e) {}
 setProgram(initProg, true);
+renderSubnavFor('overview'); syncProfileHubSelects(); syncCohortRuleFromStartYear(ensureSemesterPlan().startYear); maybeShowWelcomeOnFirstVisit();
 </script>
 </body>
 </html>
