@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="robots" content="noindex, nofollow" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
   <title>Studiegids 2026–2027 · Werktuigbouwkunde (NL) &amp; Mechanical Engineering (EN) · Fontys</title>
   <style>
     :root {
@@ -3330,6 +3330,33 @@
       <div id="semDetailBody" class="modal-body" style="padding:16px 20px; max-height:72vh; overflow-y:auto;"></div>
     </div>
   </div>
+
+  <!-- SEMESTER SLOT PICKER / MOVE MODAL -->
+  <style>
+    .sem-slot-empty-btn { margin:auto; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; width:100%; padding:14px 8px; border-radius:9px; border:1.5px dashed rgba(102,51,102,0.28); background:transparent; color:var(--fontys-purple); font-weight:700; font-size:12px; cursor:pointer; transition:background .15s, border-color .15s; }
+    .sem-slot-empty-btn:hover { background:rgba(102,51,102,0.06); border-color:var(--fontys-magenta); color:var(--fontys-magenta); }
+    .sem-slot-change-btn { font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--fontys-purple); cursor:pointer; transition:all .15s; }
+    .sem-slot-change-btn:hover { border-color:var(--fontys-magenta); color:var(--fontys-magenta); background:rgba(229,0,125,0.06); }
+    .sem-pick-list { display:flex; flex-direction:column; gap:7px; }
+    .sem-pick-item { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; text-align:left; padding:10px 12px; border-radius:10px; border:1.5px solid var(--border); background:var(--surface); color:var(--text); cursor:pointer; transition:all .14s; }
+    .sem-pick-item:hover:not(:disabled) { border-color:var(--fontys-magenta); background:rgba(229,0,125,0.05); transform:translateY(-1px); }
+    .sem-pick-item.is-current { border-color:var(--fontys-purple); background:rgba(102,51,102,0.08); }
+    .sem-pick-item:disabled { opacity:0.48; cursor:not-allowed; background:var(--surface-alt); }
+    .sem-pick-meta { font-size:11.5px; color:var(--text-muted); margin-top:2px; }
+    .sem-pick-tag { font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; white-space:nowrap; }
+  </style>
+  <div id="semPickerBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeSemPickerModal()">
+    <div class="modal" style="max-width:540px;">
+      <div class="modal-head">
+        <div>
+          <h3 id="semPickerTitle" style="margin:0; font-size:16px;"></h3>
+          <div id="semPickerSub" style="font-size:12px; color:var(--text-muted); margin-top:2px;"></div>
+        </div>
+        <button class="icon-btn" onclick="closeSemPickerModal()" style="color:var(--text); border-color:var(--border);">&times;</button>
+      </div>
+      <div id="semPickerBody" class="modal-body" style="padding:14px 18px; max-height:70vh; overflow-y:auto;"></div>
+    </div>
+  </div>
   <!-- FIRST-VISIT WELCOME SCREEN -->
   <div id="welcomeOverlay" class="welcome-overlay">
     <div class="welcome-card">
@@ -5211,7 +5238,8 @@ function downloadCoachReportHtml() {
   const sheet = isSem ? buildSemesterCoachReportSheetHtml() : buildCoachReportSheetHtml();
   const safe = (state.planMeta.name||"Student").replace(/[^a-zA-Z0-9_-]+/g,"_");
   const titleStr = isSem ? (isNL ? "Semesterplan" : "Semester Plan") : (isNL ? "Studieplan" : "Study Plan");
-  const doc = `<!DOCTYPE html><html lang="${T.lang}"><head><meta charset="UTF-8"><title>${titleStr} ${safe} 2026-2027</title><style>body{font-family:"Segoe UI",Arial,sans-serif;background:#f1f5f9;margin:0;padding:24px;color:#1a1f2e;}.coach-sheet{max-width:860px;margin:0 auto;background:#fff;padding:24px 28px;border-radius:10px;}table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px;}th{background:#f3eff4;color:#4c234d;text-align:left;padding:6px 8px;border-bottom:2px solid #663366;font-size:11px;text-transform:uppercase;}td{padding:6px 8px;border-bottom:1px solid #e5e7eb;}.bar{max-width:860px;margin:0 auto 12px;display:flex;justify-content:flex-end;}button{background:#e5007d;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer;}@media print{@page{size:A4;margin:12mm;}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}body{background:#fff;padding:0;}.bar{display:none;}.coach-sheet{padding:0;max-width:100%;}}</style></head><body><div class="bar"><button onclick="window.print()">${isNL?'Print / Opslaan als PDF':'Print / Save as PDF'}</button></div>${sheet}</body></html>`;
+  const doc = `<!DOCTYPE html><html lang="${T.lang}"><head>
+  <meta name="robots" content="noindex, nofollow" /><meta charset="UTF-8"><title>${titleStr} ${safe} 2026-2027</title><style>body{font-family:"Segoe UI",Arial,sans-serif;background:#f1f5f9;margin:0;padding:24px;color:#1a1f2e;}.coach-sheet{max-width:860px;margin:0 auto;background:#fff;padding:24px 28px;border-radius:10px;}table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px;}th{background:#f3eff4;color:#4c234d;text-align:left;padding:6px 8px;border-bottom:2px solid #663366;font-size:11px;text-transform:uppercase;}td{padding:6px 8px;border-bottom:1px solid #e5e7eb;}.bar{max-width:860px;margin:0 auto 12px;display:flex;justify-content:flex-end;}button{background:#e5007d;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer;}@media print{@page{size:A4;margin:12mm;}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}body{background:#fff;padding:0;}.bar{display:none;}.coach-sheet{padding:0;max-width:100%;}}</style></head><body><div class="bar"><button onclick="window.print()">${isNL?'Print / Opslaan als PDF':'Print / Save as PDF'}</button></div>${sheet}</body></html>`;
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([doc], { type:"text/html;charset=utf-8" }));
   a.download = `Fontys_${currentProg==='nl'?(isSem?'W_Semesterplan':'W_Studieplan'):(isSem?'ME_SemesterPlan':'ME_StudyPlan')}_${safe}_2026-2027.html`;
   a.click();
@@ -6424,12 +6452,14 @@ function renderSemesterPlanner() {
       ? `<div style="display:flex; align-items:center; gap:4px; margin-top:7px; flex-wrap:wrap; justify-content:space-between;">
            <button class="sem-status-btn ${si.cls}" onmousedown="event.stopPropagation()" onclick="cycleSemStatus('${semId}')" title="${isNL?'Klik om status te wisselen (Gepland / Bezig / Afgerond)':'Click to toggle status (Planned / Active / Done)'}">${si.lbl}</button>
            <div style="display:flex; gap:4px;">
-             ${!def.isRepeat && def.ec ? `<button class="sem-mini-btn" onmousedown="event.stopPropagation()" onclick="duplicateSemester('${semId}','${slotKey}')" title="${isNL?'Semester overdoen / dupliceren':'Repeat / duplicate semester'}">&#8635;</button>` : ""}<button class="sem-mini-btn" onmousedown="event.stopPropagation()" onclick="shiftSemesterStep('${slotKey}',-1)" title="${isNL?'Schuif eerder':'Move earlier'}">&#8592;</button>
+             <button class="sem-mini-btn" onmousedown="event.stopPropagation()" onclick="openSemMoveModal('${semId}','${slotKey}')" title="${isNL?'Verplaats naar ander tijdvak (zonder slepen)':'Move to another slot (without dragging)'}">&#8645;</button>${!def.isRepeat && def.ec ? `<button class="sem-mini-btn" onmousedown="event.stopPropagation()" onclick="duplicateSemester('${semId}','${slotKey}')" title="${isNL?'Semester overdoen / dupliceren':'Repeat / duplicate semester'}">&#8635;</button>` : ""}<button class="sem-mini-btn" onmousedown="event.stopPropagation()" onclick="shiftSemesterStep('${slotKey}',-1)" title="${isNL?'Schuif eerder':'Move earlier'}">&#8592;</button>
              <button class="sem-mini-btn" onmousedown="event.stopPropagation()" onclick="shiftSemesterStep('${slotKey}',1)" title="${isNL?'Schuif later':'Move later'}">&#8594;</button>
              <button class="sem-mini-btn" onmousedown="event.stopPropagation()" onclick="removeSemFromSlot('${slotKey}')" title="${isNL?'Terug naar bank':'Move to bank'}">&times;</button>
            </div>
          </div>`
-      : "";
+      : `<div style="display:flex; justify-content:flex-end; margin-top:6px;">
+           <button class="sem-slot-change-btn" onmousedown="event.stopPropagation()" onclick="openSemMoveModal('${semId}', null)" title="${isNL?'Kies een tijdvak op de tijdlijn':'Choose a slot on the timeline'}">&#8645; ${isNL?'Plaats op tijdlijn':'Place on timeline'}</button>
+         </div>`;
     return `<div class="sem-card phase-${def.phase} ${slotKey ? si.cls : ''}" draggable="true" ondragstart="onSemDragStart(event,'${semId}','${slotKey||''}')" ondragend="onSemDragEnd(event)">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
         <div style="font-weight:800; font-size:13.5px; cursor:pointer;" ${def.ec ? `onmousedown="event.stopPropagation()" onclick="openSemesterDetailModal('${semId}')"` : ''}><span class="drag-grip">&#8942;&#8942;</span>${def.code} <span style="font-weight:600; font-size:12px; color:var(--text-muted);">· ${title}</span></div>
@@ -6458,16 +6488,16 @@ function renderSemesterPlanner() {
     tlHtml += `<div class="sem-year-row">
       <div class="sem-year-lbl"><div style="font-size:11px; text-transform:uppercase; opacity:0.75;">${isNL?'Studiejaar':'Study Year'} ${y+1}</div><div style="font-size:14.5px;">${yr1}–${yr2}</div><div class="sem-year-actions no-print"><button class="sem-yr-btn" onclick="insertDelayAfterYear(${y},1)" title="${isNL?'Voeg 1 herkansingssemester in na dit jaar en schuif alles op':'Insert 1 resit semester after this year and shift later semesters'}">+ &frac12; ${isNL?'jr':'yr'}</button><button class="sem-yr-btn" onclick="insertDelayAfterYear(${y},2)" title="${isNL?'Voeg 1 extra studiejaar in na dit jaar en schuif alles 1 jaar op':'Insert 1 extra year after this year and shift later semesters'}">+ 1 ${isNL?'jr':'yr'}</button></div></div>
       <div class="sem-slot ${fId?'has-card':''}" data-slot="${fk}" ondragover="onSemSlotDragOver(event,'${fk}')" ondragleave="onSemSlotDragLeave(event,'${fk}')" ondrop="onSemSlotDrop(event,'${fk}')">
-        <div class="sem-slot-head"><span class="sem-slot-term-fall">${isNL?'Najaar':'Fall'} ${yr1}</span><span>${isNL?'sep – feb':'Sep – Feb'}</span></div>
+        <div class="sem-slot-head"><span class="sem-slot-term-fall">${isNL?'Najaar':'Fall'} ${yr1}</span><span style="display:inline-flex; align-items:center; gap:6px;"><span>${isNL?'sep – feb':'Sep – Feb'}</span>${fId ? `<button class="sem-slot-change-btn no-print" onclick="openSemSlotPickerModal('${fk}')" title="${isNL?'Kies een ander blokje voor dit tijdvak':'Choose another semester for this slot'}">&#8644; ${isNL?'Wijzig':'Change'}</button>` : ''}</span></div>
         <div class="sem-slot-msg ok" id="semSlotOk-${fk}"></div>
         <div class="sem-slot-msg err" id="semSlotErr-${fk}"></div>
-        ${fId ? renderCard(fId, fk, yr1, "fall") : `<div style="margin:auto; text-align:center; font-size:11.5px; color:var(--text-muted); padding:10px 4px;">${isNL?'Sleep een Najaar-semester hierheen':'Drop a Fall semester here'}</div>`}
+        ${fId ? renderCard(fId, fk, yr1, "fall") : `<button class="sem-slot-empty-btn" onclick="openSemSlotPickerModal('${fk}')"><span>+ ${isNL?'Kies semester':'Choose semester'}</span><span style="font-size:10.5px; font-weight:500; color:var(--text-muted);">${isNL?'of sleep een Najaar-blokje hierheen':'or drag a Fall semester here'}</span></button>`}
       </div>
       <div class="sem-slot ${sId?'has-card':''}" data-slot="${sk}" ondragover="onSemSlotDragOver(event,'${sk}')" ondragleave="onSemSlotDragLeave(event,'${sk}')" ondrop="onSemSlotDrop(event,'${sk}')">
-        <div class="sem-slot-head"><span class="sem-slot-term-spring">${isNL?'Voorjaar':'Spring'} ${yr2}</span><span>${isNL?'feb – jul':'Feb – Jul'}</span></div>
+        <div class="sem-slot-head"><span class="sem-slot-term-spring">${isNL?'Voorjaar':'Spring'} ${yr2}</span><span style="display:inline-flex; align-items:center; gap:6px;"><span>${isNL?'feb – jul':'Feb – Jul'}</span>${sId ? `<button class="sem-slot-change-btn no-print" onclick="openSemSlotPickerModal('${sk}')" title="${isNL?'Kies een ander blokje voor dit tijdvak':'Choose another semester for this slot'}">&#8644; ${isNL?'Wijzig':'Change'}</button>` : ''}</span></div>
         <div class="sem-slot-msg ok" id="semSlotOk-${sk}"></div>
         <div class="sem-slot-msg err" id="semSlotErr-${sk}"></div>
-        ${sId ? renderCard(sId, sk, yr1, "spring") : `<div style="margin:auto; text-align:center; font-size:11.5px; color:var(--text-muted); padding:10px 4px;">${isNL?'Sleep een Voorjaar-semester hierheen':'Drop a Spring semester here'}</div>`}
+        ${sId ? renderCard(sId, sk, yr1, "spring") : `<button class="sem-slot-empty-btn" onclick="openSemSlotPickerModal('${sk}')"><span>+ ${isNL?'Kies semester':'Choose semester'}</span><span style="font-size:10.5px; font-weight:500; color:var(--text-muted);">${isNL?'of sleep een Voorjaar-blokje hierheen':'or drag a Spring semester here'}</span></button>`}
       </div>
     </div>`;
   }
@@ -7585,6 +7615,207 @@ function duplicateSemester(semId, fromSlotKey) {
     ? `✓ ${orig.code} gedupliceerd (${orig.code} ↻) — latere semesters zijn automatisch opgeschoven`
     : `✓ Duplicated ${orig.code} (${orig.code} ↻) — later semesters shifted automatically`, "ok");
 }
+
+// ===== CLICK-TO-PICK SEMESTER FOR A SLOT & CLICK-TO-MOVE SEMESTER TO ANY SLOT =====
+function formatSlotLabel(slotKey, sp, isNL) {
+  if (!slotKey) return isNL ? "Bank (ongepland)" : "Bank (unscheduled)";
+  const [yStr, tm] = slotKey.split("-");
+  const y = parseInt(yStr, 10) || 0;
+  const yr1 = sp.startYear + y;
+  const termLbl = tm === "fall" ? (isNL ? `Najaar ${yr1}` : `Fall ${yr1}`) : (isNL ? `Voorjaar ${yr1 + 1}` : `Spring ${yr1 + 1}`);
+  return `${isNL ? "Studiejaar" : "Study Year"} ${y + 1} · ${termLbl}`;
+}
+
+function closeSemPickerModal() {
+  const bd = document.getElementById("semPickerBackdrop");
+  if (bd) bd.classList.remove("open");
+}
+
+function applySemSlotPick(semId, targetSlotKey) {
+  const isNL = currentProg === "nl";
+  const sp = ensureSemesterPlan();
+  // Find where semId currently is
+  let fromSlot = null;
+  Object.entries(sp.slots).forEach(([k, v]) => { if (v === semId) fromSlot = k; });
+  if (targetSlotKey === "__BANK__") {
+    if (fromSlot) delete sp.slots[fromSlot];
+    saveState();
+    renderSemesterPlanner();
+    closeSemPickerModal();
+    showPlannerToast(isNL ? `✓ ${getSemDef(semId)?.code || semId} teruggezet naar de bank` : `✓ Moved ${getSemDef(semId)?.code || semId} back to bank`, "ok");
+    return;
+  }
+  if (fromSlot === targetSlotKey) { closeSemPickerModal(); return; }
+  const chk = canDropSemInSlot(semId, targetSlotKey, fromSlot);
+  if (!chk.ok) {
+    showPlannerToast(chk.reason, "err");
+    return;
+  }
+  const prevAtTarget = sp.slots[targetSlotKey];
+  if (fromSlot) delete sp.slots[fromSlot];
+  sp.slots[targetSlotKey] = semId;
+  if (prevAtTarget && prevAtTarget !== semId && fromSlot) {
+    sp.slots[fromSlot] = prevAtTarget;
+  }
+  saveState();
+  renderSemesterPlanner();
+  closeSemPickerModal();
+  const def = getSemDef(semId);
+  const slotLbl = formatSlotLabel(targetSlotKey, sp, isNL);
+  showPlannerToast(
+    chk.swap
+      ? (isNL ? `⇄ ${def?.code || semId} gewisseld met ${getSemDef(chk.other)?.code || chk.other} (${slotLbl})` : `⇄ Swapped ${def?.code || semId} with ${getSemDef(chk.other)?.code || chk.other} (${slotLbl})`)
+      : (isNL ? `✓ ${def?.code || semId} geplaatst in ${slotLbl}` : `✓ Placed ${def?.code || semId} in ${slotLbl}`),
+    "ok"
+  );
+}
+
+function addAndPlaceExtraInSlot(targetSlotKey) {
+  const isNL = currentProg === "nl";
+  const sp = ensureSemesterPlan();
+  const nextN = (sp.extras || []).filter(x => x.startsWith("EXTRA")).length + 1;
+  const exId = "EXTRA" + nextN;
+  sp.extras.push(exId);
+  sp.slots[targetSlotKey] = exId;
+  saveState();
+  renderSemesterPlanner();
+  closeSemPickerModal();
+  showPlannerToast(isNL ? `✓ Herkansingssemester toegevoegd in ${formatSlotLabel(targetSlotKey, sp, isNL)}` : `✓ Added resit semester in ${formatSlotLabel(targetSlotKey, sp, isNL)}`, "ok");
+}
+
+function openSemSlotPickerModal(targetSlotKey) {
+  const isNL = currentProg === "nl";
+  const sp = ensureSemesterPlan();
+  const slotLbl = formatSlotLabel(targetSlotKey, sp, isNL);
+  const currentId = sp.slots[targetSlotKey] || null;
+  const placedMap = {};
+  Object.entries(sp.slots).forEach(([k, v]) => { if (v) placedMap[v] = k; });
+  const allIds = [...SEM_CATALOG.map(x => x.id), ...(sp.extras || [])];
+
+  const titleEl = document.getElementById("semPickerTitle");
+  const subEl = document.getElementById("semPickerSub");
+  const bodyEl = document.getElementById("semPickerBody");
+  if (!bodyEl) return;
+
+  if (titleEl) titleEl.textContent = isNL ? `Kies semester voor ${slotLbl}` : `Choose semester for ${slotLbl}`;
+  if (subEl) subEl.textContent = isNL
+    ? "Klik op het blokje dat je hier wilt plaatsen. Ongeldige Najaar/Voorjaar-combinaties zijn automatisch geblokkeerd."
+    : "Click the semester block to place here. Invalid Fall/Spring combinations are automatically disabled.";
+
+  const itemsHtml = allIds.map(sid => {
+    const def = getSemDef(sid);
+    if (!def) return "";
+    const fromSlot = placedMap[sid] || null;
+    const isHere = sid === currentId;
+    const chk = isHere ? { ok:true } : canDropSemInSlot(sid, targetSlotKey, fromSlot);
+    const locTxt = isHere
+      ? (isNL ? "Staat hier al" : "Currently here")
+      : (fromSlot ? (isNL ? `Nu in: ${formatSlotLabel(fromSlot, sp, isNL)}` : `Currently in: ${formatSlotLabel(fromSlot, sp, isNL)}`) : (isNL ? "In bank (ongepland)" : "In bank (unscheduled)"));
+    let tagHtml = "";
+    if (isHere) {
+      tagHtml = `<span class="sem-pick-tag" style="background:rgba(102,51,102,0.14); color:var(--fontys-purple);">${isNL?'Huidig':'Current'}</span>`;
+    } else if (!chk.ok) {
+      const onlyTxt = def.allowed.length === 1
+        ? (def.allowed[0] === "fall" ? (isNL ? "Alleen Najaar" : "Fall only") : (isNL ? "Alleen Voorjaar" : "Spring only"))
+        : (isNL ? "Niet wisselbaar" : "Cannot swap");
+      tagHtml = `<span class="sem-pick-tag" style="background:rgba(220,38,38,0.1); color:#b91c1c;">${onlyTxt}</span>`;
+    } else if (chk.swap) {
+      tagHtml = `<span class="sem-pick-tag" style="background:rgba(229,0,125,0.12); color:var(--fontys-magenta);">&#8644; ${isNL?'Wissel met':'Swap with'} ${getSemDef(chk.other)?.code || chk.other}</span>`;
+    } else {
+      tagHtml = `<span class="sem-pick-tag" style="background:rgba(22,163,74,0.12); color:#15803d;">${isNL?'Plaats hier':'Place here'}</span>`;
+    }
+    return `<button class="sem-pick-item ${isHere?'is-current':''}" ${(!chk.ok || isHere) ? 'disabled' : ''} onclick="applySemSlotPick('${sid}','${targetSlotKey}')">
+      <div>
+        <div style="font-weight:800; font-size:13.5px;">${def.code} <span style="font-weight:600; color:var(--text-muted);">· ${isNL ? def.nlName : def.enName}</span></div>
+        <div class="sem-pick-meta">${locTxt}</div>
+      </div>
+      ${tagHtml}
+    </button>`;
+  }).join("");
+
+  const extraBtn = !currentId
+    ? `<div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:8px;">
+         <span style="font-size:12px; color:var(--text-muted);">${isNL?'Ruimte nodig voor herkansingen?':'Need a slot for resits?'}</span>
+         <button class="btn btn-outline btn-sm" onclick="addAndPlaceExtraInSlot('${targetSlotKey}')">+ ${isNL?'Nieuw herkansingssemester':'New resit semester'}</button>
+       </div>`
+    : `<div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border); display:flex; justify-content:flex-end;">
+         <button class="btn btn-outline btn-sm" onclick="removeSemFromSlot('${targetSlotKey}'); closeSemPickerModal();">${isNL?'Maak dit tijdvak leeg (terug naar bank)':'Clear this slot (move to bank)'}</button>
+       </div>`;
+
+  bodyEl.innerHTML = `<div class="sem-pick-list">${itemsHtml}</div>${extraBtn}`;
+  const bd = document.getElementById("semPickerBackdrop");
+  if (bd) bd.classList.add("open");
+}
+
+function openSemMoveModal(semId, fromSlotKey) {
+  const isNL = currentProg === "nl";
+  const sp = ensureSemesterPlan();
+  const def = getSemDef(semId);
+  if (!def) return;
+
+  const titleEl = document.getElementById("semPickerTitle");
+  const subEl = document.getElementById("semPickerSub");
+  const bodyEl = document.getElementById("semPickerBody");
+  if (!bodyEl) return;
+
+  if (titleEl) titleEl.textContent = isNL
+    ? `Verplaats ${def.code} · ${def.nlName} naar...`
+    : `Move ${def.code} · ${def.enName} to...`;
+  if (subEl) subEl.textContent = isNL
+    ? "Kies direct een tijdvak op de tijdlijn (geen gesleep of gescroll nodig)."
+    : "Pick any slot on the timeline directly (no dragging or scrolling needed).";
+
+  const rows = [];
+  for (let y = 0; y < sp.numYears; y++) {
+    ["fall", "spring"].forEach(tm => {
+      const sk = `${y}-${tm}`;
+      const isHere = sk === fromSlotKey;
+      const occupant = sp.slots[sk] || null;
+      const occDef = occupant ? getSemDef(occupant) : null;
+      const chk = isHere ? { ok:true } : canDropSemInSlot(semId, sk, fromSlotKey);
+      const slotLbl = formatSlotLabel(sk, sp, isNL);
+      const occTxt = isHere
+        ? (isNL ? "Huidige positie" : "Current position")
+        : (occDef ? (isNL ? `Bezet door: ${occDef.code} · ${occDef.nlName}` : `Occupied by: ${occDef.code} · ${occDef.enName}`) : (isNL ? "Leeg tijdvak" : "Empty slot"));
+      let tagHtml = "";
+      if (isHere) {
+        tagHtml = `<span class="sem-pick-tag" style="background:rgba(102,51,102,0.14); color:var(--fontys-purple);">${isNL?'Huidig':'Current'}</span>`;
+      } else if (!chk.ok) {
+        tagHtml = `<span class="sem-pick-tag" style="background:rgba(220,38,38,0.1); color:#b91c1c;">${isNL?'Niet mogelijk':'Not allowed'}</span>`;
+      } else if (chk.swap) {
+        tagHtml = `<span class="sem-pick-tag" style="background:rgba(229,0,125,0.12); color:var(--fontys-magenta);">&#8644; ${isNL?'Wissel':'Swap'}</span>`;
+      } else {
+        tagHtml = `<span class="sem-pick-tag" style="background:rgba(22,163,74,0.12); color:#15803d;">${isNL?'Verplaats':'Move here'}</span>`;
+      }
+      rows.push(`<button class="sem-pick-item ${isHere?'is-current':''}" ${(!chk.ok || isHere) ? 'disabled' : ''} onclick="applySemSlotPick('${semId}','${sk}')">
+        <div>
+          <div style="font-weight:800; font-size:13px;">${slotLbl}</div>
+          <div class="sem-pick-meta">${occTxt}</div>
+        </div>
+        ${tagHtml}
+      </button>`);
+    });
+  }
+
+  const bankFooter = fromSlotKey
+    ? `<div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border); display:flex; justify-content:flex-end;">
+         <button class="btn btn-outline btn-sm" onclick="applySemSlotPick('${semId}','__BANK__')">${isNL?'Terugzetten naar de bank':'Move back to bank'}</button>
+       </div>`
+    : "";
+
+  bodyEl.innerHTML = `<div class="sem-pick-list">${rows.join("")}</div>${bankFooter}`;
+  const bd = document.getElementById("semPickerBackdrop");
+  if (bd) bd.classList.add("open");
+}
+
+// Gentle edge auto-scroll when dragging a semester card near top/bottom of viewport
+window.addEventListener("dragover", function(ev) {
+  if (!draggedSemId) return;
+  const y = ev.clientY, h = window.innerHeight;
+  if (y < 140) window.scrollBy(0, -14);
+  else if (y > h - 95) window.scrollBy(0, 14);
+});
+
 applySavedTheme();
 let initProg = "nl";
 try { const saved = localStorage.getItem("fontys_study_guide_2627_prog"); if (saved === "en" || saved === "nl") initProg = saved; } catch (e) {}
