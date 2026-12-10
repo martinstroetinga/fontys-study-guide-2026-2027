@@ -6074,6 +6074,23 @@ const SEM_CATALOG = [
 function getSemDef(semId) {
   const base = SEM_CATALOG.find(x => x.id === semId);
   if (base) return base;
+  const repM = /^([A-Z]\d+)_REP(\d+)$/.exec(String(semId || ""));
+  if (repM) {
+    const orig = SEM_CATALOG.find(x => x.id === repM[1]);
+    if (orig) {
+      return {
+        id: semId,
+        baseSemId: orig.id,
+        isRepeat: true,
+        code: `${orig.code} ↻`,
+        ec: 0,
+        allowed: [...orig.allowed],
+        phase: orig.phase,
+        nlName: `${orig.nlName} (overdoen)`,
+        enName: `${orig.enName} (repeat)`
+      };
+    }
+  }
   if (String(semId).startsWith("EXTRA")) {
     const n = String(semId).replace("EXTRA","") || "1";
     return { id:semId, code:`+${n}`, ec:0, allowed:["fall","spring"], phase:"extra", nlName:"Uitloop / Herkansingssemester", enName:"Extra / Resit Semester" };
@@ -6162,7 +6179,11 @@ function clearSemPlan() {
 }
 function removeSemFromSlot(slotKey) {
   const sp = ensureSemesterPlan();
+  const sid = sp.slots[slotKey];
   delete sp.slots[slotKey];
+  if (sid && (String(sid).includes("_REP") || String(sid).startsWith("EXTRA"))) {
+    sp.extras = (sp.extras || []).filter(x => x !== sid);
+  }
   saveState();
   renderSemesterPlanner();
 }
@@ -6398,12 +6419,12 @@ function renderSemesterPlanner() {
           <div class="sem-prog-fill" style="width:${prog.pct}%;"></div>
         </div>
       </div>`;
-    })() : `<div class="sem-prog-wrap" onmousedown="event.stopPropagation()" onclick="event.stopPropagation(); openExtraSlotOverviewModal('${semId}', ${yr1||2026}, '${term||"fall"}', null)" title="${isNL?'Klik om vakken in dit herkansingssemester te bekijken':'Click to view courses in this resit semester'}"><div class="sem-prog-top" style="margin-bottom:0;"><span style="color:var(--text-muted);">${isNL?'Extra tijd / herkansingen':'Extra time / resits'}</span><span class="sem-prog-link">${isNL?'Bekijk vakken &#9656;':'View courses &#9656;'}</span></div></div>`;
+    })() : `<div class="sem-prog-wrap" onmousedown="event.stopPropagation()" onclick="event.stopPropagation(); ${def.isRepeat ? `openSemesterDetailModal('${def.baseSemId}')` : `openExtraSlotOverviewModal('${semId}', ${yr1||2026}, '${term||"fall"}', null)`}" title="${isNL?'Klik om vakken in dit herkansingssemester te bekijken':'Click to view courses in this resit semester'}"><div class="sem-prog-top" style="margin-bottom:0;"><span style="color:var(--text-muted);">${isNL?'Extra tijd / herkansingen':'Extra time / resits'}</span><span class="sem-prog-link">${isNL?'Bekijk vakken &#9656;':'View courses &#9656;'}</span></div></div>`;
     const controls = slotKey
       ? `<div style="display:flex; align-items:center; gap:4px; margin-top:7px; flex-wrap:wrap; justify-content:space-between;">
            <button class="sem-status-btn ${si.cls}" onmousedown="event.stopPropagation()" onclick="cycleSemStatus('${semId}')" title="${isNL?'Klik om status te wisselen (Gepland / Bezig / Afgerond)':'Click to toggle status (Planned / Active / Done)'}">${si.lbl}</button>
            <div style="display:flex; gap:4px;">
-             <button class="sem-mini-btn" onmousedown="event.stopPropagation()" onclick="shiftSemesterStep('${slotKey}',-1)" title="${isNL?'Schuif eerder':'Move earlier'}">&#8592;</button>
+             ${!def.isRepeat && def.ec ? `<button class="sem-mini-btn" onmousedown="event.stopPropagation()" onclick="duplicateSemester('${semId}','${slotKey}')" title="${isNL?'Semester overdoen / dupliceren':'Repeat / duplicate semester'}">&#8635;</button>` : ""}<button class="sem-mini-btn" onmousedown="event.stopPropagation()" onclick="shiftSemesterStep('${slotKey}',-1)" title="${isNL?'Schuif eerder':'Move earlier'}">&#8592;</button>
              <button class="sem-mini-btn" onmousedown="event.stopPropagation()" onclick="shiftSemesterStep('${slotKey}',1)" title="${isNL?'Schuif later':'Move later'}">&#8594;</button>
              <button class="sem-mini-btn" onmousedown="event.stopPropagation()" onclick="removeSemFromSlot('${slotKey}')" title="${isNL?'Terug naar bank':'Move to bank'}">&times;</button>
            </div>
@@ -7496,6 +7517,73 @@ function openExtraSlotOverviewModal(semId, yr1, term, mainSemId) {
   bodyEl.innerHTML = html;
   activeSemDetailId = null;
   document.getElementById("semDetailBackdrop").classList.add("open");
+}
+
+// ===== DUPLICATE / REPEAT ANY SEMESTER (E.G. S2 -> S2 ↻) AND AUTO-SHIFT LATER SEMESTERS =====
+function duplicateSemester(semId, fromSlotKey) {
+  const sp = ensureSemesterPlan();
+  const isNL = currentProg === "nl";
+  const def = getSemDef(semId);
+  if (!def) return;
+  const baseId = def.baseSemId || def.id;
+  const orig = SEM_CATALOG.find(x => x.id === baseId);
+  if (!orig) return;
+
+  // Generate unique repeat ID (e.g. S2_REP1, S2_REP2)
+  const existingReps = (sp.extras || []).filter(x => x.startsWith(baseId + "_REP"));
+  const nextN = existingReps.length ? Math.max(...existingReps.map(x => parseInt(x.split("_REP")[1], 10) || 0)) + 1 : 1;
+  const repId = `${baseId}_REP${nextN}`;
+  sp.extras.push(repId);
+
+  // Find chronological index of fromSlotKey
+  const [yStr, termStr] = String(fromSlotKey || "0-fall").split("-");
+  const curIdx = (parseInt(yStr, 10) || 0) * 2 + (termStr === "spring" ? 1 : 0);
+
+  // Find earliest valid slot > curIdx for orig.allowed
+  let targetIdx = curIdx + 1;
+  while (targetIdx < 18) {
+    const t = targetIdx % 2 === 0 ? "fall" : "spring";
+    if (orig.allowed.includes(t)) break;
+    targetIdx++;
+  }
+
+  // Collect semesters at >= targetIdx so we can shift them cleanly if targetIdx is occupied
+  const targetKey = `${Math.floor(targetIdx / 2)}-${targetIdx % 2 === 0 ? "fall" : "spring"}`;
+  const toShift = [];
+  if (sp.slots[targetKey]) {
+    for (let i = targetIdx; i < sp.numYears * 2; i++) {
+      const k = `${Math.floor(i / 2)}-${i % 2 === 0 ? "fall" : "spring"}`;
+      if (sp.slots[k]) { toShift.push(sp.slots[k]); delete sp.slots[k]; }
+    }
+  }
+
+  // Place repeat semester at targetIdx
+  const tYr = Math.floor(targetIdx / 2);
+  if (tYr + 1 > sp.numYears) sp.numYears = Math.min(9, tYr + 1);
+  sp.slots[targetKey] = repId;
+
+  // Re-place shifted semesters into earliest available valid Fall/Spring slots > targetIdx
+  toShift.forEach(sid => {
+    const sDef = getSemDef(sid);
+    if (!sDef) return;
+    for (let i = targetIdx + 1; i < 18; i++) {
+      const tm = i % 2 === 0 ? "fall" : "spring";
+      if (!sDef.allowed.includes(tm)) continue;
+      const yr = Math.floor(i / 2);
+      const k = `${yr}-${tm}`;
+      if (!sp.slots[k]) {
+        if (yr + 1 > sp.numYears) sp.numYears = Math.min(9, yr + 1);
+        sp.slots[k] = sid;
+        break;
+      }
+    }
+  });
+
+  saveState();
+  renderSemesterPlanner();
+  showPlannerToast(isNL
+    ? `✓ ${orig.code} gedupliceerd (${orig.code} ↻) — latere semesters zijn automatisch opgeschoven`
+    : `✓ Duplicated ${orig.code} (${orig.code} ↻) — later semesters shifted automatically`, "ok");
 }
 applySavedTheme();
 let initProg = "nl";
