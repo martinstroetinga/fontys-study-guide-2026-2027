@@ -2844,6 +2844,14 @@
           </div>
 
         </div>
+        <div class="no-print" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
+          <span style="font-size:11.5px; color:var(--text-muted);" data-i18n="jsonDossierHint">Studentdossier opslaan of wisselen van student (JSON):</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="exportStudentPlanJson()" data-i18n="btnExportJson">⬇ Exporteer JSON</button>
+            <button class="btn btn-outline btn-sm" onclick="triggerStudentPlanJsonImport()" data-i18n="btnImportJson">📂 Importeer JSON</button>
+          </div>
+        </div>
+        <input type="file" id="studentJsonFileInput" accept=".json,application/json" style="display:none;" onchange="handleStudentPlanJsonImport(this)" />
       </div>
 
       <div class="grid-2" style="margin-bottom:20px;">
@@ -2968,6 +2976,8 @@
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button id="ovImportProgressBtn" class="btn btn-sm" style="background:var(--fontys-purple); color:#fff;" onclick="if(tourStep>=0) closeTutorial(false); openProgressImport()" data-i18n="btnImportProgress"></button>
             <button class="btn btn-primary btn-sm" onclick="openCoachReport()" data-i18n-html="btnExportPdf"></button>
+            <button class="btn btn-outline btn-sm" onclick="exportStudentPlanJson()" data-i18n="btnExportJson">⬇ Exporteer JSON</button>
+            <button class="btn btn-outline btn-sm" onclick="triggerStudentPlanJsonImport()" data-i18n="btnImportJson">📂 Importeer JSON</button>
             <button class="btn btn-outline btn-sm" onclick="copyStudyPlan(this)" data-i18n="btnCopyText"></button>
           </div>
         </div>
@@ -3071,6 +3081,8 @@
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-primary btn-sm" onclick="openSemesterCoachReport()" data-i18n-html="btnExportPdf"></button>
+            <button class="btn btn-outline btn-sm" onclick="exportStudentPlanJson()" data-i18n="btnExportJson">⬇ Exporteer JSON</button>
+            <button class="btn btn-outline btn-sm" onclick="triggerStudentPlanJsonImport()" data-i18n="btnImportJson">📂 Importeer JSON</button>
 
             <label style="font-size:12px; font-weight:700; color:var(--text-muted);" data-i18n="semStartYearLbl"></label>
             <select id="semStartYearSelect" class="select" onchange="setSemPlanStartYear(this.value)">
@@ -4164,7 +4176,8 @@ const I18N = {
     rolePlanDesc:"Laad je behaalde vakken uit Progress, bouw je periode- en semesterplan en controleer direct of je aan de doorstroomeisen voldoet.",
     profileHubTitle:"Mijn Profiel & Instellingen",
     profileHubSub:"Vul dit één keer in — werkt automatisch door in je Studieplan, Semesterplanner & PDF-export.",
-    lblProfName:"Naam student", lblProfId:"Studentnummer / PCN", lblProfCohort:"Instroomcohort", lblProfStage:"Huidig semester", lblProfStartYr:"Startjaar studie", lblProfS5Rule:"Stage-doorstroomeis",    navSemPlanner:"Semesterplanner",
+    lblProfName:"Naam student", lblProfId:"Studentnummer / PCN", lblProfCohort:"Instroomcohort",
+    jsonDossierHint:"Studentdossier opslaan of wisselen van student (JSON):", btnExportJson:"⬇ Exporteer JSON", btnImportJson:"📂 Importeer JSON", lblProfStage:"Huidig semester", lblProfStartYr:"Startjaar studie", lblProfS5Rule:"Stage-doorstroomeis",    navSemPlanner:"Semesterplanner",
     semPlanTitle:"Interactieve Semesterplanner (J1–J4+)",
     semPlanSub:"Sleep semesters naar het gewenste Najaar- of Voorjaar-slot om je meerjarenplanning te maken. Semesters met vast aanbod (zoals S3, S4 en S7) worden automatisch beveiligd.",
     semStartYearLbl:"Startjaar:", semPresetSep:"Standaard September-route", semPresetFeb:"Standaard Februari-route", semAddYear:"+ Extra jaar", semAddExtra:"+ Uitloop / herkansing", semClear:"Leegmaken",
@@ -4257,7 +4270,8 @@ const I18N = {
     rolePlanDesc:"Import your passed courses from Progress, build your period and semester plan, and check advancement requirements instantly.",
     profileHubTitle:"My Profile & Settings",
     profileHubSub:"Fill in once — automatically synced across your Study Plan, Semester Planner & PDF exports.",
-    lblProfName:"Student name", lblProfId:"Student number / PCN", lblProfCohort:"Enrolment cohort", lblProfStage:"Current semester", lblProfStartYr:"Study start year", lblProfS5Rule:"S5 Internship rule",    navSemPlanner:"Semester Planner",
+    lblProfName:"Student name", lblProfId:"Student number / PCN", lblProfCohort:"Enrolment cohort",
+    jsonDossierHint:"Save or switch student file (JSON):", btnExportJson:"⬇ Export JSON", btnImportJson:"📂 Import JSON", lblProfStage:"Current semester", lblProfStartYr:"Study start year", lblProfS5Rule:"S5 Internship rule",    navSemPlanner:"Semester Planner",
     semPlanTitle:"Interactive Semester Planner (Y1–Y4+)",
     semPlanSub:"Drag semesters into your preferred Fall or Spring slots to map out your multi-year study route. Fixed Fall/Spring offerings (S3, S4, and S7) are automatically enforced.",
     semStartYearLbl:"Start year:", semPresetSep:"Standard September Track", semPresetFeb:"Standard February Track", semAddYear:"+ Add Year", semAddExtra:"+ Extra / Resit Sem", semClear:"Clear",
@@ -7823,6 +7837,63 @@ window.addEventListener("dragover", function(ev) {
   if (y < 140) window.scrollBy(0, -14);
   else if (y > h - 95) window.scrollBy(0, 14);
 });
+
+// ===== EXPORT & IMPORT FULL STUDENT PLAN (JSON) =====
+function exportStudentPlanJson() {
+  const isNL = currentProg === "nl";
+  const payload = {
+    schema: "fontys_study_plan_v1",
+    exportedAt: new Date().toISOString(),
+    studyYear: "2026-2027",
+    program: currentProg,
+    state: JSON.parse(JSON.stringify(state))
+  };
+  const cleanPart = (s) => String(s || "").trim().replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_+|_+$/g, "");
+  const namePart = cleanPart(state.planMeta?.name);
+  const idPart = cleanPart(state.planMeta?.id);
+  const suffix = [namePart, idPart].filter(Boolean).join("-") || "2026-2027";
+  const filename = `studieplan-${suffix}.json`;
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showPlannerToast(isNL ? `✓ Studentdossier opgeslagen als ${filename}` : `✓ Student file exported as ${filename}`, "ok");
+}
+
+function triggerStudentPlanJsonImport() {
+  const inp = document.getElementById("studentJsonFileInput");
+  if (inp) { inp.value = ""; inp.click(); }
+}
+
+function handleStudentPlanJsonImport(inputEl) {
+  const isNL = currentProg === "nl";
+  const file = inputEl && inputEl.files && inputEl.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const obj = JSON.parse(String(reader.result || "{}"));
+      const importedState = obj && obj.state && typeof obj.state === "object" ? obj.state : (obj && obj.passedCourses ? obj : null);
+      if (!importedState) throw new Error("Invalid format");
+      const targetProg = (obj.program === "en" || obj.program === "nl") ? obj.program : currentProg;
+      const merged = { ...defaultState(), ...importedState };
+      localStorage.setItem("fontys_study_guide_2627_prog", targetProg);
+      localStorage.setItem(storageKeyFor(targetProg), JSON.stringify(merged));
+      setProgram(targetProg, false);
+      syncProfileHubSelects();
+      const sYr = ensureSemesterPlan().startYear;
+      syncCohortRuleFromStartYear(sYr);
+      const stuName = merged.planMeta?.name ? ` (${merged.planMeta.name})` : "";
+      const nlNow = targetProg === "nl";
+      showPlannerToast(nlNow ? `✓ Studentdossier${stuName} succesvol geïmporteerd!` : `✓ Student file${stuName} imported successfully!`, "ok");
+    } catch (e) {
+      showPlannerToast(isNL ? "⚠ Ongeldig JSON-bestand. Kies een geëxporteerd studieplan (.json)." : "⚠ Invalid JSON file. Please choose an exported study plan (.json).", "err");
+    }
+  };
+  reader.readAsText(file, "UTF-8");
+}
 
 applySavedTheme();
 let initProg = "nl";
