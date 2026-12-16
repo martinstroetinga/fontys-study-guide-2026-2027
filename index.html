@@ -2878,8 +2878,7 @@
           </div>
           <p style="font-size:13.5px; color:var(--text-muted); margin-top:0;" data-i18n="welcomeBody"></p>
           <div style="padding:12px 14px; border-radius:10px; background:var(--surface-alt); border:1px solid var(--border); font-size:13px;">
-            <div style="font-weight:800;" data-i18n="coordRole"></div>
-            <div style="color:var(--text-muted); font-size:12.5px; margin-top:3px;" data-i18n="studyGuideFeedbackNote">Heb je vragen of opmerkingen over deze studiegids? Stuur dan een e-mail naar:</div>
+            <div style="color:var(--text-muted); font-size:12.5px;" data-i18n="studyGuideFeedbackNote">Heb je vragen of opmerkingen over deze studiegids? Stuur dan een e-mail naar:</div>
             <div style="margin-top:5px;"><a href="mailto:mechanicalengineering@fontys.nl" style="color:var(--fontys-magenta); font-weight:700;">mechanicalengineering@fontys.nl</a></div>
           </div>
         </div>
@@ -4069,10 +4068,10 @@ const I18N = {
     progressTitle:"Jouw Studievoortgang (Werktuigbouwkunde)", btnImportProgress:"⬇ Importeer uit Progress", btnClearAll:"Alles wissen", totalEarnedLbl:"Totaal behaald",
     progressTip:"Tip: Vink behaalde vakken aan bij <strong>Vakken &amp; Leerdoelen</strong>, in de <strong>Curriculummatrix</strong> of bij <strong>Mijn Studieplan</strong>. Voortgang wordt per opleiding (NL/EN) apart bewaard.",
     welcomeTitle:"Welkom bij Werktuigbouwkunde",
-    welcomeBody:"In deze studiegids vind je belangrijke basisinformatie voor het volgen van je studie: curriculumopbouw, vakomschrijvingen, leeruitkomsten, toetsvormen, doorstroomregels en modulecoördinatoren. Bij vragen kun je altijd terecht bij je studentcoach of de opleidingscoördinator.",
-    coordRole:"Opleidingscoördinator Werktuigbouwkunde · Kamer 0.16, De Rondom 1, 5612 AP Eindhoven",
+    welcomeBody:"In deze studiegids vind je belangrijke basisinformatie voor het volgen van je studie: curriculumopbouw, vakomschrijvingen, leeruitkomsten, toetsvormen en doorstroomregels. Bij vragen kun je altijd terecht bij je studentcoach.",
+    coordRole:"",
     domainsTitle:"De 6 Leerlijnen (Klik om vakken te filteren)",
-    matrixTitle:"1. Curriculumopbouw (W1–W8 · 240 EC)", matrixSub:"Klik op een vaktegel voor omschrijving, leeruitkomsten, toetsrooster en modulecoördinator.",
+    matrixTitle:"1. Curriculumopbouw (W1–W8 · 240 EC)", matrixSub:"Klik op een vaktegel voor omschrijving, leeruitkomsten en toetsrooster.",
     trackOn:"Voortgangsmodus: Aan", trackOff:"Voortgangsmodus: Uit",
     coursesTitle:"2. Vakken & Leeruitkomsten", coursesSub:'Zoek in alle vakomschrijvingen en leeruitkomsten (bijv. "Siemens NX", "Simulink", "FMEA", "Carnot", "FEM", "Ashby").',
     courseSearchPh:"Zoek op titel, vakcode of leerdoel...",
@@ -4164,10 +4163,10 @@ const I18N = {
     progressTitle:"Your Progress (Mechanical Engineering)", btnImportProgress:"⬇ Import from Progress", btnClearAll:"Clear all", totalEarnedLbl:"Total Earned",
     progressTip:"Tip: Mark passed courses in <strong>Courses &amp; Goals</strong>, the <strong>Curriculum Matrix</strong>, or <strong>My Study Plan</strong>. Progress is saved separately per programme (NL/EN).",
     welcomeTitle:"Welcome to Mechanical Engineering",
-    welcomeBody:"This study guide provides essential information for your programme: curriculum structure, course descriptions, learning objectives, assessment methods, advancement rules, and module coordinators. Reach out to your study coach or programme coordinator anytime.",
-    coordRole:"Programme Coordinator Mechanical Engineering · Room 0.16, De Rondom 1, 5612 AP Eindhoven",
+    welcomeBody:"This study guide provides essential information for your programme: curriculum structure, course descriptions, learning objectives, assessment methods, and advancement rules. Reach out to your study coach anytime.",
+    coordRole:"",
     domainsTitle:"The 6 Learning Lines (Click to filter courses)",
-    matrixTitle:"1. Curriculum Matrix (ME1–ME8 · 240 EC)", matrixSub:"Click any course tile for description, learning objectives, exam schedule, and coordinator.",
+    matrixTitle:"1. Curriculum Matrix (ME1–ME8 · 240 EC)", matrixSub:"Click any course tile for description, learning objectives, and exam schedule.",
     trackOn:"Track Mode: On", trackOff:"Track Mode: Off",
     coursesTitle:"2. Courses & Learning Objectives", coursesSub:'Search inside descriptions and learning goals (e.g., "Siemens NX", "Simulink", "FMEA", "Carnot", "FEM").',
     courseSearchPh:"Search title, code, or learning goal...",
@@ -4650,9 +4649,10 @@ function setSubtestGrade(cid, subCode, rawVal, fullRender) {
   else { if (cSync) { const b = document.getElementById("comp-badge-" + cid); if (b) b.innerHTML = evaluateCourseCompensation(cSync).badgeHtml; } renderStudyPlanSummaryOnly(); }
 }
 function clearProgress() {
-  if (!confirm(currentProg==='nl'?"Alle vakstatussen en cijfers voor deze opleiding wissen?":"Reset all course statuses and grades for this programme?")) return;
+  if (!confirm(currentProg==='nl'?"Alle vakstatussen, cijfers, naam en studentnummer voor deze opleiding wissen?":"Reset all course statuses, grades, name and student number for this programme?")) return;
   state.passedCourses = {}; state.passedSubtests = {}; state.subtestStatus = {}; state.subtestGrades = {};
-  saveState(); updateAllProgressUI();
+  state.planMeta = { name:"", id:"", notes:"" };
+  saveState(); syncStudentMetaInputs(); updateAllProgressUI();
 }
 
 function updateAllProgressUI() {
