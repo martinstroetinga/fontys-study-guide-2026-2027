@@ -2878,9 +2878,9 @@
           </div>
           <p style="font-size:13.5px; color:var(--text-muted); margin-top:0;" data-i18n="welcomeBody"></p>
           <div style="padding:12px 14px; border-radius:10px; background:var(--surface-alt); border:1px solid var(--border); font-size:13px;">
-            <div style="font-weight:800;">Patricia Benabderrahmane-Zwetsloot</div>
-            <div style="color:var(--text-muted); font-size:12.5px;" data-i18n="coordRole"></div>
-            <div style="margin-top:4px;"><a href="mailto:mechanicalengineering@fontys.nl" style="color:var(--fontys-magenta); font-weight:700;">mechanicalengineering@fontys.nl</a></div>
+            <div style="font-weight:800;" data-i18n="coordRole"></div>
+            <div style="color:var(--text-muted); font-size:12.5px; margin-top:3px;" data-i18n="studyGuideFeedbackNote">Heb je vragen of opmerkingen over deze studiegids? Stuur dan een e-mail naar:</div>
+            <div style="margin-top:5px;"><a href="mailto:mechanicalengineering@fontys.nl" style="color:var(--fontys-magenta); font-weight:700;">mechanicalengineering@fontys.nl</a></div>
           </div>
         </div>
       </div>
@@ -4095,6 +4095,7 @@ const I18N = {
     profileHubTitle:"Mijn Profiel & Instellingen",
     profileHubSub:"Vul dit één keer in — werkt automatisch door in je Studieplan, Semesterplanner & PDF-export.",
     lblProfName:"Naam student", lblProfId:"Studentnummer / PCN", lblProfCohort:"Instroomcohort",
+    studyGuideFeedbackNote:"Heb je vragen of opmerkingen over deze studiegids? Stuur dan een e-mail naar:",
     jsonDossierHint:"Studentdossier opslaan of wisselen van student (JSON):", btnExportJson:"⬇ Exporteer JSON", btnImportJson:"📂 Importeer JSON", lblProfStage:"Huidig semester", lblProfStartYr:"Startjaar studie", lblProfS5Rule:"Stage-doorstroomeis",    navSemPlanner:"Semesterplanner",
     semPlanTitle:"Interactieve Semesterplanner (J1–J4+)",
     semPlanSub:"Sleep semesters naar het gewenste Najaar- of Voorjaar-slot om je meerjarenplanning te maken. Semesters met vast aanbod (zoals S3, S4 en S7) worden automatisch beveiligd.",
@@ -4189,6 +4190,7 @@ const I18N = {
     profileHubTitle:"My Profile & Settings",
     profileHubSub:"Fill in once — automatically synced across your Study Plan, Semester Planner & PDF exports.",
     lblProfName:"Student name", lblProfId:"Student number / PCN", lblProfCohort:"Enrolment cohort",
+    studyGuideFeedbackNote:"Do you have questions or comments about this study guide? Please send an email to:",
     jsonDossierHint:"Save or switch student file (JSON):", btnExportJson:"⬇ Export JSON", btnImportJson:"📂 Import JSON", lblProfStage:"Current semester", lblProfStartYr:"Study start year", lblProfS5Rule:"S5 Internship rule",    navSemPlanner:"Semester Planner",
     semPlanTitle:"Interactive Semester Planner (Y1–Y4+)",
     semPlanSub:"Drag semesters into your preferred Fall or Spring slots to map out your multi-year study route. Fixed Fall/Spring offerings (S3, S4, and S7) are automatically enforced.",
@@ -4891,8 +4893,10 @@ function renderCalendar() {
   document.getElementById("holidaysTable").innerHTML = `<thead><tr><th>${isNL?'Vakantie / Feestdag':'Holiday / Break'}</th><th>${isNL?'Datum(s)':'Date(s)'}</th><th>Type</th></tr></thead><tbody>${HOLIDAYS.map(([n,d,t])=>`<tr><td><strong>${n}</strong></td><td>${d}</td><td><span class="badge ${t==='Vakantie'||t==='Break'?'pill-PP':'pill-PM'}">${t}</span></td></tr>`).join("")}</tbody>`;
 }
 function renderCoordinators() {
-  const isNL = currentProg === "nl", q = document.getElementById("coordSearch").value.trim().toLowerCase(), rows = COORDINATORS.filter(r => !q || r.join(" ").toLowerCase().includes(q));
-  document.getElementById("coordinatorsTable").innerHTML = `<thead><tr><th>${isNL?'Vakcode':'Code'}</th><th>${isNL?'Vaknaam':'Course'}</th><th>${isNL?'Modulecoördinator':'Coordinator'}</th><th>E-mail</th><th>${isNL?'Acties':'Actions'}</th></tr></thead>
+  const tbl = document.getElementById("coordinatorsTable");
+  if (!tbl) return;
+  const isNL = currentProg === "nl", q = (document.getElementById("coordSearch")?.value || "").trim().toLowerCase(), rows = COORDINATORS.filter(r => !q || r.join(" ").toLowerCase().includes(q));
+  tbl.innerHTML = `<thead><tr><th>${isNL?'Vakcode':'Code'}</th><th>${isNL?'Vaknaam':'Course'}</th><th>${isNL?'Modulecoördinator':'Coordinator'}</th><th>E-mail</th><th>${isNL?'Acties':'Actions'}</th></tr></thead>
     <tbody>${rows.length ? rows.map(([code,cid,name,co,em])=>`<tr><td><a href="#" onclick="event.preventDefault(); openCourseModal('${cid}')"><strong>${code}</strong></a></td><td>${name}</td><td>${co}</td><td><a href="mailto:${em}">${em}</a></td><td style="white-space:nowrap;"><a class="btn btn-outline btn-sm" href="mailto:${em}">${isNL?'E-mail':'Email'}</a> <button class="btn btn-outline btn-sm" onclick="copyText('${em}', this)">${isNL?'Kopieer':'Copy'}</button></td></tr>`).join("") : `<tr><td colspan="5" style="text-align:center; padding:16px; color:var(--text-muted);">${isNL?'Geen coördinatoren gevonden.':'No matching coordinators.'}</td></tr>`}</tbody>`;
 }
 function copyText(t, btn) { if (navigator.clipboard) navigator.clipboard.writeText(t).then(()=>{ const p=btn.textContent; btn.textContent=T.copied; setTimeout(()=>btn.textContent=p,1200); }); }
